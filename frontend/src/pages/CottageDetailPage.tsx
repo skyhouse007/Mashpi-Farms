@@ -10,24 +10,17 @@ export function CottageDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const [cottage, setCottage] = useState<Cottage | null>(null);
   const [error, setError] = useState('');
-  const [previewOnly, setPreviewOnly] = useState(false);
-
   useEffect(() => {
     if (!slug) return;
     setError('');
-    setPreviewOnly(false);
 
     api
       .getCottage(slug)
-      .then((data) => {
-        setCottage(data);
-        setPreviewOnly(false);
-      })
+      .then(setCottage)
       .catch(() => {
         const fallback = getCottageBySlug(slug);
         if (fallback) {
           setCottage(fallback);
-          setPreviewOnly(true);
         } else {
           setError('This cottage could not be found.');
         }
@@ -49,12 +42,6 @@ export function CottageDetailPage() {
 
   return (
     <>
-      {previewOnly && (
-        <div className="bg-gold-400/20 border-b border-gold-400/40 text-center py-3 px-4 text-xs sm:text-sm text-forest-800 leading-relaxed">
-          Preview mode — start the backend (<code className="text-xs">cd backend && npm run dev</code>) and{' '}
-          <code className="text-xs">npm run seed</code> to enable live availability and booking.
-        </div>
-      )}
       <section className="relative h-[50vh] min-h-[280px] sm:min-h-[440px]">
         <img src={cottage.heroImage} alt={cottage.name} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 to-transparent" />
@@ -106,7 +93,7 @@ export function CottageDetailPage() {
         </div>
 
         <div>
-          <BookingPanel cottage={cottage} bookingDisabled={previewOnly} />
+          <BookingPanel cottage={cottage} />
         </div>
       </section>
     </>

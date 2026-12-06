@@ -14,13 +14,7 @@ function nightsBetween(a: string, b: string) {
   return Math.max(0, Math.round((d1.getTime() - d0.getTime()) / 86400000));
 }
 
-export function BookingPanel({
-  cottage,
-  bookingDisabled = false,
-}: {
-  cottage: Cottage;
-  bookingDisabled?: boolean;
-}) {
+export function BookingPanel({ cottage }: { cottage: Cottage }) {
   const today = new Date().toISOString().slice(0, 10);
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
@@ -207,17 +201,11 @@ export function BookingPanel({
         />
       </label>
 
-      {bookingDisabled && (
-        <p className="text-sm text-forest-600 mb-4 bg-sand-100 px-3 py-2">
-          Booking is unavailable until the API is running.
-        </p>
-      )}
-
       {error && <p className="text-sm text-red-700 mb-4">{error}</p>}
 
       <button
         type="submit"
-        disabled={loading || bookingDisabled}
+        disabled={loading}
         className="btn-primary w-full disabled:opacity-60"
       >
         {loading ? 'Processing…' : 'Continue to payment'}
