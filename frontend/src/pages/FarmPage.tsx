@@ -26,7 +26,7 @@ export function FarmPage() {
 
   return (
     <>
-      <section className="relative h-[55vh] min-h-[400px]">
+      <section className="relative h-[45vh] min-h-[260px] sm:min-h-[400px]">
         <img src={farm.heroImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-forest-950/50" />
         <div className="relative h-full flex flex-col justify-end section-pad max-w-7xl mx-auto">
@@ -39,7 +39,7 @@ export function FarmPage() {
         <div className="lg:col-span-2">
           <h2 className="font-display text-3xl text-forest-950 mb-6">Living farm</h2>
           <p className="text-forest-700 leading-relaxed text-lg mb-8">{farm.about}</p>
-          <blockquote className="border-l-2 border-gold-400 pl-6 font-display text-2xl text-forest-800 italic">
+          <blockquote className="border-l-2 border-gold-400 pl-4 sm:pl-6 font-display text-xl sm:text-2xl text-forest-800 italic">
             {farm.philosophy}
           </blockquote>
         </div>

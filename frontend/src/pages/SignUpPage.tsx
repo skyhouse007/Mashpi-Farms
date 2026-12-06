@@ -31,7 +31,7 @@ export function SignUpPage() {
       <p className="text-xs uppercase tracking-widest text-gold-500 mb-2">Join us</p>
       <h1 className="font-display text-4xl text-forest-950 mb-2">Sign up</h1>
       <p className="text-sm text-forest-600 mb-8">Create a guest account for faster cottage bookings.</p>
-      <form onSubmit={handleSubmit} className="bg-white border border-sand-200 p-8 space-y-4">
+      <form onSubmit={handleSubmit} className="bg-white border border-sand-200 p-5 sm:p-8 space-y-4">
         <label className="block text-xs uppercase tracking-wide text-forest-600">
           Full name
           <input

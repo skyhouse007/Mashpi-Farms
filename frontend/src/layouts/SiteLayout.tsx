@@ -58,12 +58,12 @@ export function SiteLayout() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-sand-200/90 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-52">
-          <Link to="/" className="flex items-center shrink-0 bg-transparent" aria-label="Mashpi Farms — home">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between gap-3 min-h-[4.75rem] sm:min-h-[7rem] md:min-h-0 md:h-52 py-2 sm:py-3 md:py-0">
+          <Link to="/" className="flex items-center shrink min-w-0 bg-transparent" aria-label="Mashpi Farms — home">
             <img
               src="/mashpi-logo.png?v=3"
               alt="Mashpi Farms — Back to the roots"
-              className="h-[12.5rem] w-auto max-w-[min(640px,80vw)] object-contain object-left bg-transparent"
+              className="site-logo bg-transparent"
               decoding="async"
             />
           </Link>
@@ -78,9 +78,10 @@ export function SiteLayout() {
           </nav>
           <button
             type="button"
-            className="md:hidden text-forest-900"
+            className="md:hidden shrink-0 p-2 -mr-2 text-forest-900"
             onClick={() => setOpen(!open)}
             aria-label="Menu"
+            aria-expanded={open}
           >
             <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {open ? (
@@ -120,14 +121,14 @@ export function SiteLayout() {
         )}
       </header>
 
-      <main className="flex-1 pt-52">
+      <main className="site-main">
         <Outlet />
       </main>
 
       <WhatsAppFab />
 
-      <footer className="bg-white text-forest-900 section-pad !py-16 border-t border-sand-200">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-12">
+      <footer className="bg-white text-forest-900 section-pad !py-12 md:!py-16 border-t border-sand-200">
+        <div className="max-w-7xl mx-auto grid gap-10 sm:gap-12 md:grid-cols-3">
           <div>
             <Link to="/" className="inline-block mb-5" aria-label="Mashpi Farms — home">
               <img
@@ -155,7 +156,7 @@ export function SiteLayout() {
           <div>
             <p className="text-xs uppercase tracking-widest text-forest-600 mb-4">Contact</p>
             <p className="text-sm text-forest-700">
-              <a href={`mailto:${CONTACT.email}`} className="hover:text-forest-950">
+              <a href={`mailto:${CONTACT.email}`} className="hover:text-forest-950 break-all">
                 {CONTACT.email}
               </a>
             </p>

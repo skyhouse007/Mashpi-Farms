@@ -5,7 +5,7 @@ import { NEARBY_GUIDE_INTRO, NEARBY_PLACES } from '../data/nearbyGuide';
 export function NearbyGuidePage() {
   return (
     <>
-      <section className="relative h-[45vh] min-h-[320px]">
+      <section className="relative h-[40vh] min-h-[240px] sm:min-h-[320px]">
         <img
           src="/hero/slide-1.jpg"
           alt=""
@@ -29,7 +29,7 @@ export function NearbyGuidePage() {
           {NEARBY_PLACES.map((place) => (
             <li key={place.name} className="border-b border-sand-200 pb-10 last:border-0">
               <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-                <h2 className="font-display text-3xl text-forest-950">{place.name}</h2>
+                <h2 className="font-display text-2xl sm:text-3xl text-forest-950">{place.name}</h2>
                 <span className="text-xs uppercase tracking-widest text-gold-500">{place.distance}</span>
               </div>
               <p className="text-forest-600 leading-relaxed">{place.description}</p>

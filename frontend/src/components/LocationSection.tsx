@@ -38,7 +38,7 @@ function PhoneIcon() {
 
 export function LocationSection() {
   return (
-    <section className="relative min-h-[560px] lg:min-h-[620px] flex items-center overflow-hidden">
+    <section className="relative min-h-0 py-8 sm:min-h-[480px] lg:min-h-[620px] flex items-center overflow-hidden">
       <img
         src="/hero/slide-4.jpg"
         alt=""
@@ -47,7 +47,7 @@ export function LocationSection() {
       <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/35 to-forest-950/15" />
 
       <div className="relative w-full section-pad">
-        <div className="max-w-5xl mx-auto text-sand-50 px-6 py-10 md:px-12 md:py-14">
+        <div className="max-w-5xl mx-auto text-sand-50 px-2 sm:px-6 py-6 sm:py-10 md:px-12 md:py-14">
           <LocationHeader />
           <LocationGrid />
           <LocationFooter />
@@ -60,7 +60,7 @@ export function LocationSection() {
 function LocationHeader() {
   return (
     <div className="text-center mb-10 md:mb-12">
-      <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-wide">{FARM_LOCATION.name}</h2>
+      <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide">{FARM_LOCATION.name}</h2>
       <div className="flex items-center justify-center gap-4 mt-5 max-w-xs mx-auto">
         <span className="h-px flex-1 bg-gold-400/70" />
         <span className="text-gold-400 text-base" aria-hidden>
@@ -117,10 +117,10 @@ function LocationGrid() {
 
 function LocationFooter() {
   return (
-    <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-5 mt-10 md:mt-12 pt-8 border-t border-sand-50/15 text-sm text-sand-100">
-      <div className="flex items-center gap-2">
+    <div className="flex flex-col items-stretch sm:items-center sm:flex-row flex-wrap justify-center gap-4 sm:gap-5 mt-8 md:mt-12 pt-6 sm:pt-8 border-t border-sand-50/15 text-sm text-sand-100 text-center sm:text-left">
+      <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
         <PhoneIcon />
-        <span>
+        <span className="break-words">
           Telephone:{' '}
           <a href={`tel:${CONTACT.phoneE164}`} className="hover:text-gold-400">
             {CONTACT.phoneDisplay}
@@ -138,7 +138,7 @@ function LocationFooter() {
         WhatsApp
       </a>
       <span className="hidden sm:inline text-sand-200/35">|</span>
-      <a href={`mailto:${CONTACT.email}`} className="hover:text-gold-400">
+      <a href={`mailto:${CONTACT.email}`} className="hover:text-gold-400 break-all sm:break-normal">
         {CONTACT.email}
       </a>
     </div>

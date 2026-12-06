@@ -19,7 +19,7 @@ export function AdminBookingsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-4xl text-forest-950 mb-8">Bookings</h1>
+      <h1 className="font-display text-3xl sm:text-4xl text-forest-950 mb-6 sm:mb-8">Bookings</h1>
       <div className="bg-white border border-sand-200 overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-sand-50 text-left text-forest-600">

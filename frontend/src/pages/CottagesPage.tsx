@@ -76,13 +76,13 @@ export function CottagesPage() {
         {display.map((c, i) => (
           <article
             key={c._id}
-            className={`grid lg:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''}`}
+            className={`grid lg:grid-cols-2 gap-8 lg:gap-12 items-center ${i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''}`}
           >
             <Link to={`/cottages/${c.slug}`} className="block overflow-hidden">
               <img
                 src={c.heroImage}
                 alt={c.name}
-                className="w-full h-[420px] object-cover hover:scale-[1.02] transition duration-700"
+                className="w-full aspect-[4/3] sm:aspect-auto sm:h-[420px] object-cover hover:scale-[1.02] transition duration-700"
               />
             </Link>
             <div>

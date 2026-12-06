@@ -85,7 +85,7 @@ export function BookingPanel({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-forest-800/10 p-8 shadow-xl shadow-forest-900/5 sticky top-56"
+      className="bg-white border border-forest-800/10 p-5 sm:p-8 shadow-xl shadow-forest-900/5 lg:sticky lg:top-56"
     >
       <p className="text-xs uppercase tracking-widest text-gold-500 mb-2">Reserve</p>
       <p className="font-display text-3xl text-forest-950 mb-1">{formatInr(cottage.pricePerNight)}</p>

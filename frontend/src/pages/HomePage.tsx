@@ -56,7 +56,7 @@ export function HomePage() {
 
   return (
     <>
-      <section className="relative h-[min(78vh,820px)] min-h-[420px] overflow-hidden" aria-label="Mashpi Farms estate photos">
+      <section className="relative h-[min(70vh,820px)] min-h-[280px] sm:min-h-[420px] overflow-hidden" aria-label="Mashpi Farms estate photos">
         <HeroSlideshow />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
       </section>
@@ -69,7 +69,7 @@ export function HomePage() {
           {farm?.heroSubtitle ||
             'Where rainforest silence meets intentional luxury—three cottages, one living farm.'}
         </p>
-        <div className="mt-10 flex flex-wrap gap-4 justify-center">
+        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center items-stretch sm:items-center px-2 sm:px-0">
           <Link to="/cottages" className="btn-primary">
             View cottages
           </Link>
@@ -81,7 +81,7 @@ export function HomePage() {
 
       <section className="section-pad max-w-7xl mx-auto !pt-0">
         <form
-          className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 bg-white p-6 md:p-8 border border-forest-800/10 shadow-2xl"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 bg-white p-4 sm:p-6 md:p-8 border border-forest-800/10 shadow-2xl"
           onSubmit={(e) => e.preventDefault()}
         >
           <p className="sm:col-span-2 lg:col-span-6 text-xs uppercase tracking-widest text-gold-500">
@@ -153,15 +153,18 @@ export function HomePage() {
               ))}
             </select>
           </label>
-          <Link to={availabilityPath} className="btn-primary self-end text-center sm:col-span-2 lg:col-span-1">
+          <Link
+            to={availabilityPath}
+            className="btn-primary self-stretch sm:self-end text-center col-span-1 sm:col-span-2 lg:col-span-1"
+          >
             Check availability
           </Link>
         </form>
       </section>
 
       <section className="section-pad bg-white">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-          <div>
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
+          <div className="order-2 lg:order-1">
             <h2 className="section-heading mb-6">
               Luxury that listens to the land
             </h2>
@@ -174,7 +177,7 @@ export function HomePage() {
           <img
             src="/images/philosophy-cottage.jpg"
             alt="Mashpi Farms cottage wrapped in flowering vines and tropical gardens"
-            className="w-full h-[min(520px,70vw)] object-cover shadow-lg"
+            className="order-1 lg:order-2 w-full aspect-[4/3] sm:aspect-auto sm:h-[min(520px,70vw)] object-cover shadow-lg"
           />
         </div>
       </section>
@@ -182,11 +185,11 @@ export function HomePage() {
       <FarmGallerySection />
 
       <section className="section-pad bg-white border-t border-sand-200">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
           <img
             src="/hero/slide-1.jpg"
             alt="Garden pond and palms at Mashpi Farms, near day-trip trails in Karnataka"
-            className="w-full h-[min(520px,70vw)] object-cover shadow-lg"
+            className="w-full aspect-[4/3] sm:aspect-auto sm:h-[min(520px,70vw)] object-cover shadow-lg"
           />
           <div>
             <h2 className="section-heading mb-6">

@@ -21,7 +21,7 @@ export function AdminDashboardPage() {
 
   return (
     <div>
-      <h1 className="font-display text-4xl text-forest-950 mb-10">Dashboard</h1>
+      <h1 className="font-display text-3xl sm:text-4xl text-forest-950 mb-6 sm:mb-10">Dashboard</h1>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
         {[
           { label: 'Total bookings', value: stats?.bookingsTotal ?? '—' },

@@ -44,7 +44,7 @@ export function AdminCottagesPage() {
 
   return (
     <div>
-      <h1 className="font-display text-4xl text-forest-950 mb-8">Cottages</h1>
+      <h1 className="font-display text-3xl sm:text-4xl text-forest-950 mb-6 sm:mb-8">Cottages</h1>
       {message && <p className="text-sm text-forest-700 mb-4">{message}</p>}
       <div className="grid lg:grid-cols-2 gap-8">
         {cottages.map((c) => (

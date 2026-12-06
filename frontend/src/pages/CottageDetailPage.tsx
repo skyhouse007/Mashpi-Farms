@@ -50,12 +50,12 @@ export function CottageDetailPage() {
   return (
     <>
       {previewOnly && (
-        <div className="bg-gold-400/20 border-b border-gold-400/40 text-center py-3 px-4 text-sm text-forest-800">
+        <div className="bg-gold-400/20 border-b border-gold-400/40 text-center py-3 px-4 text-xs sm:text-sm text-forest-800 leading-relaxed">
           Preview mode — start the backend (<code className="text-xs">cd backend && npm run dev</code>) and{' '}
           <code className="text-xs">npm run seed</code> to enable live availability and booking.
         </div>
       )}
-      <section className="relative h-[60vh] min-h-[440px]">
+      <section className="relative h-[50vh] min-h-[280px] sm:min-h-[440px]">
         <img src={cottage.heroImage} alt={cottage.name} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 to-transparent" />
         <div className="relative h-full flex flex-col justify-end section-pad max-w-7xl mx-auto">
@@ -63,11 +63,11 @@ export function CottageDetailPage() {
             ← Cottages
           </Link>
           <h1 className="heading-display text-sand-50">{cottage.name}</h1>
-          <p className="text-xl text-sand-100/90 mt-3 font-display italic">{cottage.tagline}</p>
+          <p className="text-base sm:text-xl text-sand-100/90 mt-3 font-display italic">{cottage.tagline}</p>
         </div>
       </section>
 
-      <section className="section-pad max-w-7xl mx-auto grid lg:grid-cols-3 gap-16">
+      <section className="section-pad max-w-7xl mx-auto grid lg:grid-cols-3 gap-8 lg:gap-16">
         <div className="lg:col-span-2 space-y-12">
           <div>
             <h2 className="font-display text-3xl text-forest-950 mb-4">The residence</h2>

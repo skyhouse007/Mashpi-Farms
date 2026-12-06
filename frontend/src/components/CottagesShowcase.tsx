@@ -31,15 +31,15 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
 
   return (
     <section className="section-pad max-w-7xl mx-auto" aria-labelledby="cottages-showcase-heading">
-      <h2 id="cottages-showcase-heading" className="section-heading mb-10 md:mb-12">
+      <h2 id="cottages-showcase-heading" className="section-heading mb-6 sm:mb-10 md:mb-12">
         Cottages
       </h2>
 
-      <div className="relative">
+      <div className="relative -mx-4 px-4 sm:mx-0 sm:px-0">
         <button
           type="button"
           onClick={() => scroll('left')}
-          className="absolute left-0 top-[min(42%,220px)] z-10 -translate-x-1/2 md:-translate-x-0 md:left-2 flex h-11 w-11 items-center justify-center rounded-full border border-sand-200 bg-sand-50/95 text-forest-800 shadow-md transition hover:bg-white"
+          className="absolute left-2 sm:left-0 md:left-2 top-[38%] z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-sand-200 bg-white/95 text-forest-800 shadow-md transition hover:bg-white"
           aria-label="Scroll cottages left"
         >
           <ChevronLeft />
@@ -47,7 +47,7 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
         <button
           type="button"
           onClick={() => scroll('right')}
-          className="absolute right-0 top-[min(42%,220px)] z-10 translate-x-1/2 md:translate-x-0 md:right-2 flex h-11 w-11 items-center justify-center rounded-full border border-sand-200 bg-sand-50/95 text-forest-800 shadow-md transition hover:bg-white"
+          className="absolute right-2 sm:right-0 md:right-2 top-[38%] z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-sand-200 bg-white/95 text-forest-800 shadow-md transition hover:bg-white"
           aria-label="Scroll cottages right"
         >
           <ChevronRight />
@@ -55,12 +55,12 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
 
         <div
           ref={scrollRef}
-          className="flex gap-6 md:gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-4 sm:gap-6 md:gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 px-10 sm:px-12 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
           {cottages.map((cottage) => (
             <article
               key={cottage._id}
-              className="group shrink-0 snap-start w-[min(72vw,280px)] sm:w-[300px] md:w-[min(28vw,320px)]"
+              className="group shrink-0 snap-start w-[min(68vw,260px)] sm:w-[280px] md:w-[min(28vw,320px)]"
             >
               <Link to={`/cottages/${cottage.slug}`} className="block overflow-hidden">
                 <img
