@@ -1,0 +1,71 @@
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
+async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(`${API}${path}`, {
+      headers: { 'Content-Type': 'application/json', ...options?.headers },
+      ...options,
+    });
+  } catch {
+    throw new Error(
+      'Cannot reach the Mashpi API. Start the backend with npm run dev in the backend folder.'
+    );
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || res.statusText);
+  return data as T;
+}
+
+export function authHeaders(token: string) {
+  return { Authorization: `Bearer ${token}` };
+}
+
+export const api = {
+  getCottages: () => request<import('./types').Cottage[]>('/cottages'),
+  getCottage: (slug: string) => request<import('./types').Cottage>(`/cottages/${slug}`),
+  checkAvailability: (slug: string, from: string, to: string) =>
+    request<{ available: boolean; checkInTime?: string; checkOutTime?: string }>(
+      `/cottages/${slug}/availability?from=${from}&to=${to}`
+    ),
+  getFarm: () => request<import('./types').Farm>('/farm'),
+  createBooking: (body: Record<string, unknown>) =>
+    request<import('./types').Booking>('/bookings', { method: 'POST', body: JSON.stringify(body) }),
+  getBooking: (code: string) => request<import('./types').Booking>(`/bookings/${code}`),
+  createCheckout: (bookingId: string) =>
+    request<{ url: string; demoMode?: boolean }>('/payments/create-checkout-session', {
+      method: 'POST',
+      body: JSON.stringify({ bookingId }),
+    }),
+  login: (email: string, password: string) =>
+    request<{ token: string; user: { name: string; email: string } }>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    }),
+  guestRegister: (name: string, email: string, password: string) =>
+    request<{ token: string; user: { id: string; name: string; email: string; role: string } }>(
+      '/auth/register',
+      { method: 'POST', body: JSON.stringify({ name, email, password }) }
+    ),
+  guestLogin: (email: string, password: string) =>
+    request<{ token: string; user: { id: string; name: string; email: string; role: string } }>(
+      '/auth/guest/login',
+      { method: 'POST', body: JSON.stringify({ email, password }) }
+    ),
+  authMe: (token: string) =>
+    request<{ user: { name: string; email: string; role: string } }>('/auth/me', {
+      headers: authHeaders(token),
+    }),
+  adminStats: (token: string) =>
+    request<import('./types').AdminStats>('/admin/stats', { headers: authHeaders(token) }),
+  adminBookings: (token: string) =>
+    request<import('./types').Booking[]>('/admin/bookings', { headers: authHeaders(token) }),
+  adminCottages: (token: string) =>
+    request<import('./types').Cottage[]>('/admin/cottages', { headers: authHeaders(token) }),
+  updateCottage: (token: string, id: string, body: Partial<import('./types').Cottage>) =>
+    request<import('./types').Cottage>(`/admin/cottages/${id}`, {
+      method: 'PUT',
+      headers: authHeaders(token),
+      body: JSON.stringify(body),
+    }),
+};

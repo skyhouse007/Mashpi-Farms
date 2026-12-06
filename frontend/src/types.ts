@@ -1,0 +1,70 @@
+export interface Faq {
+  _id?: string;
+  question: string;
+  answer: string;
+  order?: number;
+}
+
+export interface Cottage {
+  _id: string;
+  slug: string;
+  name: string;
+  tagline?: string;
+  description?: string;
+  longDescription?: string;
+  heroImage?: string;
+  gallery?: string[];
+  amenities?: string[];
+  maxGuests: number;
+  bedrooms: number;
+  pricePerNight: number;
+  checkInTime?: string;
+  checkOutTime?: string;
+  featured?: boolean;
+  faqs?: Faq[];
+  isActive?: boolean;
+}
+
+export interface Farm {
+  _id: string;
+  heroTitle?: string;
+  heroSubtitle?: string;
+  heroImage?: string;
+  about?: string;
+  philosophy?: string;
+  experiences?: { title: string; description: string; icon?: string }[];
+  sustainability?: string[];
+  gallery?: string[];
+  location?: {
+    address?: string;
+    city?: string;
+    region?: string;
+    coordinates?: { lat: number; lng: number };
+  };
+}
+
+export interface Booking {
+  _id: string;
+  cottage: Cottage | string;
+  guestName: string;
+  guestEmail: string;
+  guestPhone?: string;
+  checkInDate: string;
+  checkOutDate: string;
+  checkInTime?: string;
+  checkOutTime?: string;
+  guests: number;
+  nights: number;
+  totalAmount: number;
+  status: string;
+  paymentStatus: string;
+  confirmationCode?: string;
+  specialRequests?: string;
+}
+
+export interface AdminStats {
+  bookingsTotal: number;
+  revenue: number;
+  pendingBookings: number;
+  activeCottages: number;
+}
