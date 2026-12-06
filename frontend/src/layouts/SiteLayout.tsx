@@ -58,7 +58,7 @@ export function SiteLayout() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-sand-200/90 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between gap-3 min-h-[4.75rem] sm:min-h-[7rem] md:min-h-0 md:h-52 py-2 sm:py-3 md:py-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between gap-3 min-h-[9.5rem] sm:min-h-[12rem] md:min-h-0 md:h-52 py-3 sm:py-4 md:py-0">
           <Link to="/" className="flex items-center shrink min-w-0 bg-transparent" aria-label="Mashpi Farms — home">
             <img
               src="/mashpi-logo.png?v=3"

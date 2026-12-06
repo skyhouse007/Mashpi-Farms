@@ -56,7 +56,7 @@ export function HomePage() {
 
   return (
     <>
-      <section className="relative h-[min(70vh,820px)] min-h-[280px] sm:min-h-[420px] overflow-hidden" aria-label="Mashpi Farms estate photos">
+      <section className="relative h-[min(50vh,520px)] min-h-[200px] sm:min-h-[280px] md:min-h-[360px] overflow-hidden" aria-label="Mashpi Farms estate photos">
         <HeroSlideshow />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
       </section>
