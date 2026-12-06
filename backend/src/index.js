@@ -39,6 +39,12 @@ app.use((err, _req, res, _next) => {
 
 async function start() {
   const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/mashpifarms';
+  if (process.env.RENDER && !process.env.MONGODB_URI) {
+    console.error(
+      'MONGODB_URI is missing. In Render → Environment, add your MongoDB Atlas connection string (not localhost).'
+    );
+    process.exit(1);
+  }
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
   console.log('MongoDB connected');
   app.listen(PORT, () => console.log(`API listening on ${PORT}`));
