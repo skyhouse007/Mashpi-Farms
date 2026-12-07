@@ -6,7 +6,7 @@ import { datesOverlap } from '../utils/booking.js';
 const router = Router();
 
 router.get('/', async (_req, res) => {
-  const cottages = await Cottage.find({ isActive: true }).sort({ featured: -1, name: 1 });
+  const cottages = await Cottage.find({ isActive: true }).sort({ bedrooms: 1, name: 1 });
   res.json(cottages);
 });
 

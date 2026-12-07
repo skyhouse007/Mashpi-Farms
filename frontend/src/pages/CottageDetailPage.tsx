@@ -4,7 +4,7 @@ import { api } from '../api';
 import type { Cottage } from '../types';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { BookingPanel } from '../components/BookingPanel';
-import { getCottageBySlug } from '../data/cottagesFallback';
+import { COTTAGE_AMENITIES, getCottageBySlug } from '../data/cottagesFallback';
 
 export function CottageDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -66,7 +66,7 @@ export function CottageDetailPage() {
           <div>
             <h2 className="font-display text-3xl text-forest-950 mb-6">Amenities</h2>
             <ul className="grid sm:grid-cols-2 gap-3">
-              {(cottage.amenities || []).map((a) => (
+              {COTTAGE_AMENITIES.map((a) => (
                 <li key={a} className="flex gap-2 text-forest-700 text-sm">
                   <span className="text-gold-500">✓</span>
                   {a}

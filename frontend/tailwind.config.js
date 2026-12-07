@@ -21,6 +21,10 @@ export default {
           400: '#c9a962',
           500: '#b8944f',
         },
+        'footer-bg': '#121210',
+        'footer-text': '#d1d1c7',
+        'footer-muted': '#888883',
+        'footer-line': '#3a3a36',
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', 'Georgia', 'serif'],

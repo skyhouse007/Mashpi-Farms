@@ -30,7 +30,11 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
   };
 
   return (
-    <section className="section-pad max-w-7xl mx-auto" aria-labelledby="cottages-showcase-heading">
+    <section
+      id="cottages-showcase"
+      className="section-pad max-w-7xl mx-auto home-scroll-target"
+      aria-labelledby="cottages-showcase-heading"
+    >
       <h2 id="cottages-showcase-heading" className="section-heading mb-6 sm:mb-10 md:mb-12">
         Cottages
       </h2>
@@ -59,7 +63,7 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
         >
           {cottages.map((cottage) => (
             <article
-              key={cottage._id}
+              key={cottage.slug}
               className="group shrink-0 snap-start w-[min(68vw,260px)] sm:w-[280px] md:w-[min(28vw,320px)]"
             >
               <Link to={`/cottages/${cottage.slug}`} className="block overflow-hidden">

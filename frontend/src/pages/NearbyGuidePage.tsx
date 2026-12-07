@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FARM_LOCATION } from '../data/farmLocation';
+import { DiscoverNearbySection } from '../components/DiscoverNearbySection';
 import { NEARBY_GUIDE_INTRO, NEARBY_PLACES } from '../data/nearbyGuide';
 
 export function NearbyGuidePage() {
@@ -50,6 +51,8 @@ export function NearbyGuidePage() {
             Get directions
           </a>
         </div>
+        <DiscoverNearbySection />
+
         <Link to="/cottages" className="btn-primary inline-block mt-12">
           Book a cottage
         </Link>

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
 const SLIDES = [
-  { src: '/hero/slide-1.jpg', alt: 'Mashpi Farms garden pond surrounded by palms and bamboo' },
-  { src: '/hero/slide-2.jpg', alt: 'Mashpi Farms cottage and tropical gardens' },
-  { src: '/hero/slide-3.jpg', alt: 'Mashpi Farms villa with flowering vines and greenery' },
-  { src: '/hero/slide-4.jpg', alt: 'Mashpi Farms cottage at dusk with lit balcony and wooden roof' },
+  { src: '/hero/slide-1.jpg?v=2', alt: 'Tree-lined lawns at Mashpi Farms' },
+  { src: '/hero/slide-2.png?v=2', alt: 'Cottage wrapped in greenery at Mashpi Farms' },
+  { src: '/hero/slide-3.jpg?v=2', alt: 'Pool and gardens at Mashpi Farms' },
+  { src: '/hero/slide-4.jpg?v=2', alt: 'Nature walk through Mashpi Farms' },
 ];
 
 const INTERVAL_MS = 6000;

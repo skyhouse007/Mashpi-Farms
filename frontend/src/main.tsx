@@ -1,13 +1,34 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { ClerkProvider } from '@clerk/react';
 import App from './App';
+import { isClerkEnabled } from './config/clerk';
+import { clerkAppearance } from './config/clerkAppearance';
 import './index.css';
+
+const clerkPublishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.trim() ?? '';
+
+const router = (
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    {isClerkEnabled() ? (
+      <ClerkProvider
+        publishableKey={clerkPublishableKey}
+        afterSignOutUrl="/"
+        signInUrl="/login"
+        signUpUrl="/sign-up"
+        appearance={clerkAppearance}
+      >
+        {router}
+      </ClerkProvider>
+    ) : (
+      router
+    )}
   </StrictMode>
 );

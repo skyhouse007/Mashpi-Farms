@@ -2,7 +2,7 @@
 export const CONTACT = {
   phoneDisplay: '+91 91482 95680',
   phoneE164: '+919148295680',
-  email: 'reservations@mashpifarms.com',
+  email: 'mashpifarms@gmail.com',
   whatsappDefaultMessage: "Hello, I'd like to enquire about Mashpi Farms.",
 };
 

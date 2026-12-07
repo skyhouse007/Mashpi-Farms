@@ -2,27 +2,16 @@ import { useEffect, useState } from 'react';
 import { api } from '../api';
 import type { Farm } from '../types';
 import { FARM_LOCATION } from '../data/farmLocation';
+import { FARM_FALLBACK } from '../data/farmFallback';
 
 export function FarmPage() {
   const [farm, setFarm] = useState<Farm | null>(null);
-  const [error, setError] = useState('');
 
   useEffect(() => {
-    api
-      .getFarm()
-      .then(setFarm)
-      .catch((e) => setError(e.message));
+    api.getFarm().then(setFarm).catch(() => setFarm(FARM_FALLBACK));
   }, []);
 
-  if (error) {
-    return (
-      <div className="section-pad max-w-3xl mx-auto">
-        <p className="text-red-700">{error}. Start the API and run seed.</p>
-      </div>
-    );
-  }
-
-  if (!farm) return <div className="section-pad text-center text-forest-600">Loading estate…</div>;
+  if (!farm) return <div className="section-pad text-center text-forest-600">Loading…</div>;
 
   return (
     <>

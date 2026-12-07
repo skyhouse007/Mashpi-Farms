@@ -1,9 +1,32 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { SignUp } from '@clerk/react';
 import { api } from '../api';
 import { setGuestSession } from '../guestAuth';
+import { isClerkEnabled } from '../config/clerk';
+import { clerkAppearance } from '../config/clerkAppearance';
+import { ClerkAuthPage } from '../components/ClerkAuthPage';
 
 export function SignUpPage() {
+  if (isClerkEnabled()) {
+    return (
+      <ClerkAuthPage>
+        <SignUp
+          routing="path"
+          path="/sign-up"
+          signInUrl="/login"
+          fallbackRedirectUrl="/"
+          forceRedirectUrl="/"
+          appearance={clerkAppearance}
+        />
+      </ClerkAuthPage>
+    );
+  }
+
+  return <GuestSignUpForm />;
+}
+
+function GuestSignUpForm() {
   const navigate = useNavigate();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

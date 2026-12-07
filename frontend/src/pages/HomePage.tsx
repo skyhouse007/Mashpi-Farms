@@ -1,28 +1,58 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { api } from '../api';
-import type { Cottage, Farm } from '../types';
+import type { Cottage } from '../types';
 import { COTTAGES_FALLBACK } from '../data/cottagesFallback';
+
+function uniqueCottagesBySlug(list: Cottage[]): Cottage[] {
+  const seen = new Set<string>();
+  return list.filter((c) => {
+    if (seen.has(c.slug)) return false;
+    seen.add(c.slug);
+    return true;
+  });
+}
 import { HeroSlideshow } from '../components/HeroSlideshow';
 import { LocationSection } from '../components/LocationSection';
 import { FarmGallerySection } from '../components/FarmGallerySection';
+import { LocationAboutSection } from '../components/LocationAboutSection';
+import { RegionExploreSection } from '../components/RegionExploreSection';
 import { CottagesShowcase } from '../components/CottagesShowcase';
+import { ReturnToWhatIsRealSection } from '../components/ReturnToWhatIsRealSection';
+import { SoilToPlateSection } from '../components/SoilToPlateSection';
+import { ThreeWaysToStaySection } from '../components/ThreeWaysToStaySection';
+import { MotherNatureSection } from '../components/MotherNatureSection';
+import { TogetherAtMashpiSection } from '../components/TogetherAtMashpiSection';
+import { scrollToHomeSection } from '../utils/homeSections';
 
 export function HomePage() {
+  const location = useLocation();
   const [cottages, setCottages] = useState<Cottage[]>([]);
-  const [farm, setFarm] = useState<Farm | null>(null);
   const [arrival, setArrival] = useState('');
   const [departure, setDeparture] = useState('');
   const [cottageSlug, setCottageSlug] = useState('');
   const [adults, setAdults] = useState(2);
   const [kids, setKids] = useState(0);
+  const [storyExpanded, setStoryExpanded] = useState(false);
+
+  useEffect(() => {
+    const scrollTo = (location.state as { scrollTo?: string } | null)?.scrollTo;
+    if (!scrollTo) return;
+    const timer = window.setTimeout(() => {
+      scrollToHomeSection(scrollTo);
+      window.history.replaceState({}, '', '/');
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [location.state]);
 
   useEffect(() => {
     api
       .getCottages()
-      .then((list) => setCottages(list.length ? list : COTTAGES_FALLBACK))
-      .catch(() => setCottages(COTTAGES_FALLBACK));
-    api.getFarm().then(setFarm).catch(console.error);
+      .then((list) => {
+        const source = list.length ? list : COTTAGES_FALLBACK;
+        setCottages(uniqueCottagesBySlug(source));
+      })
+      .catch(() => setCottages(uniqueCottagesBySlug(COTTAGES_FALLBACK)));
   }, []);
 
   const displayCottages = cottages.length ? cottages : COTTAGES_FALLBACK;
@@ -56,20 +86,37 @@ export function HomePage() {
 
   return (
     <>
-      <section className="relative h-[min(50vh,520px)] min-h-[200px] sm:min-h-[280px] md:min-h-[360px] overflow-hidden" aria-label="Mashpi Farms estate photos">
+      <section className="relative h-[min(72vh,720px)] min-h-[280px] sm:min-h-[400px] md:min-h-[520px] overflow-hidden" aria-label="Mashpi Farms estate photos">
         <HeroSlideshow />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
       </section>
 
+      <ReturnToWhatIsRealSection
+        showReadMore={!storyExpanded}
+        onReadMore={() => setStoryExpanded(true)}
+      />
+
+      {storyExpanded && (
+        <>
+          <SoilToPlateSection />
+          <TogetherAtMashpiSection />
+          <MotherNatureSection />
+          <ThreeWaysToStaySection />
+          <LocationAboutSection />
+          <div className="section-pad !pt-0 bg-sand-50 border-t border-sand-200 text-center">
+            <button
+              type="button"
+              onClick={() => setStoryExpanded(false)}
+              className="text-xs uppercase tracking-widest text-forest-600 hover:text-forest-900 border-b border-sand-300 pb-0.5"
+            >
+              Read less
+            </button>
+          </div>
+        </>
+      )}
+
       <section className="section-pad max-w-7xl mx-auto !pb-12 text-center">
-        <h1 className="section-heading max-w-4xl mx-auto">
-          {farm?.heroTitle || 'Mashpi Farms'}
-        </h1>
-        <p className="section-lead mt-6 max-w-2xl mx-auto">
-          {farm?.heroSubtitle ||
-            'Where rainforest silence meets intentional luxury—three cottages, one living farm.'}
-        </p>
-        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center items-stretch sm:items-center px-2 sm:px-0">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center items-stretch sm:items-center px-2 sm:px-0">
           <Link to="/cottages" className="btn-primary">
             View cottages
           </Link>
@@ -84,10 +131,10 @@ export function HomePage() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 bg-white p-4 sm:p-6 md:p-8 border border-forest-800/10 shadow-2xl"
           onSubmit={(e) => e.preventDefault()}
         >
-          <p className="sm:col-span-2 lg:col-span-6 text-xs uppercase tracking-widest text-gold-500">
+          <p className="sm:col-span-2 lg:col-span-6 ui-label text-gold-500 tracking-widest">
             Plan your escape
           </p>
-          <label className="text-xs text-forest-600 uppercase">
+          <label className="ui-label">
             Arrival
             <input
               type="date"
@@ -96,7 +143,7 @@ export function HomePage() {
               className="mt-2 w-full border border-sand-200 px-3 py-2"
             />
           </label>
-          <label className="text-xs text-forest-600 uppercase">
+          <label className="ui-label">
             Departure
             <input
               type="date"
@@ -106,7 +153,7 @@ export function HomePage() {
               className="mt-2 w-full border border-sand-200 px-3 py-2"
             />
           </label>
-          <label className="text-xs text-forest-600 uppercase">
+          <label className="ui-label">
             Cottage
             <select
               value={cottageSlug}
@@ -121,7 +168,7 @@ export function HomePage() {
               ))}
             </select>
           </label>
-          <label className="text-xs text-forest-600 uppercase">
+          <label className="ui-label">
             Adults
             <select
               value={adults}
@@ -139,7 +186,7 @@ export function HomePage() {
               ))}
             </select>
           </label>
-          <label className="text-xs text-forest-600 uppercase">
+          <label className="ui-label">
             Kids
             <select
               value={kids}
@@ -162,45 +209,9 @@ export function HomePage() {
         </form>
       </section>
 
-      <section className="section-pad bg-white">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
-          <div className="order-2 lg:order-1">
-            <h2 className="section-heading mb-6">
-              Luxury that listens to the land
-            </h2>
-            <p className="text-forest-700 leading-relaxed mb-4">{farm?.about}</p>
-            <p className="text-forest-600 italic font-display text-xl">{farm?.philosophy}</p>
-            <Link to="/farm" className="section-link">
-              Read our story
-            </Link>
-          </div>
-          <img
-            src="/images/philosophy-cottage.jpg"
-            alt="Mashpi Farms cottage wrapped in flowering vines and tropical gardens"
-            className="order-1 lg:order-2 w-full aspect-[4/3] sm:aspect-auto sm:h-[min(520px,70vw)] object-cover shadow-lg"
-          />
-        </div>
-      </section>
+      <RegionExploreSection />
 
       <FarmGallerySection />
-
-      <section className="section-pad bg-white border-t border-sand-200">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
-          <img
-            src="/hero/slide-1.jpg"
-            alt="Garden pond and palms at Mashpi Farms, near day-trip trails in Karnataka"
-            className="w-full aspect-[4/3] sm:aspect-auto sm:h-[min(520px,70vw)] object-cover shadow-lg"
-          />
-          <div>
-            <h2 className="section-heading mb-6">
-              Nearby things to do
-            </h2>
-            <Link to="/nearby" className="section-link">
-              Explore the guide
-            </Link>
-          </div>
-        </div>
-      </section>
 
       <CottagesShowcase cottages={displayCottages} />
 

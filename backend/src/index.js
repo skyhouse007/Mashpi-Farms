@@ -8,6 +8,9 @@ import farmRoutes from './routes/farm.js';
 import bookingRoutes from './routes/bookings.js';
 import paymentRoutes from './routes/payments.js';
 import adminRoutes from './routes/admin.js';
+import nearbyRoutes from './routes/nearby.js';
+import placesRoutes from './routes/places.js';
+import cronRoutes from './routes/cron.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -27,6 +30,9 @@ app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'mashpifarms
 app.use('/api/auth', authRoutes);
 app.use('/api/cottages', cottageRoutes);
 app.use('/api/farm', farmRoutes);
+app.use('/api/nearby-places', nearbyRoutes);
+app.use('/api/places', placesRoutes);
+app.use('/api/cron', cronRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);

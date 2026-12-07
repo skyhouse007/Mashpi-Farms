@@ -29,6 +29,23 @@ export const api = {
       `/cottages/${slug}/availability?from=${from}&to=${to}`
     ),
   getFarm: () => request<import('./types').Farm>('/farm'),
+  getNearbyPlaces: () =>
+    request<{
+      places: import('./data/nearbyVisitPlaces').NearbyVisitPlace[];
+      mashpi: import('./data/nearbyVisitPlaces').NearbyVisitPlace;
+      meta: { dataSource: string; googleConfigured: boolean };
+    }>('/nearby-places'),
+  getDiscoverPlaces: () =>
+    request<{
+      items: import('./data/nearbyVisitPlaces').DiscoverPlace[];
+      meta: { syncedAt: string | null; googleConfigured: boolean };
+    }>('/nearby-places/discover'),
+  placesAutocomplete: (input: string) =>
+    request<{ suggestions: { placeId: string; label: string }[]; configured?: boolean }>(
+      `/places/autocomplete?input=${encodeURIComponent(input)}`
+    ),
+  directionsToFarmUrl: (placeId: string) =>
+    request<{ url: string }>(`/places/directions-to-farm?placeId=${encodeURIComponent(placeId)}`),
   createBooking: (body: Record<string, unknown>) =>
     request<import('./types').Booking>('/bookings', { method: 'POST', body: JSON.stringify(body) }),
   getBooking: (code: string) => request<import('./types').Booking>(`/bookings/${code}`),

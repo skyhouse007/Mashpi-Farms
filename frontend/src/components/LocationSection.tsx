@@ -1,12 +1,8 @@
 import { FARM_LOCATION } from '../data/farmLocation';
+import { AIRPORT_TRAVEL_TIMES } from '../data/locationAbout';
 import { CONTACT, whatsappHref } from '../data/contact';
 import { WhatsAppIcon } from './WhatsAppIcon';
-
-const AIRPORTS = [
-  '1 hr 30 min from Kempegowda International Airport, Bangalore',
-  '2 hr 30 min from Mysuru Airport',
-  '4 hr from Mangaluru International Airport',
-];
+import { DirectionsFromInput } from './DirectionsFromInput';
 
 function PinIcon() {
   return (
@@ -40,14 +36,18 @@ export function LocationSection() {
   return (
     <section className="relative min-h-0 py-8 sm:min-h-[480px] lg:min-h-[620px] flex items-center overflow-hidden">
       <img
-        src="/hero/slide-4.jpg"
-        alt=""
+        src="/images/location-lawn.jpg"
+        alt="Lawns and trees at Mashpi Farms, Gauribidanur"
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/35 to-forest-950/15" />
+      <div className="absolute inset-0 bg-forest-950/55" aria-hidden />
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-forest-950/80 via-forest-950/65 to-forest-950/85"
+        aria-hidden
+      />
 
-      <div className="relative w-full section-pad">
-        <div className="max-w-5xl mx-auto text-sand-50 px-2 sm:px-6 py-6 sm:py-10 md:px-12 md:py-14">
+      <div className="relative z-10 w-full section-pad">
+        <div className="max-w-5xl mx-auto text-white px-2 sm:px-6 py-6 sm:py-10 md:px-12 md:py-14 drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)]">
           <LocationHeader />
           <LocationGrid />
           <LocationFooter />
@@ -60,7 +60,9 @@ export function LocationSection() {
 function LocationHeader() {
   return (
     <div className="text-center mb-10 md:mb-12">
-      <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide">{FARM_LOCATION.name}</h2>
+      <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide text-white">
+        {FARM_LOCATION.name}
+      </h2>
       <div className="flex items-center justify-center gap-4 mt-5 max-w-xs mx-auto">
         <span className="h-px flex-1 bg-gold-400/70" />
         <span className="text-gold-400 text-base" aria-hidden>
@@ -74,12 +76,12 @@ function LocationHeader() {
 
 function LocationGrid() {
   return (
-    <div className="grid md:grid-cols-2 md:divide-x md:divide-sand-50/20 gap-10 md:gap-0 items-start">
+    <div className="grid md:grid-cols-2 md:divide-x md:divide-white/25 gap-10 md:gap-0 items-start">
       <div className="md:pr-10 flex gap-4">
         <PinIcon />
         <div>
-          <p className="text-xs uppercase tracking-widest text-gold-400 mb-3">Farm address</p>
-          <address className="text-sm md:text-base leading-relaxed not-italic text-sand-100">
+          <p className="text-xs sm:text-sm uppercase tracking-widest text-gold-400 mb-3">Farm address</p>
+          <address className="text-base md:text-lg leading-relaxed not-italic text-white/95">
             {FARM_LOCATION.name}
             <br />
             {FARM_LOCATION.plusCode}, {FARM_LOCATION.line1}
@@ -90,7 +92,7 @@ function LocationGrid() {
             href={FARM_LOCATION.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block mt-5 text-xs uppercase tracking-widest text-sand-50 border-b border-gold-400 pb-0.5 hover:text-gold-400"
+            className="inline-block mt-5 text-xs sm:text-sm uppercase tracking-widest text-white border-b border-gold-400 pb-0.5 hover:text-gold-300"
           >
             Open in Google Maps
           </a>
@@ -98,18 +100,19 @@ function LocationGrid() {
       </div>
 
       <div className="md:pl-10">
-        <p className="text-xs uppercase tracking-widest text-gold-400 mb-3 text-center md:text-left">
+        <p className="text-xs sm:text-sm uppercase tracking-widest text-gold-400 mb-3 text-center md:text-left">
           Getting here
         </p>
-        <p className="font-mono text-sm text-sand-200 mb-5 text-center md:text-left">{FARM_LOCATION.plusCode}</p>
+        <p className="font-mono text-base text-white/90 mb-5 text-center md:text-left">{FARM_LOCATION.plusCode}</p>
         <ul className="space-y-4">
-          {AIRPORTS.map((line) => (
-            <li key={line} className="flex gap-3 text-sm text-sand-100 leading-snug">
+          {AIRPORT_TRAVEL_TIMES.map((line) => (
+            <li key={line} className="flex gap-3 text-base md:text-lg text-white/95 leading-snug">
               <PlaneIcon />
               <span>{line}</span>
             </li>
           ))}
         </ul>
+        <DirectionsFromInput />
       </div>
     </div>
   );
@@ -117,7 +120,7 @@ function LocationGrid() {
 
 function LocationFooter() {
   return (
-    <div className="flex flex-col items-stretch sm:items-center sm:flex-row flex-wrap justify-center gap-4 sm:gap-5 mt-8 md:mt-12 pt-6 sm:pt-8 border-t border-sand-50/15 text-sm text-sand-100 text-center sm:text-left">
+    <div className="flex flex-col items-stretch sm:items-center sm:flex-row flex-wrap justify-center gap-4 sm:gap-5 mt-8 md:mt-12 pt-6 sm:pt-8 border-t border-white/20 text-base text-white/95 text-center sm:text-left">
       <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
         <PhoneIcon />
         <span className="break-words">
