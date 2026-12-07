@@ -1,6 +1,7 @@
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { getApiBaseUrl } from './config/apiBase';
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  const API = getApiBaseUrl();
   let res: Response;
   try {
     res = await fetch(`${API}${path}`, {
@@ -8,8 +9,11 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
       ...options,
     });
   } catch {
+    const local = typeof window !== 'undefined' && window.location.hostname === 'localhost';
     throw new Error(
-      'Cannot reach the Mashpi API. Start the backend with npm run dev in the backend folder.'
+      local
+        ? 'Cannot reach the Mashpi API. Start the backend with npm run dev in the backend folder.'
+        : 'Cannot reach the Mashpi API. Check VITE_API_URL on your host and CLIENT_URL on Render includes this site.'
     );
   }
   const data = await res.json().catch(() => ({}));

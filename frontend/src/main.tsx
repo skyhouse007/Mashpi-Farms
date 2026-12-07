@@ -5,7 +5,10 @@ import { ClerkProvider } from '@clerk/react';
 import App from './App';
 import { isClerkEnabled } from './config/clerk';
 import { clerkAppearance } from './config/clerkAppearance';
+import { logProductionDeployHints } from './config/deployCheck';
 import './index.css';
+
+logProductionDeployHints();
 
 const clerkPublishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.trim() ?? '';
 

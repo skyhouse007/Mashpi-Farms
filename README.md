@@ -105,8 +105,15 @@ See `backend/.env.example` and `frontend/.env.example`.
 
 ## Production
 
-
+**API (Render):** `https://mashpi.onrender.com` — health check: `/api/health`
 
 Build frontend: `cd frontend && npm run build`  
 
-Serve API with `NODE_ENV=production` and configure `CLIENT_URL` for CORS.
+| Where | What to set |
+| --- | --- |
+| **Render → API env** | `CLIENT_URL` = your live site origin(s), comma-separated (include `http://localhost:5173` if you still develop against production API). Set `API_PUBLIC_URL=https://mashpi.onrender.com` for Google place photo URLs. |
+| **Frontend host env** (set **before** `npm run build` — Vite bakes these in) | `VITE_API_URL=https://mashpi.onrender.com/api` (**not** `localhost` on Vercel), `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_GOOGLE_MAPS_API_KEY`, `VITE_GOOGLE_MAP_ID` |
+| **Clerk Dashboard** | **Domains** → add your live site (e.g. `https://your-app.pages.dev`). **Paths** → sign-in `/login`, sign-up `/sign-up`. |
+| **Google Cloud** | Browser key: HTTP referrers must include your live origin (`https://your-domain.com/*`). Server key on Render: `GOOGLE_PLACES_API_KEY` for autocomplete & nearby data. |
+
+Turn off `VITE_ADMIN_SKIP_AUTH` on any public frontend deploy.
