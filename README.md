@@ -109,6 +109,8 @@ See `backend/.env.example` and `frontend/.env.example`.
 
 Build frontend: `cd frontend && npm run build`  
 
+**Vercel:** set Root Directory to `frontend`. `frontend/vercel.json` rewrites all routes to `index.html` so `/login`, `/cottages/:slug`, etc. work (SPA).  
+
 | Where | What to set |
 | --- | --- |
 | **Render → API env** | `CLIENT_URL` = your live site origin(s), comma-separated (include `http://localhost:5173` if you still develop against production API). Set `API_PUBLIC_URL=https://mashpi.onrender.com` for Google place photo URLs. |

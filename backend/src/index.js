@@ -17,17 +17,45 @@ const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/$/, ''))
   .filter(Boolean);
+
+function isAllowedCorsOrigin(origin) {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/$/, '');
+  if (allowedOrigins.includes(normalized)) return true;
+
+  try {
+    const { hostname, protocol } = new URL(normalized);
+    for (const entry of allowedOrigins) {
+      if (!entry.includes('*')) continue;
+      const [entryProtocol, rest] = entry.split('://');
+      if (!rest) continue;
+      if (entryProtocol !== protocol) continue;
+      const pattern = rest.replace(/\/$/, '');
+      if (pattern.startsWith('*.')) {
+        const suffix = pattern.slice(1);
+        if (hostname === suffix.slice(1) || hostname.endsWith(suffix)) return true;
+      }
+    }
+  } catch {
+    return false;
+  }
+
+  return false;
+}
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (isAllowedCorsOrigin(origin)) {
         callback(null, true);
         return;
       }
-      callback(new Error(`CORS blocked origin: ${origin}`));
+      if (origin && process.env.NODE_ENV !== 'test') {
+        console.warn(`CORS blocked origin: ${origin}. Add it to CLIENT_URL on Render.`);
+      }
+      callback(null, false);
     },
     credentials: true,
   })
