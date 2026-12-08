@@ -17,6 +17,7 @@ import { LocationSection } from '../components/LocationSection';
 import { FarmGallerySection } from '../components/FarmGallerySection';
 import { LocationAboutSection } from '../components/LocationAboutSection';
 import { RegionExploreSection } from '../components/RegionExploreSection';
+import { FarmExperiencesSection } from '../components/FarmExperiencesSection';
 import { CottagesShowcase } from '../components/CottagesShowcase';
 import { ReturnToWhatIsRealSection } from '../components/ReturnToWhatIsRealSection';
 import { SoilToPlateSection } from '../components/SoilToPlateSection';
@@ -210,6 +211,8 @@ export function HomePage() {
       </section>
 
       <RegionExploreSection />
+
+      <FarmExperiencesSection />
 
       <FarmGallerySection />
 

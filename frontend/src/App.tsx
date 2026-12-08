@@ -6,6 +6,7 @@ import { FarmPage } from './pages/FarmPage';
 import { NearbyGuidePage } from './pages/NearbyGuidePage';
 import { CottagesPage } from './pages/CottagesPage';
 import { CottageDetailPage } from './pages/CottageDetailPage';
+import { ExperienceDetailPage } from './pages/ExperienceDetailPage';
 import { BookingSuccessPage } from './pages/BookingSuccessPage';
 import { BookingCancelPage } from './pages/BookingCancelPage';
 import { LoginPage } from './pages/LoginPage';
@@ -16,16 +17,20 @@ import { AdminCottagesPage } from './pages/admin/AdminCottagesPage';
 import { RequireAdmin } from './components/RequireAdmin';
 import { AdminLoginRoute } from './components/AdminLoginRoute';
 import { Navigate } from 'react-router-dom';
+import { ScrollToTop } from './components/ScrollToTop';
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
       <Route element={<SiteLayout />}>
         <Route index element={<HomePage />} />
         <Route path="farm" element={<FarmPage />} />
         <Route path="nearby" element={<NearbyGuidePage />} />
         <Route path="cottages" element={<CottagesPage />} />
         <Route path="cottages/:slug" element={<CottageDetailPage />} />
+        <Route path="experiences/:slug" element={<ExperienceDetailPage />} />
         <Route path="booking/success" element={<BookingSuccessPage />} />
         <Route path="booking/cancel" element={<BookingCancelPage />} />
         <Route path="login" element={<LoginPage />} />
@@ -46,6 +51,7 @@ export default function App() {
           <Route path="cottages" element={<AdminCottagesPage />} />
         </Route>
       </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 }
