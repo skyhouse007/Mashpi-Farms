@@ -14,12 +14,15 @@ export const COTTAGES_FALLBACK: Cottage[] = [
   {
     _id: 'fallback-lake',
     slug: 'lake-house',
-    name: 'The Glass Cottage',
+    name: 'Mauna',
     tagline: '1 BHK · Landscape on every side',
     description:
       'A one-bedroom cottage at the top of the farm, with full glass walls—wake with the landscape all around you.',
-    longDescription:
-      'The Glass Cottage is perched where the farm opens wide. Floor-to-ceiling glass brings the canopy and sky into the room; reclaimed wood and local linens keep the space grounded. Ideal for couples and solo resets, with farm breakfast and walking trails included.',
+    longDescription: `Mauna means silence, not an empty one but the kind that fills you up. Set within Mashpi Farms, Mauna is your quiet corner of nature, where nothing asks for your attention and everything gently earns it.
+
+Wake to birdsong, enjoy farm-fresh organic meals, read, reflect, or simply sit with the trees and let your thoughts settle.
+
+Mauna: where silence speaks.`,
     heroImage: '/hero/slide-4.jpg',
     gallery: [
       '/hero/slide-4.jpg',
@@ -55,12 +58,15 @@ export const COTTAGES_FALLBACK: Cottage[] = [
   {
     _id: 'fallback-earth',
     slug: 'earth-cottage',
-    name: 'The Green Cottage',
+    name: 'Aranya',
     tagline: '1 BHK · Lawn, tea, and long conversations',
     description:
       'A one-bedroom cottage that opens onto a lush lawn—for slow tea, barefoot mornings, and unhurried time near Bangalore.',
-    longDescription:
-      'The Green Cottage sits beside open lawn and gardens. Cross-ventilation keeps summers comfortable; a yoga deck and permaculture paths are steps from your door—ideal for digital-detox weekends under two hours from the city.',
+    longDescription: `Tucked within the greenery of Mashpi Farms, Aranya is your private corner of calm. Wake to birdsong, step out into fresh air and open space, and let the day unfold slowly.
+
+Enjoy farm-fresh organic meals, take a dip in the pool, play a board game, or simply sit among the trees and do nothing at all.
+
+Aranya: your home in the heart of nature.`,
     heroImage: '/hero/slide-3.jpg',
     gallery: [
       '/hero/slide-3.jpg',
@@ -96,12 +102,15 @@ export const COTTAGES_FALLBACK: Cottage[] = [
   {
     _id: 'fallback-canopy',
     slug: 'canopy-villa',
-    name: 'The Family Cottage',
+    name: 'Tejasvi',
     tagline: '2 BHK · Room for quiet, shared',
     description:
       'A two-bedroom cottage for those who like their quiet shared—twin bedrooms, shared living, and deck space near Bangalore.',
-    longDescription:
-      'The Family Cottage is Mashpi’s spacious two-bedroom stay: room for parents, children, or friends without giving up the calm of the farm. Locally sourced teak and stone, filtered morning light, and organic farm-to-table dining on request.',
+    longDescription: `Tejasvi means radiant, and that is how your days here are meant to feel. Set within Mashpi Farms, Tejasvi is your bright corner of nature, made for slow mornings, golden evenings and a fresh spark of energy.
+
+Wake to birdsong, enjoy farm-fresh organic meals, take a dip in the pool, or sit back and watch the light move across the trees.
+
+Tejasvi: come rest, leave glowing.`,
     heroImage: '/images/family-cottage.png',
     gallery: [
       '/images/family-cottage.png',

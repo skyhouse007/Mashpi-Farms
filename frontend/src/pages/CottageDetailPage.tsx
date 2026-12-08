@@ -57,7 +57,7 @@ export function CottageDetailPage() {
       <section className="section-pad max-w-7xl mx-auto grid lg:grid-cols-3 gap-8 lg:gap-16">
         <div className="lg:col-span-2 space-y-12">
           <div>
-            <h2 className="font-display text-3xl text-forest-950 mb-4">The residence</h2>
+            <h2 className="font-display text-3xl text-forest-950 mb-4">Welcome to {cottage.name}</h2>
             <p className="text-forest-700 leading-relaxed whitespace-pre-line">
               {cottage.longDescription || cottage.description}
             </p>
