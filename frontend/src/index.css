@@ -154,14 +154,14 @@
     height: var(--site-header-h);
     max-height: var(--site-header-h);
     color: var(--hero-brand-moment-bg);
-    background-color: #3f3f2c;
-    border-left-color: #3f3f2c;
+    background-color: #66140e;
+    border-left-color: #66140e;
   }
 
   .site-header-book:hover {
     color: var(--hero-brand-moment-bg);
-    background-color: #323222;
-    border-left-color: #323222;
+    background-color: #52100b;
+    border-left-color: #52100b;
   }
 
   .site-header--overlay .site-header__side--start,
@@ -344,8 +344,38 @@
     color: var(--header-book-fg);
   }
 
+  .time-for-the-soul-section {
+    @apply border-t;
+    background-color: #839958;
+    color: #f5f7f0;
+    border-color: rgb(255 255 255 / 0.14);
+  }
+
+  .time-for-the-soul-section #time-for-the-soul-heading {
+    @apply font-display font-normal;
+    color: #f5f7f0;
+  }
+
+  .time-for-the-soul-section p {
+    color: #f5f7f0;
+  }
+
+  .time-for-the-soul-section__contact-link {
+    @apply no-underline transition-opacity;
+    color: #f5f7f0;
+  }
+
+  .time-for-the-soul-section__contact-link:hover {
+    opacity: 0.85;
+  }
+
+  .time-for-the-soul-section__contact-icon {
+    color: #f5f7f0;
+  }
+
   .time-for-the-soul-section__contacts {
     @apply m-0 p-0;
+    color: #f5f7f0;
   }
 
   .reservations-page {
@@ -788,12 +818,12 @@
 
   .time-for-the-soul-section__cta {
     @apply inline-flex items-center justify-center rounded-none px-10 sm:px-14 py-3.5 sm:py-4 text-sm sm:text-base font-semibold uppercase tracking-[0.22em] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-50;
-    background-color: #3f3f2c;
+    background-color: #66140e;
     color: var(--hero-brand-moment-bg);
   }
 
   .time-for-the-soul-section__cta:hover {
-    background-color: #323222;
+    background-color: #52100b;
   }
 
   .region-explore-sidebar {
@@ -906,7 +936,7 @@
   }
 
   .site-footer__policies {
-    @apply flex flex-col gap-3 mt-8 w-full;
+    @apply flex flex-col gap-3 w-full;
   }
 
   .site-footer__policy-link {
@@ -952,12 +982,15 @@
 
   .site-footer__pill-btn {
     @apply inline-flex items-center justify-center mt-6 px-8 py-2.5 rounded-full border text-xs font-semibold uppercase tracking-[0.18em] transition;
-    border-color: var(--footer-pill-border);
-    color: var(--footer-text);
+    background-color: #66140e;
+    border-color: #66140e;
+    color: var(--hero-brand-moment-bg);
   }
 
   .site-footer__pill-btn:hover {
-    background-color: var(--footer-pill-hover-bg);
+    background-color: #52100b;
+    border-color: #52100b;
+    color: var(--hero-brand-moment-bg);
   }
 
   .site-footer__address {
@@ -1096,12 +1129,12 @@
 
   .home-query-widget__label {
     @apply flex flex-1 items-center justify-center min-h-[10.5rem] py-5 transition;
-    background-color: #3f3f2c;
+    background-color: #66140e;
     color: var(--hero-brand-moment-bg);
   }
 
   .home-query-widget__label:hover {
-    background-color: #323222;
+    background-color: #52100b;
   }
 
   .home-query-widget__label-text {

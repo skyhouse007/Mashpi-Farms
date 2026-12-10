@@ -82,14 +82,6 @@ export function SiteLayout() {
         <div className="site-footer__inner section-pad !py-12 md:!py-16 max-w-7xl mx-auto">
           <div className="site-footer__grid">
             <div className="site-footer__col">
-              <Link to="/" className="footer-logo-link inline-block" aria-label="Mashpi Farms — home">
-                <img
-                  src="/mashpi-logo.png?v=3"
-                  alt="Mashpi Farms — Back to the roots"
-                  className="footer-logo"
-                  decoding="async"
-                />
-              </Link>
               <nav className="site-footer__policies" aria-label="Policies">
                 <Link to="/cancellation-refund" className="site-footer__policy-link">
                   Cancellation &amp; Refund Policy

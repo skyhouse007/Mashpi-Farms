@@ -2,7 +2,7 @@ import { CONTACT, whatsappHref } from '../data/contact';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { openMashpiQueryPanel } from '../utils/homeQuery';
 
-const contactLinkClass = 'text-[var(--header-book-fg)] no-underline hover:opacity-80 transition-opacity';
+const contactLinkClass = 'time-for-the-soul-section__contact-link';
 
 function MailIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -34,36 +34,36 @@ export function TimeForTheSoulSection() {
   return (
     <section
       id="time-for-the-soul"
-      className="time-for-the-soul-section section-pad border-t border-sand-200 bg-sand-50 text-center"
+      className="time-for-the-soul-section section-pad text-center"
       aria-labelledby="time-for-the-soul-heading"
     >
       <div className="max-w-3xl mx-auto">
         <h2
           id="time-for-the-soul-heading"
-          className="font-display text-2xl sm:text-3xl md:text-4xl tracking-[0.2em] uppercase text-[var(--header-book-fg)]"
+          className="text-2xl sm:text-3xl md:text-4xl tracking-[0.2em] uppercase"
         >
           Time for the soul
         </h2>
 
-        <p className="mt-8 text-forest-700 text-lg sm:text-xl leading-relaxed font-light">
+        <p className="mt-8 text-lg sm:text-xl leading-relaxed font-light">
           Beautiful weather, stunning views and a quick drive from Kempegowda International Airport, Bangalore. While we
           are perfectly located for a long layover, we are sure you will want to stay longer.
         </p>
 
-        <p className="mt-6 text-forest-700 text-lg sm:text-xl leading-relaxed font-light">
+        <p className="mt-6 text-lg sm:text-xl leading-relaxed font-light">
           For more details, tariffs and availability, get in touch with us
         </p>
 
-        <ul className="time-for-the-soul-section__contacts mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-8 text-sm sm:text-base text-forest-800 font-light">
+        <ul className="time-for-the-soul-section__contacts mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-8 text-sm sm:text-base font-light">
           <li className="list-none">
             <a href={`mailto:${CONTACT.email}`} className={`inline-flex items-center gap-2 ${contactLinkClass}`}>
-              <MailIcon className="w-4 h-4 shrink-0 text-forest-600" />
+              <MailIcon className="time-for-the-soul-section__contact-icon w-4 h-4 shrink-0" />
               <span>{CONTACT.email}</span>
             </a>
           </li>
           <li className="list-none">
             <a href={`tel:${CONTACT.phoneE164}`} className={`inline-flex items-center gap-2 ${contactLinkClass}`}>
-              <PhoneIcon className="w-4 h-4 shrink-0 text-forest-600" />
+              <PhoneIcon className="time-for-the-soul-section__contact-icon w-4 h-4 shrink-0" />
               <span>{CONTACT.phoneDisplay}</span>
             </a>
           </li>
@@ -74,7 +74,7 @@ export function TimeForTheSoulSection() {
               rel="noopener noreferrer"
               className={`inline-flex items-center gap-2 ${contactLinkClass}`}
             >
-              <WhatsAppIcon className="w-4 h-4 shrink-0 text-forest-600" />
+              <WhatsAppIcon className="time-for-the-soul-section__contact-icon w-4 h-4 shrink-0" />
               <span>WhatsApp</span>
             </a>
           </li>
