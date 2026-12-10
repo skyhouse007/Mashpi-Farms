@@ -140,7 +140,7 @@
   }
 
   .site-header__side--end {
-    @apply col-start-3 flex items-stretch justify-end;
+    @apply col-start-3 flex items-center justify-end pr-4 sm:pr-6 md:pr-8 lg:pr-10;
     background-color: var(--hero-brand-moment-bg);
   }
 
@@ -151,31 +151,17 @@
   }
 
   .site-header-book {
-    @apply box-border flex items-center justify-center gap-2.5 sm:gap-3 border-0 border-l border-solid px-8 sm:px-10 md:px-16 lg:px-20 font-sans font-medium uppercase tracking-[0.28em] text-base sm:text-lg md:text-xl transition-[background-color,border-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
-    min-width: 12.5rem;
-    height: var(--site-header-h);
-    max-height: var(--site-header-h);
+    @apply inline-flex shrink-0 items-center justify-center rounded-full border-0 px-7 sm:px-9 md:px-11 py-2.5 sm:py-3 font-display text-base sm:text-lg md:text-xl font-bold normal-case tracking-normal whitespace-nowrap shadow-none transition-[background-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: var(--hero-brand-moment-bg);
+    height: auto;
+    max-height: none;
     color: var(--hero-brand-moment-bg);
     background-color: #66140e;
-    border-left-color: #66140e;
-  }
-
-  @media (min-width: 768px) {
-    .site-header-book {
-      min-width: 16.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .site-header-book {
-      min-width: 18.5rem;
-    }
   }
 
   .site-header-book:hover {
     color: var(--hero-brand-moment-bg);
     background-color: #52100b;
-    border-left-color: #52100b;
   }
 
   .site-header--overlay .site-header__side--start,
@@ -201,7 +187,7 @@
     }
 
     .site-header__side--end {
-      @apply col-start-2;
+      @apply col-start-2 items-center pr-3 sm:pr-4;
     }
 
     .site-logo--header-center {
