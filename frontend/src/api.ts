@@ -21,8 +21,8 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return data as T;
 }
 
-export function authHeaders(token: string) {
-  return { Authorization: `Bearer ${token}` };
+export function authHeaders(token: string | null | undefined): Record<string, string> {
+  return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 export const api = {
@@ -77,15 +77,53 @@ export const api = {
     request<{ user: { name: string; email: string; role: string } }>('/auth/me', {
       headers: authHeaders(token),
     }),
-  adminStats: (token: string) =>
+  adminStats: (token: string | null) =>
     request<import('./types').AdminStats>('/admin/stats', { headers: authHeaders(token) }),
-  adminBookings: (token: string) =>
+  adminBookings: (token: string | null) =>
     request<import('./types').Booking[]>('/admin/bookings', { headers: authHeaders(token) }),
-  adminCottages: (token: string) =>
+  adminCottages: (token: string | null) =>
     request<import('./types').Cottage[]>('/admin/cottages', { headers: authHeaders(token) }),
-  updateCottage: (token: string, id: string, body: Partial<import('./types').Cottage>) =>
+  updateCottage: (token: string | null, id: string, body: Partial<import('./types').Cottage>) =>
     request<import('./types').Cottage>(`/admin/cottages/${id}`, {
       method: 'PUT',
+      headers: authHeaders(token),
+      body: JSON.stringify(body),
+    }),
+  adminCottageBookings: (token: string | null, cottageId: string, from?: string, to?: string) => {
+    const params = new URLSearchParams();
+    if (from) params.set('from', from);
+    if (to) params.set('to', to);
+    const q = params.toString();
+    return request<import('./types').Booking[]>(
+      `/admin/cottages/${cottageId}/bookings${q ? `?${q}` : ''}`,
+      { headers: authHeaders(token) }
+    );
+  },
+  adminCreateBooking: (
+    token: string | null,
+    body: {
+      cottageId: string;
+      guestName: string;
+      guestEmail: string;
+      guestPhone?: string;
+      checkInDate: string;
+      checkOutDate: string;
+      checkInTime?: string;
+      checkOutTime?: string;
+      guests?: number;
+      specialRequests?: string;
+      status?: string;
+      paymentStatus?: string;
+    }
+  ) =>
+    request<import('./types').Booking>('/admin/bookings', {
+      method: 'POST',
+      headers: authHeaders(token),
+      body: JSON.stringify(body),
+    }),
+  adminUpdateBooking: (token: string | null, id: string, body: { status?: string; paymentStatus?: string }) =>
+    request<import('./types').Booking>(`/admin/bookings/${id}`, {
+      method: 'PATCH',
       headers: authHeaders(token),
       body: JSON.stringify(body),
     }),

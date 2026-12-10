@@ -4,6 +4,7 @@ import Cottage from '../models/Cottage.js';
 import Farm from '../models/Farm.js';
 import Booking from '../models/Booking.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
+import { nightsBetween, datesOverlap, generateConfirmationCode } from '../utils/booking.js';
 
 const router = Router();
 router.use(requireAuth, requireAdmin);
@@ -52,6 +53,103 @@ router.patch('/bookings/:id', async (req, res) => {
 router.get('/cottages', async (_req, res) => {
   res.json(await Cottage.find().sort({ name: 1 }));
 });
+
+router.get('/cottages/:id/bookings', async (req, res) => {
+  const cottage = await Cottage.findById(req.params.id);
+  if (!cottage) return res.status(404).json({ message: 'Cottage not found' });
+
+  const filter = {
+    cottage: cottage._id,
+    status: { $in: ['pending', 'confirmed'] },
+  };
+  const { from, to } = req.query;
+  if (from) filter.checkOutDate = { $gt: new Date(String(from)) };
+  if (to) {
+    filter.checkInDate = { ...(filter.checkInDate || {}), $lt: new Date(String(to)) };
+  }
+
+  const bookings = await Booking.find(filter).sort({ checkInDate: 1 }).limit(120);
+  res.json(bookings);
+});
+
+router.post(
+  '/bookings',
+  body('cottageId').notEmpty(),
+  body('guestName').trim().notEmpty(),
+  body('guestEmail').isEmail(),
+  body('checkInDate').isISO8601(),
+  body('checkOutDate').isISO8601(),
+  async (req, res, next) => {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+
+      const {
+        cottageId,
+        guestName,
+        guestEmail,
+        guestPhone,
+        checkInDate,
+        checkOutDate,
+        checkInTime,
+        checkOutTime,
+        guests,
+        specialRequests,
+        status,
+        paymentStatus,
+      } = req.body;
+
+      const cottage = await Cottage.findById(cottageId);
+      if (!cottage) return res.status(404).json({ message: 'Cottage not found' });
+
+      const nights = nightsBetween(checkInDate, checkOutDate);
+      if (nights < 1) {
+        return res.status(400).json({ message: 'Check-out must be after check-in' });
+      }
+      if (guests && guests > cottage.maxGuests) {
+        return res.status(400).json({ message: `Maximum ${cottage.maxGuests} guests` });
+      }
+
+      const conflicts = await Booking.find({
+        cottage: cottage._id,
+        status: { $in: ['pending', 'confirmed'] },
+      });
+
+      const hasConflict = conflicts.some((b) =>
+        datesOverlap(checkInDate, checkOutDate, b.checkInDate, b.checkOutDate)
+      );
+      if (hasConflict) {
+        return res.status(409).json({ message: 'These dates overlap an existing booking' });
+      }
+
+      const totalAmount = nights * cottage.pricePerNight;
+
+      const booking = await Booking.create({
+        cottage: cottage._id,
+        guestName,
+        guestEmail,
+        guestPhone,
+        checkInDate,
+        checkOutDate,
+        checkInTime: checkInTime || cottage.checkInTime,
+        checkOutTime: checkOutTime || cottage.checkOutTime,
+        guests: guests || 2,
+        nights,
+        pricePerNight: cottage.pricePerNight,
+        totalAmount,
+        specialRequests,
+        status: status || 'confirmed',
+        paymentStatus: paymentStatus || 'unpaid',
+        confirmationCode: generateConfirmationCode(),
+      });
+
+      await booking.populate('cottage', 'name slug');
+      res.status(201).json(booking);
+    } catch (e) {
+      next(e);
+    }
+  }
+);
 
 router.put('/cottages/:id', async (req, res) => {
   const cottage = await Cottage.findByIdAndUpdate(req.params.id, req.body, {
