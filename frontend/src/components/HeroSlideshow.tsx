@@ -1,5 +1,5 @@
-const HERO_IMAGE = '/hero/slide-4.jpg';
-const HERO_ALT = 'Mashpi Farms cottage at dusk with lit balcony and wooden roof';
+const HERO_IMAGE = '/images/philosophy-cottage.jpg';
+const HERO_ALT = 'Mashpi Farms cottage amid greenery';
 
 export function HeroSlideshow() {
   return (
