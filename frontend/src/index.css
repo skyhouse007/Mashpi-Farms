@@ -167,6 +167,33 @@
     background-color: transparent;
   }
 
+  @media (max-width: 767px) {
+    .site-header--overlay,
+    .site-header--solid {
+      background: #fff;
+    }
+
+    .site-header__bar {
+      grid-template-columns: 1fr auto;
+    }
+
+    .site-header__logo-link {
+      @apply col-start-1 justify-self-start justify-start bg-white pl-4 pr-2;
+    }
+
+    .site-header__side--end {
+      @apply col-start-2;
+    }
+
+    .site-logo--header-center {
+      @apply object-left;
+      width: auto;
+      max-width: min(58vw, 11.5rem);
+      height: calc(var(--site-header-h) - 0.5rem);
+      max-height: calc(var(--site-header-h) - 0.5rem);
+    }
+  }
+
   .nearby-place-sidebar-item--active {
     background-color: var(--header-book-bg);
     color: var(--header-book-fg);

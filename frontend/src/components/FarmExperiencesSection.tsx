@@ -122,7 +122,7 @@ export function FarmExperiencesSection() {
                     to={`/experiences/${exp.slug}`}
                     className="group mx-2 flex h-full flex-col overflow-hidden rounded-2xl bg-white transition-shadow hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
                   >
-                    <div className="aspect-[1/1] sm:aspect-[4/5] overflow-hidden bg-sand-200">
+                    <div className="aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-sand-200">
                       <img
                         src={exp.heroImage}
                         alt=""
