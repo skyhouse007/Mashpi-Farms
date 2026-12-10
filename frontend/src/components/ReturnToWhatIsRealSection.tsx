@@ -1,8 +1,4 @@
-import {
-  RETURN_CLOSING_LINE,
-  RETURN_INTRO_PARAGRAPHS,
-  RETURN_PHILOSOPHY_LEAD,
-} from '../data/returnToWhatIsReal';
+import { RETURN_FARM_HIGHLIGHT } from '../data/returnToWhatIsReal';
 
 type Props = {
   showReadMore: boolean;
@@ -13,17 +9,11 @@ export function ReturnToWhatIsRealSection({ showReadMore, onReadMore }: Props) {
   return (
     <section
       id="mashpi-story-section"
-      className="section-pad !pt-10 sm:!pt-14 bg-white text-center relative home-scroll-target"
+      className="mashpi-story-section section-pad text-center relative home-scroll-target"
       aria-label="Mashpi Farms story"
     >
       <div className="max-w-4xl mx-auto px-2">
-        <p className="philosophy-lead">{RETURN_PHILOSOPHY_LEAD}</p>
-        <div className="mt-10 sm:mt-12 space-y-6 story-body">
-          {RETURN_INTRO_PARAGRAPHS.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
-        </div>
-        <p className="mt-10 sm:mt-12 story-emphasis">{RETURN_CLOSING_LINE}</p>
+        <p className="story-farm-highlight">{RETURN_FARM_HIGHLIGHT}</p>
         {showReadMore && (
           <button
             type="button"

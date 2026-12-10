@@ -42,7 +42,7 @@ export const NEARBY_PLACES_CONFIG = [
     distance: '~50 min',
     category: 'Temple',
     description:
-      'Hill shrine near Doddaballapur with granite steps and Dravidian architecture above the plains.',
+      'Hill shrine north of the plains with granite steps and Dravidian architecture above the countryside.',
     fallbackImageUrl:
       'https://images.unsplash.com/photo-1582510000544-dcfcf40d78de?auto=format&fit=crop&w=640&h=360&q=80',
     lat: 13.1777,
@@ -91,32 +91,32 @@ export const NEARBY_PLACES_CONFIG = [
     mapsQuery: 'Gauribidanur Karnataka',
   },
   {
-    id: 'doddaballapur',
+    id: 'hn-science-park',
     googlePlaceId: '',
-    name: 'Doddaballapur',
-    distance: '~40 min',
-    category: 'Town',
+    name: 'Dr. H. N. Science Park',
+    distance: '~25 min',
+    category: 'Science',
     description:
-      'Historic town on the road toward Bengaluru—temples, snacks, and services on the way to or from the city.',
+      'Hands-on galleries, outdoor exhibits, and a mini planetarium at Hosur near Gauribidanur—built to spark curiosity in children and families.',
     fallbackImageUrl:
-      'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=640&h=360&q=80',
-    lat: 13.2925,
-    lng: 77.5362,
-    mapsQuery: 'Doddaballapur Karnataka',
+      'https://images.unsplash.com/photo-1532094349884-543ec5fa9327?auto=format&fit=crop&w=640&h=360&q=80',
+    lat: 13.5785,
+    lng: 77.4912,
+    mapsQuery: 'Dr H Narasimhaiah Sub Regional Science Centre Hosur Gauribidanur',
   },
   {
-    id: 'bengaluru',
+    id: 'madhugiri',
     googlePlaceId: '',
-    name: 'Bengaluru city',
-    distance: '~1 hr 30 min',
-    category: 'City',
+    name: 'Madhugiri Hill',
+    distance: '~1 hr 10 min',
+    category: 'Nature',
     description:
-      'Museums, dining, and Kempegowda International Airport—useful for arrival, departure, or a night in the city.',
+      'A dramatic monolith fort and sunrise hike—one of Karnataka’s great granite hills, with sweeping views from the summit.',
     fallbackImageUrl:
-      'https://images.unsplash.com/photo-1596176530439-854f5c24e774?auto=format&fit=crop&w=640&h=360&q=80',
-    lat: 12.9716,
-    lng: 77.5946,
-    mapsQuery: 'Bengaluru Karnataka',
+      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=640&h=360&q=80',
+    lat: 13.6598,
+    lng: 77.2122,
+    mapsQuery: 'Madhugiri Fort Karnataka',
   },
 ];
 
@@ -127,8 +127,8 @@ const ENV_PLACE_ID_KEYS = {
   nandi: 'PLACE_ID_NANDI',
   lepakshi: 'PLACE_ID_LEPAKSHI',
   gauribidanur: 'PLACE_ID_GAURIBIDANUR',
-  doddaballapur: 'PLACE_ID_DODDABALLAPUR',
-  bengaluru: 'PLACE_ID_BENGALURU',
+  'hn-science-park': 'PLACE_ID_HN_SCIENCE_PARK',
+  madhugiri: 'PLACE_ID_MADHUGIRI',
 };
 
 export const MASHPI_FARM_CONFIG = {

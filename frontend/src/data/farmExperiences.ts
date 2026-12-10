@@ -55,27 +55,6 @@ export const FARM_EXPERIENCES: FarmExperience[] = [
     whatsappTopic: 'permaculture walk at Mashpi Farms',
   },
   {
-    slug: 'meet-the-animals',
-    title: 'Meet the farm animals',
-    tagline: 'Hooves, feathers, and honest farm life.',
-    cardTeaser: 'Friendly introductions to the creatures that share the estate—with respect and calm.',
-    heroImage: '/images/experiences/meet-the-animals.jpg',
-    intro:
-      'Children and adults alike light up when they meet animals in context—not a petting zoo, but a working farm where every creature has a role. We introduce feeding routines, shelter design, and why gentleness matters.',
-    body: [
-      'Depending on season you may meet grazing friends, barnyard residents, and birds that keep pests in balance. Hand-washing and quiet voices keep everyone safe, animals included.',
-      'Animal encounters are always supervised. If you are travelling with little ones, let us know ages so we pace the visit thoughtfully.',
-    ],
-    highlights: [
-      'Supervised, small-group encounters',
-      'Learn feeding times and animal welfare basics',
-      'Photo moments without stressing livestock',
-      'Combine with a short nature walk',
-    ],
-    idealFor: ['Families with children', 'Weekend learners', 'Photographers documenting farm life'],
-    whatsappTopic: 'meeting the farm animals at Mashpi',
-  },
-  {
     slug: 'intimate-weddings',
     title: 'Intimate weddings',
     tagline: 'Vows surrounded by green—not glitter.',
@@ -158,6 +137,27 @@ export const FARM_EXPERIENCES: FarmExperience[] = [
     ],
     idealFor: ['Kids birthdays', 'Family milestones', 'Surprise celebrations', 'Weekend house parties'],
     whatsappTopic: 'birthday celebration on the farm',
+  },
+  {
+    slug: 'meet-the-animals',
+    title: 'Meet the farm animals',
+    tagline: 'Hooves, feathers, and honest farm life.',
+    cardTeaser: 'Friendly introductions to the creatures that share the estate—with respect and calm.',
+    heroImage: '/images/experiences/meet-the-animals.jpg',
+    intro:
+      'Children and adults alike light up when they meet animals in context—not a petting zoo, but a working farm where every creature has a role. We introduce feeding routines, shelter design, and why gentleness matters.',
+    body: [
+      'Depending on season you may meet grazing friends, barnyard residents, and birds that keep pests in balance. Hand-washing and quiet voices keep everyone safe, animals included.',
+      'Animal encounters are always supervised. If you are travelling with little ones, let us know ages so we pace the visit thoughtfully.',
+    ],
+    highlights: [
+      'Supervised, small-group encounters',
+      'Learn feeding times and animal welfare basics',
+      'Photo moments without stressing livestock',
+      'Combine with a short nature walk',
+    ],
+    idealFor: ['Families with children', 'Weekend learners', 'Photographers documenting farm life'],
+    whatsappTopic: 'meeting the farm animals at Mashpi',
   },
 ];
 

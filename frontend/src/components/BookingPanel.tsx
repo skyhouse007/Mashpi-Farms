@@ -16,6 +16,7 @@ function nightsBetween(a: string, b: string) {
 
 export function BookingPanel({ cottage }: { cottage: Cottage }) {
   const today = new Date().toISOString().slice(0, 10);
+  const taxesPerNight = Math.round(cottage.pricePerNight * 0.18);
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [checkInTime, setCheckInTime] = useState(cottage.checkInTime || '14:00');
@@ -79,15 +80,22 @@ export function BookingPanel({ cottage }: { cottage: Cottage }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-forest-800/10 p-5 sm:p-8 shadow-xl shadow-forest-900/5 lg:sticky lg:top-56"
+      className="booking-panel p-4 sm:p-5 md:p-6 lg:sticky lg:top-[calc(var(--site-header-h)+1rem)]"
     >
-      <p className="text-xs uppercase tracking-widest text-gold-500 mb-2">Reserve</p>
-      <p className="font-display text-3xl text-forest-950 mb-1">{formatInr(cottage.pricePerNight)}</p>
-      <p className="text-sm text-forest-600 mb-6">per night · taxes as applicable</p>
+      <p className="reservations-field__label mb-3">Reserve</p>
+      <div className="mb-6 pb-6 border-b border-sand-200">
+        <p className="reservations-room-card__from-line justify-start">
+          <span className="reservations-room-card__price-amount">{formatInr(cottage.pricePerNight)}</span>
+          <span className="reservations-room-card__price-unit">INR / Night</span>
+        </p>
+        <p className="reservations-room-card__taxes-line !text-left mt-1.5">
+          Plus {formatInr(taxesPerNight)} In Taxes &amp; Fees/Night
+        </p>
+      </div>
 
       <div className="grid grid-cols-2 gap-4 mb-4">
-        <label className="text-xs uppercase tracking-wide text-forest-600">
-          Check-in
+        <label className="reservations-field">
+          <span className="reservations-field__label">Check-in</span>
           <input
             type="date"
             required
@@ -98,11 +106,11 @@ export function BookingPanel({ cottage }: { cottage: Cottage }) {
               setAvailability(null);
             }}
             onBlur={checkDates}
-            className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+            className="reservations-field__input"
           />
         </label>
-        <label className="text-xs uppercase tracking-wide text-forest-600">
-          Check-out
+        <label className="reservations-field">
+          <span className="reservations-field__label">Check-out</span>
           <input
             type="date"
             required
@@ -113,38 +121,38 @@ export function BookingPanel({ cottage }: { cottage: Cottage }) {
               setAvailability(null);
             }}
             onBlur={checkDates}
-            className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+            className="reservations-field__input"
           />
         </label>
       </div>
 
       <div className="grid grid-cols-2 gap-4 mb-4">
-        <label className="text-xs uppercase tracking-wide text-forest-600">
-          Arrival time
+        <label className="reservations-field">
+          <span className="reservations-field__label">Arrival time</span>
           <input
             type="time"
             value={checkInTime}
             onChange={(e) => setCheckInTime(e.target.value)}
-            className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+            className="reservations-field__input"
           />
         </label>
-        <label className="text-xs uppercase tracking-wide text-forest-600">
-          Departure time
+        <label className="reservations-field">
+          <span className="reservations-field__label">Departure time</span>
           <input
             type="time"
             value={checkOutTime}
             onChange={(e) => setCheckOutTime(e.target.value)}
-            className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+            className="reservations-field__input"
           />
         </label>
       </div>
 
-      <label className="text-xs uppercase tracking-wide text-forest-600 block mb-4">
-        Guests
+      <label className="reservations-field block mb-4">
+        <span className="reservations-field__label">Guests</span>
         <select
           value={guests}
           onChange={(e) => setGuests(Number(e.target.value))}
-          className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+          className="reservations-field__input"
         >
           {Array.from({ length: cottage.maxGuests }, (_, i) => i + 1).map((n) => (
             <option key={n} value={n}>
@@ -155,62 +163,56 @@ export function BookingPanel({ cottage }: { cottage: Cottage }) {
       </label>
 
       {nights > 0 && (
-        <p className="text-sm text-forest-800 mb-4 border-t border-sand-200 pt-4">
-          {nights} night{nights > 1 ? 's' : ''} · <strong>{formatInr(total)}</strong>
-          {availability === true && (
-            <span className="block text-forest-600 mt-1">Dates available</span>
-          )}
+        <p className="text-sm text-[#4a4a4a] mb-4 border-t border-sand-200 pt-4 tabular-nums">
+          {nights} night{nights > 1 ? 's' : ''} · <strong className="text-[#2d2d2d]">{formatInr(total)}</strong>
+          {availability === true && <span className="block text-[#5c5c5c] mt-1">Dates available</span>}
         </p>
       )}
 
-      <label className="text-xs uppercase tracking-wide text-forest-600 block mb-2">
-        Full name
+      <label className="reservations-field block mb-4">
+        <span className="reservations-field__label">Full name</span>
         <input
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+          className="reservations-field__input"
         />
       </label>
-      <label className="text-xs uppercase tracking-wide text-forest-600 block mb-2">
-        Email
+      <label className="reservations-field block mb-4">
+        <span className="reservations-field__label">Email</span>
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+          className="reservations-field__input"
         />
       </label>
-      <label className="text-xs uppercase tracking-wide text-forest-600 block mb-2">
-        Phone
+      <label className="reservations-field block mb-4">
+        <span className="reservations-field__label">Phone</span>
         <input
           type="tel"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+          className="reservations-field__input"
         />
       </label>
-      <label className="text-xs uppercase tracking-wide text-forest-600 block mb-4">
-        Special requests
+      <label className="reservations-field block mb-4">
+        <span className="reservations-field__label">Special requests</span>
         <textarea
           rows={2}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+          className="reservations-field__input resize-y"
         />
       </label>
 
       {error && <p className="text-sm text-red-700 mb-4">{error}</p>}
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="btn-primary w-full disabled:opacity-60"
-      >
+      <button type="submit" disabled={loading} className="reservations-cta w-full">
         {loading ? 'Processing…' : 'Continue to payment'}
       </button>
-      <p className="text-xs text-forest-500 mt-4 text-center">
+      <p className="text-xs text-[#666] mt-4 text-center leading-relaxed">
         Secure checkout via Stripe · Demo mode without API keys
       </p>
     </form>

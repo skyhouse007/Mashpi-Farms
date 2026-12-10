@@ -13,6 +13,7 @@ const cottageSchema = new mongoose.Schema(
   {
     slug: { type: String, required: true, unique: true },
     name: { type: String, required: true },
+    nameKannada: String,
     tagline: String,
     description: String,
     longDescription: String,

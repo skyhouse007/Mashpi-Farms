@@ -9,8 +9,13 @@ export const LOCATION_STORY = [
   'Quiet, open and full of stories, Kotaladinne is not a place you rush through. It is a place you come to slow down.',
 ];
 
-export const AIRPORT_TRAVEL_TIMES = [
-  '1 hr 30 min from Kempegowda International Airport, Bangalore',
-  '2 hr 30 min from Mysuru Airport',
-  '4 hr from Mangaluru International Airport',
+export type GettingHereRoute = {
+  label: string;
+  icon: 'plane' | 'city';
+};
+
+export const GETTING_HERE_ROUTES: GettingHereRoute[] = [
+  { label: '1 hr 30 min from Kempegowda International Airport, Bangalore', icon: 'plane' },
+  { label: '1 hr 45 min from Bangalore city', icon: 'city' },
+  { label: '45 min from Doddaballapur', icon: 'city' },
 ];

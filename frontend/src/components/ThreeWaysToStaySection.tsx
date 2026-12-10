@@ -4,17 +4,17 @@ export const THREE_WAYS_HEADING = 'Three ways to stay';
 
 export const THREE_WAYS_COTTAGES = [
   {
-    name: 'Mauna',
+    name: 'Mauna (ಮೌನ)',
     description:
       'a 1 BHK at the top of the farm, with full glass walls. Wake up with the landscape all around you.',
   },
   {
-    name: 'Aranya',
+    name: 'Aranya (ಅರಣ್ಯ)',
     description:
       'a 1 BHK that opens onto a lush lawn, for slow tea and long conversations.',
   },
   {
-    name: 'Tejasvi',
+    name: 'Tejasvi (ತೇಜಸ್ವಿ)',
     description: 'a 2 BHK for those who like their quiet shared.',
   },
 ];

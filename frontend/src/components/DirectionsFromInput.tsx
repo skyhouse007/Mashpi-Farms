@@ -4,7 +4,28 @@ import { FARM_LOCATION } from '../data/farmLocation';
 
 type Suggestion = { placeId: string; label: string };
 
-export function DirectionsFromInput() {
+type Props = {
+  tone?: 'dark' | 'plum';
+};
+
+export function DirectionsFromInput({ tone = 'dark' }: Props) {
+  const onPlum = tone === 'plum';
+  const mutedText = onPlum
+    ? 'text-[color:color-mix(in_srgb,var(--story-section-text)_80%,transparent)]'
+    : 'text-sm text-white/80';
+  const labelClass = onPlum
+    ? 'text-xs sm:text-sm uppercase tracking-widest text-[var(--story-section-text)] block mb-2'
+    : 'text-xs sm:text-sm uppercase tracking-widest text-white block mb-2';
+  const hintText = onPlum ? 'text-sm text-gold-400/90' : 'text-sm text-white/75';
+  const linkClass = onPlum
+    ? 'inline-block mt-4 text-xs sm:text-sm uppercase tracking-widest text-[var(--story-section-text)] border-b border-gold-400 pb-0.5 hover:text-gold-400'
+    : 'inline-block mt-4 text-xs sm:text-sm uppercase tracking-widest text-white border-b border-white/60 pb-0.5 hover:text-white/85';
+  const subtleLink = onPlum
+    ? 'inline-block mt-4 text-xs sm:text-sm text-[color:color-mix(in_srgb,var(--story-section-text)_78%,transparent)] hover:text-gold-400 underline-offset-2 hover:underline'
+    : 'inline-block mt-4 text-xs sm:text-sm text-white/85 hover:text-white underline-offset-2 hover:underline';
+  const legal = onPlum
+    ? 'text-xs text-[color:color-mix(in_srgb,var(--story-section-text)_55%,transparent)] mt-3'
+    : 'text-xs text-white/60 mt-3';
   const [input, setInput] = useState('');
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [open, setOpen] = useState(false);
@@ -63,7 +84,7 @@ export function DirectionsFromInput() {
 
   return (
     <div className="mt-6 text-left">
-      <label htmlFor="directions-from" className="text-xs sm:text-sm uppercase tracking-widest text-gold-400 block mb-2">
+      <label htmlFor="directions-from" className={labelClass}>
         Where are you coming from?
       </label>
       <input
@@ -77,10 +98,14 @@ export function DirectionsFromInput() {
         }}
         onFocus={() => suggestions.length > 0 && setOpen(true)}
         placeholder="City, airport, or address"
-        className="w-full px-3 py-2.5 text-sm md:text-base bg-forest-950/70 border border-white/30 text-white placeholder:text-white/50 rounded-md focus:outline-none focus:ring-2 focus:ring-gold-400/80"
+        className={`w-full px-3 py-2.5 text-sm md:text-base border rounded-md focus:outline-none focus:ring-2 ${
+          onPlum
+            ? 'bg-forest-950/40 border-white/25 text-[var(--story-section-text)] placeholder:text-[color:color-mix(in_srgb,var(--story-section-text)_45%,transparent)] focus:ring-gold-400/80'
+            : 'bg-white/10 border-white/30 text-white placeholder:text-white/50 focus:ring-white/50'
+        }`}
       />
-      {loading && <p className="text-sm text-white/80 mt-2">Searching…</p>}
-      {hint && !loading && <p className="text-sm text-gold-300/90 mt-2">{hint}</p>}
+      {loading && <p className={`${mutedText} mt-2`}>Searching…</p>}
+      {hint && !loading && <p className={`${hintText} mt-2`}>{hint}</p>}
       {open && suggestions.length > 0 && (
         <ul
           className="mt-1 max-h-48 overflow-y-auto rounded-md border border-white/25 bg-forest-950/95 shadow-lg z-20 relative"
@@ -105,7 +130,7 @@ export function DirectionsFromInput() {
           href={directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block mt-4 text-xs sm:text-sm uppercase tracking-widest text-white border-b border-gold-400 pb-0.5 hover:text-gold-300"
+          className={linkClass}
         >
           Open driving directions to Mashpi →
         </a>
@@ -114,11 +139,11 @@ export function DirectionsFromInput() {
         href={mapsDestinationUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-block mt-4 text-xs sm:text-sm text-white/80 hover:text-gold-300 underline-offset-2 hover:underline"
+        className={subtleLink}
       >
         Open Mashpi Farms in Google Maps
       </a>
-      <p className="text-xs text-white/60 mt-3">Places powered by Google</p>
+      <p className={legal}>Places powered by Google</p>
     </div>
   );
 }

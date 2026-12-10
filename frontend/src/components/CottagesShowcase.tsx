@@ -1,85 +1,173 @@
-import { useRef } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Cottage } from '../types';
+import { cottageDisplayName } from '../data/cottagesFallback';
 
-function ChevronLeft() {
+const SLIDE_MS = 5000;
+
+function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
-    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
-      <path d="M15 18l-6-6 6-6" />
+    <svg
+      className="w-5 h-5 sm:w-6 sm:h-6"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.25}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {direction === 'left' ? (
+        <path d="M14 6l-6 6 6 6" />
+      ) : (
+        <path d="M10 6l6 6-6 6" />
+      )}
     </svg>
   );
 }
 
-function ChevronRight() {
-  return (
-    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
-      <path d="M9 18l6-6-6-6" />
-    </svg>
-  );
+function useVisibleCottageSlides() {
+  const [visible, setVisible] = useState(3);
+
+  useEffect(() => {
+    const mqSm = window.matchMedia('(min-width: 640px)');
+    const mqLg = window.matchMedia('(min-width: 1024px)');
+
+    const update = () => {
+      if (mqLg.matches) setVisible(3);
+      else if (mqSm.matches) setVisible(2);
+      else setVisible(1);
+    };
+
+    update();
+    mqSm.addEventListener('change', update);
+    mqLg.addEventListener('change', update);
+    return () => {
+      mqSm.removeEventListener('change', update);
+      mqLg.removeEventListener('change', update);
+    };
+  }, []);
+
+  return visible;
 }
 
 export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const [autoKey, setAutoKey] = useState(0);
+  const visible = useVisibleCottageSlides();
+  const count = cottages.length;
+  const maxIndex = Math.max(0, count - visible);
 
-  const scroll = (direction: 'left' | 'right') => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>('article');
-    const step = card ? card.offsetWidth + 24 : el.clientWidth * 0.75;
-    el.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
-  };
+  useEffect(() => {
+    setIndex((i) => Math.min(i, maxIndex));
+  }, [maxIndex]);
+
+  const goNext = useCallback(() => {
+    setIndex((i) => (i >= maxIndex ? 0 : i + 1));
+    setAutoKey((k) => k + 1);
+  }, [maxIndex]);
+
+  const goPrev = useCallback(() => {
+    setIndex((i) => (i <= 0 ? maxIndex : i - 1));
+    setAutoKey((k) => k + 1);
+  }, [maxIndex]);
+
+  useEffect(() => {
+    if (maxIndex <= 0) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const id = window.setInterval(() => {
+      setIndex((i) => (i >= maxIndex ? 0 : i + 1));
+    }, SLIDE_MS);
+
+    return () => window.clearInterval(id);
+  }, [maxIndex, autoKey]);
+
+  const stepPercent = 100 / visible;
+  const showNav = maxIndex > 0;
 
   return (
     <section
       id="cottages-showcase"
-      className="section-pad max-w-7xl mx-auto home-scroll-target"
+      className="cottages-showcase-section section-pad border-t border-sand-200 bg-white home-scroll-target"
       aria-labelledby="cottages-showcase-heading"
     >
-      <h2 id="cottages-showcase-heading" className="section-heading mb-6 sm:mb-10 md:mb-12">
-        Cottages
-      </h2>
+      <div className="max-w-7xl mx-auto">
+        <h2
+          id="cottages-showcase-heading"
+          className="cottages-showcase-section__heading section-heading mb-6 sm:mb-10 md:mb-12 text-center"
+        >
+          Cottages
+        </h2>
 
-      <div className="relative -mx-4 px-4 sm:mx-0 sm:px-0">
-        <button
-          type="button"
-          onClick={() => scroll('left')}
-          className="absolute left-2 sm:left-0 md:left-2 top-[38%] z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-sand-200 bg-white/95 text-forest-800 shadow-md transition hover:bg-white"
-          aria-label="Scroll cottages left"
-        >
-          <ChevronLeft />
-        </button>
-        <button
-          type="button"
-          onClick={() => scroll('right')}
-          className="absolute right-2 sm:right-0 md:right-2 top-[38%] z-10 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-sand-200 bg-white/95 text-forest-800 shadow-md transition hover:bg-white"
-          aria-label="Scroll cottages right"
-        >
-          <ChevronRight />
-        </button>
-
-        <div
-          ref={scrollRef}
-          className="flex gap-4 sm:gap-6 md:gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 px-10 sm:px-12 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {cottages.map((cottage) => (
-            <article
-              key={cottage.slug}
-              className="group shrink-0 snap-start w-[min(68vw,260px)] sm:w-[280px] md:w-[min(28vw,320px)]"
+        <div className="flex items-center gap-2 sm:gap-4">
+          {showNav ? (
+            <button
+              type="button"
+              className="cottages-showcase-carousel__nav shrink-0"
+              onClick={goPrev}
+              aria-label="Previous cottages"
             >
-              <Link to={`/cottages/${cottage.slug}`} className="block overflow-hidden">
-                <img
-                  src={cottage.heroImage}
-                  alt={cottage.name}
-                  className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-[1.02]"
-                />
-              </Link>
-              <h3 className="mt-5 font-display text-xl md:text-2xl text-forest-800">
-                <Link to={`/cottages/${cottage.slug}`} className="hover:text-forest-600">
-                  {cottage.name}
-                </Link>
-              </h3>
-            </article>
-          ))}
+              <CarouselChevron direction="left" />
+            </button>
+          ) : (
+            <span className="hidden sm:block w-11 sm:w-12 shrink-0" aria-hidden />
+          )}
+
+          <div
+            className="cottages-showcase-carousel min-w-0 flex-1 overflow-hidden"
+            style={{ ['--slides-visible' as string]: visible }}
+            aria-roledescription="carousel"
+            aria-label="Cottages"
+          >
+            <ul
+              className="cottages-showcase-carousel__track flex motion-reduce:transition-none"
+              style={{ transform: `translateX(-${index * stepPercent}%)` }}
+              aria-live="polite"
+            >
+              {cottages.map((cottage) => (
+                <li
+                  key={cottage.slug}
+                  className="cottages-showcase-carousel__slide"
+                  aria-roledescription="slide"
+                >
+                  <article className="group mx-2 h-full">
+                    <Link to={`/cottages/${cottage.slug}`} className="block overflow-hidden">
+                      <img
+                        src={cottage.heroImage}
+                        alt={cottage.name}
+                        className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-[1.02]"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </Link>
+                    <h3 className="mt-5 text-center sm:text-left">
+                      <Link
+                        to={`/cottages/${cottage.slug}`}
+                        className="font-display text-2xl font-normal leading-snug sm:text-3xl line-clamp-2 text-[var(--header-book-fg)] group-hover:opacity-85"
+                      >
+                        {cottageDisplayName(cottage)}
+                      </Link>
+                    </h3>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {showNav ? (
+            <button
+              type="button"
+              className="cottages-showcase-carousel__nav shrink-0"
+              onClick={goNext}
+              aria-label="Next cottages"
+            >
+              <CarouselChevron direction="right" />
+            </button>
+          ) : (
+            <span className="hidden sm:block w-11 sm:w-12 shrink-0" aria-hidden />
+          )}
         </div>
       </div>
     </section>

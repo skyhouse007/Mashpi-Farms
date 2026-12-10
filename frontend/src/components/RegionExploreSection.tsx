@@ -44,7 +44,11 @@ export function RegionExploreSection() {
         : null;
 
   return (
-    <section className="section-pad bg-white border-t border-sand-200" aria-label="Explore the region">
+    <section
+      id="region-explore"
+      className="section-pad bg-white border-t border-sand-200"
+      aria-label="Explore the region"
+    >
       <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
         <RegionWeatherCard />
 
@@ -75,8 +79,8 @@ export function RegionExploreSection() {
               )}
             </div>
 
-            <aside className="bg-white border-t lg:border-t-0 lg:border-l border-sand-200 px-4 sm:px-5 py-3 overflow-y-auto max-h-[520px] font-sans antialiased">
-              <div className="flex items-center gap-2.5 font-display text-xl text-forest-700 pt-2 pb-1 border-b border-sand-200">
+            <aside className="region-explore-sidebar border-t lg:border-t-0 lg:border-l border-sand-200 px-4 sm:px-5 py-3 overflow-y-auto max-h-[520px] font-sans antialiased">
+              <div className="region-explore-sidebar__heading flex items-center gap-2.5 font-display text-xl pt-2 pb-1 border-b">
                 <MashpiMapLegendIcon />
                 <span>Your stay</span>
               </div>
@@ -84,13 +88,14 @@ export function RegionExploreSection() {
                 <NearbyPlaceSidebarItem
                   place={mashpi}
                   eyebrow="You are here"
+                  panelTone="plum"
                   active={hoveredId === 'mashpi'}
                   onMouseEnter={() => setHover('mashpi')}
                   onMouseLeave={clearHover}
                   mapsHref={mashpi.googleMapsUri || FARM_LOCATION.mapsUrl}
                 />
               </ul>
-              <div className="flex items-center gap-2.5 font-display text-xl text-forest-700 pt-6 pb-1 border-t border-sand-200 mt-2">
+              <div className="region-explore-sidebar__heading flex items-center gap-2.5 font-display text-xl pt-6 pb-1 border-t mt-2">
                 <NearbyVisitMapLegendDot />
                 <span>Nearby</span>
               </div>
@@ -100,6 +105,7 @@ export function RegionExploreSection() {
                     key={place.id}
                     place={place}
                     eyebrow={`${place.distance} from Mashpi`}
+                    panelTone="plum"
                     active={hoveredId === place.id}
                     onMouseEnter={() => setHover(place.id)}
                     onMouseLeave={clearHover}
@@ -111,7 +117,7 @@ export function RegionExploreSection() {
                 href={FARM_LOCATION.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block mt-6 pt-4 border-t border-zinc-100 text-xs text-zinc-500 hover:text-forest-800"
+                className="region-explore-sidebar__maps-link block mt-6 pt-4 border-t text-xs"
               >
                 Open Mashpi on Google Maps →
               </a>

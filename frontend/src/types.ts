@@ -9,6 +9,8 @@ export interface Cottage {
   _id: string;
   slug: string;
   name: string;
+  /** Kannada script shown in brackets after the English name */
+  nameKannada?: string;
   tagline?: string;
   description?: string;
   longDescription?: string;

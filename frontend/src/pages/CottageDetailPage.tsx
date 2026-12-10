@@ -4,7 +4,12 @@ import { api } from '../api';
 import type { Cottage } from '../types';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { BookingPanel } from '../components/BookingPanel';
-import { COTTAGE_AMENITIES, getCottageBySlug } from '../data/cottagesFallback';
+import {
+  COTTAGE_AMENITIES,
+  cottageDisplayName,
+  cottageProseText,
+  getCottageBySlug,
+} from '../data/cottagesFallback';
 
 export function CottageDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -49,25 +54,25 @@ export function CottageDetailPage() {
           <Link to="/cottages" className="text-sand-200/80 text-sm mb-4 hover:text-gold-400">
             ← Cottages
           </Link>
-          <h1 className="heading-display text-sand-50">{cottage.name}</h1>
+          <h1 className="heading-display text-sand-50">{cottageDisplayName(cottage)}</h1>
           <p className="text-base sm:text-xl text-sand-100/90 mt-3 font-display italic">{cottage.tagline}</p>
         </div>
       </section>
 
-      <section className="section-pad max-w-7xl mx-auto grid lg:grid-cols-3 gap-8 lg:gap-16">
+      <section className="cottage-detail-content section-pad max-w-7xl mx-auto grid lg:grid-cols-3 gap-8 lg:gap-16">
         <div className="lg:col-span-2 space-y-12">
           <div>
-            <h2 className="font-display text-3xl text-forest-950 mb-4">Welcome to {cottage.name}</h2>
-            <p className="text-forest-700 leading-relaxed whitespace-pre-line">
-              {cottage.longDescription || cottage.description}
+            <h2 className="reservations-rate-row__heading mb-4">Welcome to {cottage.name}</h2>
+            <p className="cottage-detail-content__prose">
+              {cottageProseText(cottage.longDescription || cottage.description || '')}
             </p>
           </div>
 
           <div>
-            <h2 className="font-display text-3xl text-forest-950 mb-6">Amenities</h2>
-            <ul className="grid sm:grid-cols-2 gap-3">
+            <h2 className="reservations-rate-row__heading mb-4 sm:mb-6">Amenities</h2>
+            <ul className="grid sm:grid-cols-2 gap-2 text-sm text-forest-700">
               {COTTAGE_AMENITIES.map((a) => (
-                <li key={a} className="flex gap-2 text-forest-700 text-sm">
+                <li key={a} className="flex gap-2">
                   <span className="text-gold-500">✓</span>
                   {a}
                 </li>
@@ -84,7 +89,7 @@ export function CottageDetailPage() {
           )}
 
           <div id="faq">
-            <h2 className="font-display text-3xl text-forest-950 mb-6">Frequently asked questions</h2>
+            <h2 className="reservations-rate-row__heading mb-4 sm:mb-6">Frequently asked questions</h2>
             <p className="text-sm text-forest-600 mb-6">
               Everything guests ask before arriving at {cottage.name}.
             </p>

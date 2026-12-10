@@ -43,6 +43,7 @@ await Cottage.insertMany([
   {
     slug: 'lake-house',
     name: 'Mauna',
+    nameKannada: 'ಮೌನ',
     tagline: '1 BHK · Landscape on every side',
     description:
       'A one-bedroom cottage at the top of the farm, with full glass walls—wake with the landscape all around you.',
@@ -83,6 +84,7 @@ Mauna: where silence speaks.`,
   {
     slug: 'earth-cottage',
     name: 'Aranya',
+    nameKannada: 'ಅರಣ್ಯ',
     tagline: '1 BHK · Lawn, tea, and long conversations',
     description:
       'A one-bedroom cottage that opens onto a lush lawn—for slow tea, barefoot mornings, and unhurried time near Bangalore.',
@@ -127,6 +129,7 @@ Aranya: your home in the heart of nature.`,
   {
     slug: 'canopy-villa',
     name: 'Tejasvi',
+    nameKannada: 'ತೇಜಸ್ವಿ',
     tagline: '2 BHK · Room for quiet, shared',
     description:
       'A two-bedroom cottage for those who like their quiet shared—twin bedrooms, shared living, and deck space near Bangalore.',

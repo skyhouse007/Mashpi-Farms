@@ -9,12 +9,33 @@ export const COTTAGE_AMENITIES = [
   'Board games',
 ] as const;
 
+const KANNADA_BY_NAME: Record<string, string> = {
+  Mauna: 'ಮೌನ',
+  Aranya: 'ಅರಣ್ಯ',
+  Tejasvi: 'ತೇಜಸ್ವಿ',
+};
+
+export function cottageDisplayName(cottage: { name: string; nameKannada?: string }) {
+  const kn = cottage.nameKannada?.trim() || KANNADA_BY_NAME[cottage.name];
+  return kn ? `${cottage.name} (${kn})` : cottage.name;
+}
+
+/** Single flowing block — no blank-line gaps from seed longDescription newlines. */
+export function cottageProseText(text: string) {
+  return text
+    .split(/\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .join(' ');
+}
+
 /** Offline / no-API preview data — mirrors backend seed. */
 export const COTTAGES_FALLBACK: Cottage[] = [
   {
     _id: 'fallback-lake',
     slug: 'lake-house',
     name: 'Mauna',
+    nameKannada: 'ಮೌನ',
     tagline: '1 BHK · Landscape on every side',
     description:
       'A one-bedroom cottage at the top of the farm, with full glass walls—wake with the landscape all around you.',
@@ -59,6 +80,7 @@ Mauna: where silence speaks.`,
     _id: 'fallback-earth',
     slug: 'earth-cottage',
     name: 'Aranya',
+    nameKannada: 'ಅರಣ್ಯ',
     tagline: '1 BHK · Lawn, tea, and long conversations',
     description:
       'A one-bedroom cottage that opens onto a lush lawn—for slow tea, barefoot mornings, and unhurried time near Bangalore.',
@@ -103,6 +125,7 @@ Aranya: your home in the heart of nature.`,
     _id: 'fallback-canopy',
     slug: 'canopy-villa',
     name: 'Tejasvi',
+    nameKannada: 'ತೇಜಸ್ವಿ',
     tagline: '2 BHK · Room for quiet, shared',
     description:
       'A two-bedroom cottage for those who like their quiet shared—twin bedrooms, shared living, and deck space near Bangalore.',

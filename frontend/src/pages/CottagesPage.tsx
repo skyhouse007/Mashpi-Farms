@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import type { Cottage } from '../types';
-import { COTTAGES_FALLBACK, bhkLabel } from '../data/cottagesFallback';
+import { COTTAGES_FALLBACK, bhkLabel, cottageDisplayName } from '../data/cottagesFallback';
 
 function formatInr(n: number) {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(
@@ -60,7 +60,7 @@ export function CottagesPage() {
           >
             <p className="text-xs uppercase tracking-widest text-gold-500">{bhkLabel(c.bedrooms)}</p>
             <h2 className="font-display text-2xl text-forest-950 mt-2 group-hover:text-forest-700">
-              {c.name}
+              {cottageDisplayName(c)}
             </h2>
             <p className="text-sm text-forest-600 mt-3 flex-1 leading-relaxed">
               {c.tagline?.replace(/^\d BHK ·\s*/i, '') || c.description}
@@ -87,7 +87,7 @@ export function CottagesPage() {
             </Link>
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-gold-500 mb-2">{bhkLabel(c.bedrooms)}</p>
-              <h2 className="font-display text-4xl text-forest-950 mb-4">{c.name}</h2>
+              <h2 className="font-display text-4xl text-forest-950 mb-4">{cottageDisplayName(c)}</h2>
               <p className="text-forest-600 mb-6">{c.description}</p>
               <ul className="flex flex-wrap gap-3 mb-6">
                 <li className="text-xs uppercase tracking-wide bg-forest-800 text-sand-50 px-3 py-1">

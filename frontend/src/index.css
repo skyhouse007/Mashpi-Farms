@@ -23,10 +23,30 @@
   }
 
   :root {
-    --footer-bg: #121210;
-    --footer-text: #d1d1c7;
-    --footer-muted: #888883;
-    --footer-line: #3a3a36;
+    --footer-bg: var(--header-book-bg);
+    --footer-text: var(--header-book-fg);
+    --footer-muted: rgb(44 62 80 / 0.62);
+    --footer-line: var(--header-book-border);
+    --header-book-bg: #e7d3ce;
+    --header-book-bg-hover: #dfc4bc;
+    --header-book-fg: #2c3e50;
+    --header-book-border: rgb(44 62 80 / 0.14);
+    --hero-brand-moment-bg: var(--footer-bg);
+    --story-section-bg: #5e4b53;
+    --story-section-text: #f3ede6;
+    --site-header-h: 5rem;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --site-header-h: 6rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --site-header-h: 7.5rem;
+    }
   }
 
   h1,
@@ -67,8 +87,118 @@
 
   .site-main {
 
-    @apply flex-1 pt-[9.5rem] sm:pt-[12rem] md:pt-52 bg-sand-50;
+    @apply flex-1 bg-sand-50;
+    padding-top: var(--site-header-h);
 
+  }
+
+  .site-main--hero-under-header {
+    @apply pt-0;
+  }
+
+  .site-header {
+    @apply fixed top-0 inset-x-0 z-50;
+  }
+
+  .site-header--overlay,
+  .site-header--solid {
+    @apply border-b border-sand-200/55 shadow-sm backdrop-blur-[5px];
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.92) 0%,
+      rgb(255 255 255 / 0.86) 45%,
+      rgb(255 255 255 / 0.78) 80%,
+      rgb(255 255 255 / 0.7) 100%
+    );
+  }
+
+  .site-header__bar {
+    @apply grid w-full grid-cols-[1fr_auto_1fr] items-center overflow-hidden;
+    height: var(--site-header-h);
+    min-height: var(--site-header-h);
+    max-height: var(--site-header-h);
+  }
+
+  .site-header__logo-link {
+    @apply relative z-10 col-start-2 row-start-1 flex min-h-0 items-center justify-center self-center px-3;
+    height: var(--site-header-h);
+    max-height: var(--site-header-h);
+  }
+
+  .site-header__side {
+    @apply relative z-20 row-start-1 min-h-0 min-w-0 self-stretch;
+    height: var(--site-header-h);
+    max-height: var(--site-header-h);
+  }
+
+  .site-header__side--start {
+    @apply col-start-1 flex items-center gap-3 bg-transparent pl-4 sm:pl-6 md:pl-10;
+  }
+
+  .site-header__side--end {
+    @apply col-start-3 flex items-stretch justify-end bg-transparent;
+  }
+
+  .site-logo--header-center {
+    @apply block w-auto max-w-[min(88vw,16rem)] object-contain object-center sm:max-w-[18rem] md:max-w-[24rem] lg:max-w-[min(28rem,70vw)];
+    height: var(--site-header-h);
+    max-height: var(--site-header-h);
+  }
+
+  .site-header-book {
+    @apply ui-nav box-border flex items-center justify-center gap-2.5 sm:gap-3 border-l px-4 sm:px-6 md:px-8 lg:px-10 tracking-[0.28em] transition-[background-color,border-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    height: var(--site-header-h);
+    max-height: var(--site-header-h);
+    color: var(--footer-text);
+    background-color: var(--footer-bg);
+    border-left-color: var(--footer-line);
+  }
+
+  .site-header-book:hover {
+    color: var(--footer-text);
+    background-color: var(--header-book-bg-hover);
+    border-left-color: var(--footer-line);
+  }
+
+  .site-header--overlay .site-header__side--start,
+  .site-header--overlay .site-header__side--end,
+  .site-header--solid .site-header__side--start,
+  .site-header--solid .site-header__side--end {
+    background-color: transparent;
+  }
+
+  .nearby-place-sidebar-item--active {
+    background-color: var(--header-book-bg);
+    color: var(--header-book-fg);
+  }
+
+  .nearby-place-sidebar-item--active .font-display,
+  .nearby-place-sidebar-item--active a.font-display {
+    color: var(--header-book-fg);
+  }
+
+  .nearby-place-sidebar-item--active a.font-display:hover {
+    color: color-mix(in srgb, var(--header-book-fg) 82%, #000);
+  }
+
+  .nearby-place-sidebar-item--active .text-forest-500,
+  .nearby-place-sidebar-item--active .text-forest-600 {
+    color: color-mix(in srgb, var(--header-book-fg) 72%, transparent);
+  }
+
+  .hero-brand-moment {
+    @apply relative overflow-hidden flex items-center justify-center;
+    background-color: var(--footer-bg);
+    padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem;
+    min-height: clamp(28rem, 52vh, 36rem);
+  }
+
+  .hero-brand-moment__content {
+    @apply mx-auto flex w-full max-w-4xl flex-col items-center justify-center;
+  }
+
+  .hero-brand-moment__logo {
+    @apply h-auto w-auto max-h-52 max-w-[min(92vw,26rem)] object-contain sm:max-h-60 sm:max-w-[30rem] md:max-h-72 md:max-w-[34rem] lg:max-h-[22rem] lg:max-w-[42rem] xl:max-h-[26rem] xl:max-w-[46rem];
   }
 
   /* Clerk embed: avoid full-bleed white behind the card on auth routes */
@@ -79,19 +209,7 @@
   }
 
   .home-scroll-target {
-    scroll-margin-top: 9.5rem;
-  }
-
-  @media (min-width: 640px) {
-    .home-scroll-target {
-      scroll-margin-top: 12rem;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .home-scroll-target {
-      scroll-margin-top: 13rem;
-    }
+    scroll-margin-top: var(--site-header-h);
   }
 
   .site-logo {
@@ -124,6 +242,576 @@
 
   }
 
+  .home-philosophy-section {
+    @apply flex flex-col items-center justify-center !py-16 sm:!py-20 md:!py-28 lg:!py-32 pb-6 sm:pb-8;
+    min-height: clamp(26rem, 44vh, 34rem);
+    background-color: var(--story-section-bg);
+    color: var(--story-section-text);
+  }
+
+  .home-philosophy-section .philosophy-lead,
+  .home-philosophy-section .story-welcome-heading {
+    @apply font-display text-2xl sm:text-3xl md:text-4xl leading-snug md:leading-tight font-normal;
+    color: var(--story-section-text);
+  }
+
+  .mashpi-story-section {
+    @apply flex flex-col items-center justify-center bg-white border-t border-sand-200;
+    @apply !py-14 sm:!py-16 md:!py-24 lg:!py-28;
+    min-height: clamp(22rem, 36vh, 30rem);
+  }
+
+  .home-philosophy-section + .mashpi-story-section {
+    @apply !pt-10 sm:!pt-12 md:!pt-14;
+  }
+
+  .story-welcome-heading {
+    @apply font-display text-3xl sm:text-4xl md:text-5xl font-normal leading-tight;
+    color: var(--story-section-text);
+  }
+
+  .farm-experiences-carousel__track {
+    transition: transform 0.45s ease-out;
+  }
+
+  .farm-experiences-carousel__slide {
+    flex: 0 0 calc(100% / var(--slides-visible, 3));
+  }
+
+  .farm-experiences-carousel__nav {
+    @apply inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+    background-color: var(--header-book-bg);
+    color: var(--header-book-fg);
+  }
+
+  .farm-experiences-carousel__caption {
+    @apply bg-white;
+    color: var(--header-book-fg);
+  }
+
+  .cottages-showcase-section__heading {
+    color: var(--header-book-fg);
+  }
+
+  .cottages-showcase-carousel__track {
+    transition: transform 0.45s ease-out;
+  }
+
+  .cottages-showcase-carousel__slide {
+    flex: 0 0 calc(100% / var(--slides-visible, 3));
+  }
+
+  .cottages-showcase-carousel__nav {
+    @apply inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+    background-color: var(--header-book-bg);
+    color: var(--header-book-fg);
+  }
+
+  .time-for-the-soul-section__contacts {
+    @apply m-0 p-0;
+  }
+
+  .reservations-page {
+    @apply font-sans text-[0.9375rem] sm:text-base font-normal leading-normal text-[#3d3d3d] antialiased;
+    @apply px-4 sm:px-6 md:px-12 lg:px-20 pb-12 sm:pb-16 md:pb-28 pt-3 sm:pt-4;
+  }
+
+  .reservations-page__title {
+    @apply font-sans text-xl sm:text-2xl font-bold text-[#2a2a2a] mb-4 sm:mb-5 tracking-tight;
+  }
+
+  .reservations-layout--with-sidebar {
+    @apply grid lg:grid-cols-[minmax(0,1fr)_280px] gap-8 lg:gap-10 items-start;
+  }
+
+  .reservations-layout--full {
+    @apply block w-full max-w-none;
+  }
+
+  .reservations-steps__item {
+    @apply text-sm uppercase tracking-widest text-forest-500;
+  }
+
+  .reservations-steps__item--active {
+    @apply text-forest-950 font-medium;
+  }
+
+  .reservations-panel {
+    @apply border border-sand-200 bg-white shadow-sm overflow-hidden;
+  }
+
+  .reservations-panel__bar {
+    @apply font-sans px-4 sm:px-6 py-2.5 text-[0.8125rem] font-semibold uppercase tracking-wide text-white;
+    background-color: #1a1a1a;
+  }
+
+  .reservations-panel__body {
+    @apply p-4 sm:p-5 md:p-6 font-sans;
+  }
+
+  .reservations-field__label {
+    @apply block text-[0.6875rem] font-medium uppercase tracking-wide text-[#666] mb-1.5;
+  }
+
+  .reservations-field__input {
+    @apply w-full border border-[#ddd] bg-[#fafafa] px-3 py-2.5 text-sm text-[#2a2a2a] focus:outline-none focus:ring-1 focus:ring-[#999] focus:border-[#bbb];
+  }
+
+  .reservations-guest-field,
+  .reservations-phone-field.reservations-guest-field {
+    @apply bg-white rounded-sm;
+  }
+
+  .reservations-guest-checkout__form .reservations-guest-field,
+  .reservations-guest-checkout__form .reservations-phone-field__input {
+    @apply text-base font-medium py-3;
+  }
+
+  .reservations-guest-field::placeholder,
+  .reservations-guest-checkout__form .reservations-phone-field__input::placeholder {
+    @apply text-[#8a8a8a] text-base font-semibold;
+    opacity: 1;
+  }
+
+  .reservations-field__hint {
+    @apply block mt-1 text-xs text-forest-500;
+  }
+
+  .reservations-counter {
+    @apply flex flex-col gap-2;
+  }
+
+  .reservations-counter__label {
+    @apply text-xs text-forest-600;
+  }
+
+  .reservations-counter__control {
+    @apply inline-flex items-center border border-sand-200;
+  }
+
+  .reservations-counter__btn {
+    @apply w-10 h-10 flex items-center justify-center text-lg text-forest-800 hover:bg-sand-50 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .reservations-counter__value {
+    @apply w-10 text-center text-base tabular-nums;
+  }
+
+  .reservations-add-room {
+    @apply text-sm font-medium;
+    color: #8b5a4a;
+  }
+
+  .reservations-add-room:hover {
+    @apply underline underline-offset-2;
+  }
+
+  .reservations-cta {
+    @apply font-sans inline-flex items-center justify-center px-8 py-3 text-xs font-semibold uppercase tracking-wide text-white transition disabled:opacity-60;
+    background-color: #1a1a1a;
+  }
+
+  .reservations-cta:hover:not(:disabled) {
+    background-color: #333;
+  }
+
+  .reservations-cta--secondary {
+    @apply bg-forest-700;
+  }
+
+  .reservations-cta--secondary:hover:not(:disabled) {
+    background-color: #2a4d3a;
+  }
+
+  .reservations-panel--flush-top {
+    @apply -mt-px;
+  }
+
+  .reservations-search-summary {
+    @apply border border-[#e0e0e0] bg-white font-sans;
+  }
+
+  .reservations-search-summary__inner {
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 p-3 sm:p-4 items-end;
+  }
+
+  .reservations-search-summary__field {
+    @apply flex flex-col gap-1 min-w-0;
+  }
+
+  .reservations-search-summary__label {
+    @apply text-[0.625rem] font-medium uppercase tracking-wide text-[#777];
+  }
+
+  .reservations-search-summary__value {
+    @apply text-sm text-[#2a2a2a] truncate bg-[#f3f3f3] border border-[#e5e5e5] px-3 py-2.5 font-normal;
+  }
+
+  .reservations-search-summary__modify {
+    @apply text-[0.6875rem] font-medium uppercase tracking-wide text-[#444] hover:text-[#1a1a1a] col-span-2 sm:col-span-1 lg:col-span-1 text-left sm:text-right py-2.5;
+  }
+
+  .reservations-room-card {
+    @apply border border-sand-200 bg-white overflow-hidden transition;
+  }
+
+  .reservations-room-card--selected {
+    @apply border-forest-700 ring-1 ring-forest-700/25;
+  }
+
+  .reservations-room-card__hero {
+    @apply grid grid-cols-1 md:grid-cols-[minmax(13rem,17.5rem)_1fr_minmax(11rem,16rem)] gap-4 sm:gap-6 items-center mx-4 mt-4 sm:mx-5 sm:mt-5 p-4 sm:p-5;
+    background-color: #f0f0f0;
+    border-radius: 0.25rem;
+  }
+
+  .reservations-room-card__title {
+    @apply font-sans text-lg sm:text-xl font-bold text-[#2d2d2d] leading-snug;
+  }
+
+  .reservations-room-card__image {
+    @apply w-full h-48 md:h-[11.75rem] lg:h-[12.5rem] object-cover shrink-0 rounded-md;
+  }
+
+  .reservations-room-card__hero-main {
+    @apply min-w-0 py-1;
+  }
+
+  .reservations-room-card__hero-aside {
+    @apply flex flex-col items-end justify-between gap-4 min-h-[6.5rem] md:min-h-[11.75rem] lg:min-h-[12.5rem] w-full md:w-auto py-1;
+  }
+
+  .reservations-room-card__meta {
+    @apply flex flex-wrap items-center gap-4 mt-2.5 text-sm text-[#5c5c5c] font-normal;
+  }
+
+  .reservations-room-card__tagline {
+    @apply text-sm text-[#5c5c5c] font-normal;
+  }
+
+  .reservations-room-card__badge {
+    @apply text-xs px-3 py-1.5 shrink-0 text-right leading-snug whitespace-nowrap;
+    background-color: #fce8e6;
+    color: #8b3a34;
+  }
+
+  .reservations-room-card__hero-price {
+    @apply text-right w-full mt-auto;
+  }
+
+  .reservations-room-card__from-line {
+    @apply flex flex-wrap items-baseline justify-end gap-x-2 gap-y-0 leading-tight;
+  }
+
+  .reservations-room-card__from-line--compact {
+    @apply gap-x-1.5;
+  }
+
+  .reservations-room-card__from-label {
+    @apply text-sm text-forest-700 font-normal;
+  }
+
+  .reservations-room-card__price-amount {
+    @apply text-2xl sm:text-[1.65rem] font-bold tabular-nums;
+    color: #7a2e3a;
+  }
+
+  .reservations-room-card__price-unit {
+    @apply text-xs sm:text-sm text-forest-700 font-normal;
+  }
+
+  .reservations-room-card__taxes-line {
+    @apply mt-1.5 text-xs sm:text-sm text-right;
+    color: #3d7a4a;
+  }
+
+  .reservations-room-card__stay-total {
+    @apply mt-2 text-xs text-forest-700 text-right tabular-nums;
+  }
+
+  .reservations-room-card__tabs {
+    @apply flex border-b border-[#e0e0e0] mx-4 sm:mx-5 mt-3 font-sans;
+  }
+
+  .reservations-room-card__tab {
+    @apply px-5 py-2.5 text-sm font-normal text-[#666] border-b-2 border-transparent -mb-px hover:text-[#2a2a2a];
+  }
+
+  .reservations-room-card__tab--active {
+    @apply text-[#2a2a2a] font-semibold border-[#2a2a2a] bg-[#f7f7f7];
+  }
+
+  .reservations-room-card__tab-panel {
+    @apply px-4 sm:px-5 py-4 sm:py-5 font-sans text-sm text-[#4a4a4a];
+  }
+
+  .reservations-rate-row {
+    @apply flex flex-col lg:flex-row gap-6 lg:gap-8;
+  }
+
+  .reservations-rate-row__heading {
+    @apply font-sans text-base font-bold text-[#2d2d2d] leading-snug;
+  }
+
+  .reservations-rate-inclusions {
+    @apply space-y-2 text-sm font-normal text-[#555];
+  }
+
+  .reservations-rate-inclusions li {
+    @apply pl-6 relative;
+  }
+
+  .reservations-rate-inclusions li::before {
+    content: '✓';
+    @apply absolute left-0 text-gold-500;
+  }
+
+  .reservations-rate-book {
+    @apply lg:min-w-[11rem] border-t lg:border-t-0 lg:border-l border-sand-200 pt-4 lg:pt-0 lg:pl-8;
+  }
+
+  .cottage-detail-content {
+    @apply font-sans text-[0.9375rem] sm:text-base font-normal leading-normal text-[#3d3d3d] antialiased;
+  }
+
+  .cottage-detail-content__prose {
+    @apply text-sm text-forest-700 leading-relaxed;
+  }
+
+  .booking-panel {
+    @apply font-sans text-sm text-[#4a4a4a] border border-sand-200 bg-white shadow-sm overflow-hidden;
+  }
+
+  .reservations-cancellation__trigger {
+    @apply inline-flex items-center gap-1.5 font-sans text-sm font-normal text-[#4a4a4a] hover:text-[#2a2a2a] transition p-0 bg-transparent border-0 cursor-pointer;
+  }
+
+  .reservations-cancellation__panel {
+    @apply mt-2 p-3 sm:p-4 bg-[#f7f7f7] border border-[#e8e8e8] rounded-sm text-sm text-[#4a4a4a] leading-relaxed;
+  }
+
+  .reservations-cancellation__title {
+    @apply font-sans text-xs font-semibold uppercase tracking-wide text-[#666] mb-2;
+  }
+
+  .reservations-cancellation__list {
+    @apply m-0 pl-4 space-y-2 list-disc marker:text-[#999];
+  }
+
+  .reservations-guest-checkout {
+    @apply grid lg:grid-cols-[minmax(0,1fr)_minmax(17rem,22rem)] gap-8 lg:gap-10 items-start;
+  }
+
+  .reservations-guest-checkout__back {
+    @apply p-0 bg-transparent border-0 cursor-pointer font-sans text-left;
+  }
+
+  .reservations-guest-checkout__urgency {
+    @apply text-sm font-medium;
+    color: #3d7a4a;
+  }
+
+  .reservations-guest-checkout__submit {
+    @apply pt-2 space-y-5;
+  }
+
+  .reservations-cta.reservations-cta--book {
+    @apply w-auto min-w-[10.5rem] max-w-[12.5rem] mx-auto block py-3.5 px-8 text-sm tracking-[0.22em];
+    color: var(--header-book-bg);
+    background-color: #1a1a1a;
+  }
+
+  .reservations-cta.reservations-cta--book:hover:not(:disabled) {
+    color: var(--header-book-bg-hover);
+    background-color: #2a2a2a;
+  }
+
+  .reservations-phone-field {
+    @apply flex w-full border border-[#ddd] bg-[#fafafa] focus-within:ring-1 focus-within:ring-[#999] focus-within:border-[#bbb];
+  }
+
+  .reservations-guest-checkout__form .reservations-phone-field__prefix {
+    @apply py-3 text-base font-medium;
+  }
+
+  .reservations-phone-field__prefix {
+    @apply inline-flex items-center gap-1.5 shrink-0 px-3 py-2.5 text-sm text-[#4a4a4a] border-r border-[#ddd] bg-[#f3f3f3];
+  }
+
+  .reservations-phone-field__flag {
+    @apply text-base leading-none;
+  }
+
+  .reservations-phone-field__input {
+    @apply border-0 bg-transparent focus:ring-0 flex-1 min-w-0;
+  }
+
+  .reservations-terms__checkbox {
+    @apply shrink-0 w-4 h-4 accent-[#1a1a1a];
+  }
+
+  .reservations-terms__link {
+    @apply text-[#b33a3a] hover:underline underline-offset-2;
+  }
+
+  .reservations-booking-summary {
+    @apply border border-[#e0e0e0] bg-white p-4 sm:p-5 text-base text-[#4a4a4a] font-sans lg:sticky lg:top-[calc(var(--site-header-h)+1rem)];
+  }
+
+  .reservations-booking-summary__title {
+    @apply font-sans text-lg font-bold text-[#2d2d2d] mb-4;
+  }
+
+  .reservations-booking-summary__header {
+    @apply flex justify-between gap-3 items-start text-base;
+  }
+
+  .reservations-booking-summary__meta {
+    @apply text-sm text-[#666] mt-1 leading-relaxed;
+  }
+
+  .reservations-booking-summary__divider {
+    @apply my-4 border-0 border-t border-[#e8e8e8];
+  }
+
+  .reservations-booking-summary__room-line {
+    @apply flex justify-between gap-3 text-base font-medium text-[#2d2d2d];
+  }
+
+  .reservations-booking-summary__rate-details summary {
+    @apply cursor-pointer text-sm text-[#666] list-none flex items-center gap-1;
+  }
+
+  .reservations-booking-summary__rate-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .reservations-booking-summary__rate-details summary::after {
+    content: '▾';
+    @apply text-[#999] text-[0.65rem];
+  }
+
+  .reservations-booking-summary__totals {
+    @apply m-0 space-y-2;
+  }
+
+  .reservations-booking-summary__total-row {
+    @apply flex justify-between gap-3 text-base;
+  }
+
+  .reservations-booking-summary__total-row dt {
+    @apply font-normal text-[#666];
+  }
+
+  .reservations-booking-summary__total-row dd {
+    @apply m-0 tabular-nums text-[#2d2d2d];
+  }
+
+  .reservations-booking-summary__total-row--grand dt,
+  .reservations-booking-summary__total-row--grand dd {
+    @apply font-bold text-[#2d2d2d] text-lg;
+  }
+
+  .reservations-room-photos__frame {
+    @apply relative bg-sand-100;
+  }
+
+  .reservations-room-photos__image {
+    @apply block w-full max-h-[min(26rem,52vh)] object-cover object-center mx-auto;
+  }
+
+  .reservations-room-photos__nav {
+    @apply absolute top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center text-2xl leading-none text-white transition;
+    background-color: rgb(0 0 0 / 0.45);
+  }
+
+  .reservations-room-photos__nav:hover {
+    background-color: rgb(0 0 0 / 0.62);
+  }
+
+  .reservations-room-photos__nav--prev {
+    @apply left-2;
+  }
+
+  .reservations-room-photos__nav--next {
+    @apply right-2;
+  }
+
+  .reservations-room-photos__counter {
+    @apply mt-3 text-center text-xs text-forest-500 tabular-nums;
+  }
+
+  .reservations-sidebar__note {
+    @apply bg-[#e8f4e6] border border-[#c5dcc0] p-4 text-forest-800 text-sm leading-relaxed;
+  }
+
+  .reservations-sidebar__highlights {
+    @apply border border-sand-200 bg-sand-50 p-4 text-forest-700;
+  }
+
+  .time-for-the-soul-section__cta {
+    @apply inline-flex items-center justify-center rounded-none px-10 sm:px-14 py-3.5 sm:py-4 text-sm sm:text-base font-semibold uppercase tracking-[0.22em] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-50;
+    background-color: #d6a8a1;
+    color: var(--header-book-fg);
+  }
+
+  .time-for-the-soul-section__cta:hover {
+    background-color: #c99891;
+  }
+
+  .region-explore-sidebar {
+    background-color: var(--story-section-bg);
+    color: var(--story-section-text);
+    border-color: color-mix(in srgb, var(--story-section-text) 14%, transparent);
+  }
+
+  .region-explore-sidebar__heading {
+    color: var(--story-section-text);
+    border-color: color-mix(in srgb, var(--story-section-text) 16%, transparent);
+  }
+
+  .region-explore-sidebar__maps-link {
+    color: color-mix(in srgb, var(--story-section-text) 62%, transparent);
+    border-color: color-mix(in srgb, var(--story-section-text) 14%, transparent);
+  }
+
+  .region-explore-sidebar__maps-link:hover {
+    color: var(--story-section-text);
+  }
+
+  .region-explore-sidebar .text-forest-500,
+  .region-explore-sidebar .text-forest-600 {
+    color: color-mix(in srgb, var(--story-section-text) 68%, transparent);
+  }
+
+  .region-explore-sidebar .font-display,
+  .region-explore-sidebar a.font-display {
+    color: var(--story-section-text);
+  }
+
+  .region-explore-sidebar a.font-display:hover {
+    color: color-mix(in srgb, var(--story-section-text) 88%, white);
+  }
+
+  .region-explore-sidebar li.border-sand-200 {
+    border-color: color-mix(in srgb, var(--story-section-text) 12%, transparent);
+  }
+
+  .region-explore-sidebar .nearby-place-sidebar-item--active {
+    background-color: var(--header-book-bg);
+    color: var(--header-book-fg);
+  }
+
+  .region-explore-sidebar .nearby-place-sidebar-item--active.border-sand-200,
+  .region-explore-sidebar .nearby-place-sidebar-item--active {
+    border-color: color-mix(in srgb, var(--header-book-fg) 12%, transparent);
+  }
+
+  .region-explore-sidebar li.nearby-place-sidebar-item--active a.font-display,
+  .region-explore-sidebar li.nearby-place-sidebar-item--active p.font-display {
+    color: var(--header-book-fg);
+  }
+
   .story-body {
 
     @apply text-forest-700 text-lg sm:text-xl md:text-2xl leading-relaxed font-light;
@@ -133,6 +821,12 @@
   .story-emphasis {
 
     @apply font-display text-xl sm:text-2xl md:text-3xl text-forest-900 leading-snug font-normal;
+
+  }
+
+  .story-farm-highlight {
+
+    @apply mx-auto max-w-3xl text-left sm:text-center px-2 py-4 sm:px-4 sm:py-5 text-forest-800 text-lg sm:text-xl md:text-2xl leading-relaxed font-light;
 
   }
 
@@ -149,36 +843,106 @@
   }
 
   .site-footer {
-    @apply font-sans font-light border-t;
+    @apply font-sans font-normal border-t;
     background-color: var(--footer-bg);
     color: var(--footer-text);
     border-color: var(--footer-line);
   }
 
-  .footer-brand {
-    @apply font-display text-2xl md:text-3xl font-normal tracking-[0.14em] uppercase leading-tight;
+  .site-footer__grid {
+    @apply grid gap-10 md:gap-12 lg:gap-16 lg:grid-cols-3 items-start;
+  }
+
+  .site-footer__col {
+    @apply flex flex-col items-start gap-0 min-w-0;
+  }
+
+  .site-footer__col--info,
+  .site-footer__col--address {
+    @apply lg:pt-1;
+  }
+
+  .site-footer__policies {
+    @apply flex flex-col gap-3 mt-8 w-full;
+  }
+
+  .site-footer__policy-link {
+    @apply text-sm sm:text-base font-normal transition hover:opacity-80;
     color: var(--footer-text);
   }
 
-  .footer-section-label {
-    @apply font-sans text-xs md:text-sm font-normal uppercase tracking-[0.28em] mb-6;
-    color: var(--footer-muted);
+  .site-footer__admission {
+    @apply mt-8 max-w-md;
   }
 
-  .footer-link {
-    @apply text-base md:text-lg font-light tracking-wide transition hover:text-white;
+  .site-footer__admission-title {
+    @apply font-sans text-sm sm:text-base font-bold mb-3;
+    color: #2c3e50;
+  }
+
+  .site-footer__admission-body {
+    @apply text-sm leading-relaxed font-normal m-0;
+    color: color-mix(in srgb, var(--footer-text) 88%, transparent);
+  }
+
+  .site-footer__info-line {
+    @apply text-sm sm:text-base font-normal leading-relaxed m-0 mb-2;
     color: var(--footer-text);
   }
 
-  .footer-copy {
-    @apply text-base md:text-lg font-light leading-relaxed max-w-md;
-    color: color-mix(in srgb, var(--footer-text) 90%, transparent);
+  .site-footer__info-link {
+    @apply transition hover:opacity-80;
+    color: inherit;
   }
 
-  .footer-meta {
-    @apply text-sm md:text-base font-light tracking-wide border-t;
+  .site-footer__info-link--underline {
+    @apply underline underline-offset-2;
+  }
+
+  .site-footer__pill-btn {
+    @apply inline-flex items-center justify-center mt-6 px-8 py-2.5 rounded-full border text-xs font-semibold uppercase tracking-[0.18em] transition;
+    border-color: color-mix(in srgb, var(--footer-text) 65%, transparent);
+    color: var(--footer-text);
+  }
+
+  .site-footer__pill-btn:hover {
+    background-color: color-mix(in srgb, var(--footer-text) 8%, transparent);
+  }
+
+  .site-footer__address {
+    @apply text-sm sm:text-base font-normal leading-relaxed;
+    color: var(--footer-text);
+  }
+
+  .site-footer__copyright {
+    @apply text-center text-sm font-normal py-6 px-4 border-t m-0;
     color: var(--footer-muted);
     border-color: var(--footer-line);
+  }
+
+  .footer-logo-link {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: var(--footer-bg);
+  }
+
+  .footer-logo {
+    @apply block w-auto max-w-[9.5rem] sm:max-w-[11rem] md:max-w-[12.5rem] h-auto object-contain object-left;
+  }
+
+  .legal-page {
+    @apply font-sans px-4 sm:px-6 md:px-12 lg:px-20 pb-12 sm:pb-16 md:pb-28 pt-3 sm:pt-4 text-[#3d3d3d];
+  }
+
+  .legal-page__back {
+    @apply text-sm text-[#666] hover:text-[#2a2a2a] mb-4 inline-block;
+  }
+
+  .legal-page__title {
+    @apply font-sans text-xl sm:text-2xl font-bold text-[#2a2a2a] mb-6;
+  }
+
+  .legal-page__list {
+    @apply space-y-3 text-sm text-[#4a4a4a] leading-relaxed pl-5 list-disc;
   }
 
   .leaflet-farm-marker {
@@ -237,6 +1001,130 @@
     animation: weather-storm-flash 4s ease-in-out infinite;
   }
 
+  .home-query-widget {
+    @apply fixed inset-0 pointer-events-none z-[45];
+  }
+
+  .home-query-widget__backdrop {
+    @apply fixed inset-0 bg-black/25 pointer-events-auto;
+  }
+
+  .home-query-widget__dock {
+    @apply fixed right-0 top-1/2 -translate-y-1/2 flex flex-row items-stretch pointer-events-auto;
+  }
+
+  .home-query-widget__tabs {
+    @apply flex flex-col shrink-0 overflow-hidden;
+    width: 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .home-query-widget__tabs {
+      width: 2.75rem;
+    }
+  }
+
+  .home-query-widget__chevron,
+  .home-query-widget__label {
+    @apply block w-full border-0 p-0 cursor-pointer appearance-none;
+  }
+
+  .home-query-widget__chevron {
+    @apply flex items-start justify-center h-11 pt-2.5 transition;
+    background-color: var(--header-book-bg);
+  }
+
+  .home-query-widget__chevron:hover {
+    background-color: var(--header-book-bg-hover);
+  }
+
+  .home-query-widget__chevron-mark {
+    @apply text-lg sm:text-xl font-normal leading-none;
+    color: #5c5c5c;
+  }
+
+  .home-query-widget__label {
+    @apply flex flex-1 items-center justify-center min-h-[10.5rem] py-5 transition;
+    background-color: #44383d;
+    color: #fff;
+  }
+
+  .home-query-widget__label:hover {
+    background-color: #3c3236;
+  }
+
+  .home-query-widget__label-text {
+    @apply flex flex-col items-center gap-1 font-sans text-[0.9375rem] sm:text-base font-normal leading-none tracking-normal;
+  }
+
+  .home-query-widget__label-letter {
+    @apply block;
+  }
+
+  .home-query-panel {
+    @apply flex items-stretch max-h-[min(92vh,720px)] animate-[home-query-slide_220ms_ease-out];
+  }
+
+  .home-query-panel__card {
+    @apply bg-white shadow-2xl overflow-y-auto;
+    width: min(100vw - 3rem, 26rem);
+    padding: clamp(1.25rem, 4vw, 1.75rem);
+  }
+
+  .home-query-panel__title {
+    @apply text-center text-2xl sm:text-[1.65rem] leading-snug mb-6 sm:mb-8;
+    color: #4a3d42;
+  }
+
+  .home-query-panel__form {
+    @apply flex flex-col gap-3 sm:gap-3.5;
+  }
+
+  .home-query-field {
+    @apply w-full rounded-xl border border-sand-200 bg-white px-4 py-3 text-base font-normal text-forest-900 placeholder:text-forest-600 focus:outline-none focus:ring-2 focus:ring-[#d6a8a1]/80 focus:border-[#d6a8a1];
+  }
+
+  .home-query-field::placeholder {
+    opacity: 0.75;
+  }
+
+  .home-query-phone {
+    @apply flex items-stretch rounded-xl border border-sand-200 overflow-hidden focus-within:ring-2 focus-within:ring-[#d6a8a1]/80 focus-within:border-[#d6a8a1];
+  }
+
+  .home-query-phone__prefix {
+    @apply flex items-center gap-1.5 px-3 border-r border-sand-200 bg-sand-50/80 shrink-0;
+  }
+
+  .home-query-phone__input {
+    @apply flex-1 min-w-0 px-4 py-3 text-base font-normal text-forest-900 placeholder:text-forest-600 bg-white focus:outline-none;
+  }
+
+  .home-query-phone__input::placeholder {
+    opacity: 0.75;
+  }
+
+  .home-query-panel__submit {
+    @apply mt-2 w-full rounded-2xl py-3.5 sm:py-4 text-sm sm:text-base font-semibold uppercase tracking-[0.22em] transition;
+    background-color: #d6a8a1;
+    color: var(--header-book-fg);
+  }
+
+  .home-query-panel__submit:hover {
+    background-color: #c99891;
+  }
+
+}
+
+@keyframes home-query-slide {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes weather-gradient {
