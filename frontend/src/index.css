@@ -33,6 +33,7 @@
     --header-book-border: rgb(44 62 80 / 0.14);
     --site-panel-rose: #f7f4d5;
     --hero-brand-moment-bg: #f7f4d5;
+    --home-philosophy-bg: #b1a56b;
     --story-section-bg: #5e4b53;
     --story-section-text: #f3ede6;
     --site-header-h: 5rem;
@@ -150,12 +151,25 @@
   }
 
   .site-header-book {
-    @apply ui-nav box-border flex items-center justify-center gap-2.5 sm:gap-3 border-0 border-l border-solid px-4 sm:px-6 md:px-8 lg:px-10 tracking-[0.28em] transition-[background-color,border-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    @apply box-border flex items-center justify-center gap-2.5 sm:gap-3 border-0 border-l border-solid px-8 sm:px-10 md:px-16 lg:px-20 font-sans font-medium uppercase tracking-[0.28em] text-base sm:text-lg md:text-xl transition-[background-color,border-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    min-width: 12.5rem;
     height: var(--site-header-h);
     max-height: var(--site-header-h);
     color: var(--hero-brand-moment-bg);
     background-color: #66140e;
     border-left-color: #66140e;
+  }
+
+  @media (min-width: 768px) {
+    .site-header-book {
+      min-width: 16.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-header-book {
+      min-width: 18.5rem;
+    }
   }
 
   .site-header-book:hover {
@@ -277,7 +291,7 @@
   .home-philosophy-section {
     @apply flex flex-col items-center justify-center !py-16 sm:!py-20 md:!py-28 lg:!py-32 pb-6 sm:pb-8;
     min-height: clamp(26rem, 44vh, 34rem);
-    background-color: #839958;
+    background-color: var(--home-philosophy-bg);
     color: #f5f7f0;
   }
 
@@ -285,6 +299,10 @@
   .home-philosophy-section .story-welcome-heading {
     @apply font-display text-2xl sm:text-3xl md:text-4xl leading-snug md:leading-tight font-normal;
     color: #f5f7f0;
+  }
+
+  .home-philosophy-section .philosophy-lead {
+    color: #fff;
   }
 
   .home-philosophy-section .story-welcome-heading {
@@ -346,7 +364,7 @@
 
   .time-for-the-soul-section {
     @apply border-t;
-    background-color: #839958;
+    background-color: var(--home-philosophy-bg);
     color: #f5f7f0;
     border-color: rgb(255 255 255 / 0.14);
   }

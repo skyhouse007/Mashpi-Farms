@@ -66,7 +66,7 @@ export function SiteLayout() {
           <div className="site-header__side site-header__side--end">
             <Link to="/reservations" className="site-header-book">
               <span className="hidden min-[380px]:inline">Book now</span>
-              <span className="min-[380px]:hidden text-xs">Book</span>
+              <span className="min-[380px]:hidden text-sm font-medium uppercase tracking-[0.22em]">Book</span>
             </Link>
           </div>
         </div>

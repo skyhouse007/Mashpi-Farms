@@ -252,7 +252,7 @@ export function AdminCottagesPage() {
                     <img src={c.heroImage} alt="" className="w-full h-36 object-cover" />
                     <div className="p-4">
                       <h3 className="font-display text-xl text-forest-950">{cottageDisplayName(c)}</h3>
-                      <p className="text-sm text-forest-600 mt-1">{formatInr(c.pricePerNight)} / night</p>
+              <p className="text-sm text-forest-600 mt-1">{formatInr(c.pricePerNight)} / night</p>
                       <p className="text-xs text-forest-500 mt-2">
                         {c.maxGuests} guests · {c.bedrooms} BHK
                         {c.isActive === false && <span className="text-red-600"> · Inactive</span>}
@@ -260,15 +260,15 @@ export function AdminCottagesPage() {
                     </div>
                   </button>
                   <div className="px-4 pb-4">
-                    <button
-                      type="button"
+              <button
+                type="button"
                       className="text-xs uppercase tracking-wide text-forest-800 border-b border-gold-400"
-                      onClick={() => setEditing({ ...c })}
-                    >
-                      Edit basics
-                    </button>
-                  </div>
-                </article>
+                onClick={() => setEditing({ ...c })}
+              >
+                Edit basics
+              </button>
+            </div>
+          </article>
               );
             })}
           </div>
