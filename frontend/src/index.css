@@ -151,7 +151,7 @@
   }
 
   .site-header-book {
-    @apply inline-flex shrink-0 items-center justify-center rounded-full border-0 px-7 sm:px-9 md:px-11 py-2.5 sm:py-3 font-display text-base sm:text-lg md:text-xl font-bold normal-case tracking-normal whitespace-nowrap shadow-none transition-[background-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    @apply inline-flex shrink-0 items-center justify-center rounded-none border-0 px-7 sm:px-9 md:px-11 py-2.5 sm:py-3 font-display text-base sm:text-lg md:text-xl font-bold normal-case tracking-normal whitespace-nowrap shadow-none transition-[background-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
     --tw-ring-offset-color: var(--hero-brand-moment-bg);
     height: auto;
     max-height: none;
@@ -985,7 +985,7 @@
   }
 
   .site-footer__pill-btn {
-    @apply inline-flex items-center justify-center mt-6 px-8 py-2.5 rounded-full border text-xs font-semibold uppercase tracking-[0.18em] transition;
+    @apply inline-flex items-center justify-center mt-6 px-8 py-2.5 rounded-none border text-xs font-semibold uppercase tracking-[0.18em] transition;
     background-color: #66140e;
     border-color: #66140e;
     color: var(--hero-brand-moment-bg);

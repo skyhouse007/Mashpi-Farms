@@ -1,21 +1,17 @@
-const HERO_VIDEO_SRC = '/hero/mashpi.mp4';
-const HERO_POSTER = '/hero/slide-1.jpg?v=2';
+const HERO_IMAGE = '/hero/slide-4.jpg';
+const HERO_ALT = 'Mashpi Farms cottage at dusk with lit balcony and wooden roof';
 
 export function HeroSlideshow() {
   return (
     <div className="absolute inset-0 overflow-hidden bg-forest-950">
-      <video
-        className="absolute inset-0 h-full w-full min-h-full min-w-full object-cover object-[center_38%] scale-[1.12] origin-center"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster={HERO_POSTER}
-        aria-label="Mashpi Farms estate"
-      >
-        <source src={HERO_VIDEO_SRC} type="video/mp4" />
-      </video>
+      <img
+        src={HERO_IMAGE}
+        alt={HERO_ALT}
+        className="absolute inset-0 h-full w-full object-cover object-[center_38%]"
+        loading="eager"
+        decoding="async"
+        fetchPriority="high"
+      />
     </div>
   );
 }
