@@ -30,7 +30,7 @@ export function cottageProseText(text: string) {
 }
 
 /** Hero image first, then gallery — no duplicate URLs. */
-export function cottagePhotoUrls(cottage: { heroImage: string; gallery?: string[] }) {
+export function cottagePhotoUrls(cottage: { heroImage?: string; gallery?: string[] }) {
   const seen = new Set<string>();
   const urls: string[] = [];
   for (const src of [cottage.heroImage, ...(cottage.gallery ?? [])]) {
