@@ -164,6 +164,249 @@
     background-color: #52100b;
   }
 
+  .admin-nav-link--active {
+    background-color: #66140e;
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-booking-calendar-panel {
+    @apply p-5 sm:p-6 scroll-mt-4;
+    background-color: #66140e;
+    color: var(--hero-brand-moment-bg);
+    border: 1px solid #52100b;
+  }
+
+  .admin-booking-calendar-panel__eyebrow {
+    @apply text-xs font-semibold uppercase tracking-widest mb-1;
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-booking-calendar-panel__lead,
+  .admin-booking-calendar-panel__status {
+    @apply text-sm;
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 90%, transparent);
+  }
+
+  .admin-booking-calendar-panel__lead {
+    @apply mb-4;
+  }
+
+  .admin-booking-calendar-panel .admin-cottage-calendar__nav {
+    @apply px-2 py-1 text-sm border transition-colors;
+    border-color: color-mix(in srgb, var(--hero-brand-moment-bg) 45%, transparent);
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-booking-calendar-panel .admin-cottage-calendar__nav:hover {
+    background-color: #52100b;
+    border-color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-booking-calendar-panel .admin-cottage-calendar__month {
+    @apply font-display text-lg;
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-booking-calendar-panel .admin-cottage-calendar__weekday {
+    @apply py-1;
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 72%, transparent);
+  }
+
+  .admin-booking-calendar-panel .admin-cottage-calendar__day {
+    @apply aspect-square flex items-center justify-center rounded-sm border border-transparent text-[0.8125rem];
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-booking-calendar-panel .admin-cottage-calendar__day--reserved {
+    background-color: var(--hero-brand-moment-bg);
+    color: #66140e;
+    border-color: var(--hero-brand-moment-bg);
+    @apply font-medium;
+  }
+
+  .admin-booking-calendar-panel .admin-cottage-calendar__day--today {
+    @apply ring-1 ring-inset;
+    --tw-ring-color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-booking-calendar-panel .admin-cottage-calendar__legend {
+    @apply mt-3 text-xs flex flex-wrap items-center gap-x-4 gap-y-1;
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 78%, transparent);
+  }
+
+  .admin-booking-calendar-panel .admin-cottage-calendar__swatch--reserved {
+    @apply inline-block w-3 h-3 rounded-sm;
+    background-color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-booking-calendar-panel .admin-cottage-calendar__swatch--today {
+    @apply inline-block w-3 h-3 rounded-sm ring-1 ring-inset;
+    --tw-ring-color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-reservation-panel {
+    @apply p-5 sm:p-6 scroll-mt-4 space-y-6;
+    background-color: #66140e;
+    color: var(--hero-brand-moment-bg);
+    border: 1px solid #52100b;
+  }
+
+  .admin-reservation-panel__eyebrow,
+  .admin-reservation-panel__section-title {
+    @apply text-xs font-semibold uppercase tracking-widest;
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-reservation-panel__eyebrow {
+    @apply mb-1;
+  }
+
+  .admin-reservation-panel__section-title {
+    @apply mb-3;
+  }
+
+  .admin-reservation-panel__lead,
+  .admin-reservation-panel__muted {
+    @apply text-sm;
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 90%, transparent);
+  }
+
+  .admin-reservation-panel__booking-item {
+    @apply flex flex-wrap items-start justify-between gap-2 p-3 text-sm;
+    border: 1px solid color-mix(in srgb, var(--hero-brand-moment-bg) 32%, transparent);
+    background-color: color-mix(in srgb, #52100b 55%, #66140e);
+  }
+
+  .admin-reservation-panel__booking-item .font-medium {
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-reservation-panel__booking-meta {
+    @apply text-xs;
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 76%, transparent);
+  }
+
+  .admin-reservation-panel__cancel {
+    @apply text-xs uppercase tracking-wide hover:underline;
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 70%, #ffb4b4);
+  }
+
+  .admin-reservation-panel__form {
+    @apply pt-6 space-y-4;
+    border-top: 1px solid color-mix(in srgb, var(--hero-brand-moment-bg) 32%, transparent);
+  }
+
+  .admin-reservation-panel__form--only {
+    @apply space-y-4;
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .admin-reservation-panel__label {
+    @apply block text-xs uppercase;
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 88%, transparent);
+  }
+
+  .admin-reservation-panel__input {
+    @apply w-full border px-3 py-2 text-sm;
+    background-color: #fff;
+    color: #3d3d3d;
+    border-color: color-mix(in srgb, var(--hero-brand-moment-bg) 55%, #52100b);
+  }
+
+  .admin-reservation-panel__input::placeholder {
+    color: #000;
+    font-weight: 700;
+    text-transform: none;
+    opacity: 1;
+  }
+
+  .admin-reservation-panel__date-field {
+    @apply relative;
+  }
+
+  .admin-reservation-panel__date-placeholder {
+    @apply pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold;
+    color: #000;
+  }
+
+  .admin-reservation-panel__input--date {
+    color-scheme: light;
+  }
+
+  .admin-reservation-panel__input--date--empty:not(:focus) {
+    color: transparent;
+  }
+
+  .admin-reservation-panel__input--date--empty:not(:focus)::-webkit-datetime-edit {
+    color: transparent;
+  }
+
+  .admin-reservation-panel__input--date:focus,
+  .admin-reservation-panel__input--date--filled {
+    color: #3d3d3d;
+  }
+
+  .admin-reservation-panel__input--date:focus::-webkit-datetime-edit,
+  .admin-reservation-panel__input--date--filled::-webkit-datetime-edit {
+    color: #3d3d3d;
+  }
+
+  .admin-reservation-panel__avail--ok {
+    @apply text-sm font-medium;
+    color: #b8f0c4;
+  }
+
+  .admin-reservation-panel__avail--bad {
+    @apply text-sm font-medium;
+    color: #ffc9c9;
+  }
+
+  .admin-reservation-panel__avail--pending {
+    @apply text-sm;
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 82%, transparent);
+  }
+
+  .admin-reservation-panel__file-label {
+    @apply relative flex cursor-pointer items-center border bg-white px-3 py-2 text-sm;
+    border-color: color-mix(in srgb, var(--hero-brand-moment-bg) 55%, #52100b);
+  }
+
+  .admin-reservation-panel__file-label-text {
+    @apply font-bold;
+    color: #000;
+  }
+
+  .admin-reservation-panel__file-label-text--chosen {
+    @apply font-normal;
+    color: #3d3d3d;
+  }
+
+  .admin-reservation-panel__file-input {
+    @apply absolute inset-0 cursor-pointer opacity-0;
+  }
+
+  .admin-reservation-panel__file-clear {
+    @apply text-left text-xs font-medium underline;
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-reservation-panel__checkbox-label {
+    @apply flex items-center gap-2 text-sm;
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .admin-reservation-panel__submit {
+    @apply inline-flex items-center justify-center w-full sm:w-auto px-6 sm:px-8 py-3 font-sans text-sm font-medium tracking-wide uppercase transition focus:outline-none focus:ring-2 focus:ring-gold-400 focus:ring-offset-2 disabled:opacity-50;
+    --tw-ring-offset-color: #66140e;
+    background-color: var(--hero-brand-moment-bg);
+    color: #66140e;
+  }
+
+  .admin-reservation-panel__submit:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--hero-brand-moment-bg) 92%, #52100b);
+  }
+
   .site-header--overlay .site-header__side--start,
   .site-header--overlay .site-header__side--end,
   .site-header--solid .site-header__side--start,
@@ -225,8 +468,32 @@
     min-height: clamp(28rem, 52vh, 36rem);
   }
 
+  .hero-brand-moment__accent {
+    @apply pointer-events-none absolute z-0;
+  }
+
+  .hero-brand-moment__accent img {
+    @apply block h-auto w-auto object-contain opacity-40;
+    max-height: 3.25rem;
+    max-width: 4rem;
+  }
+
+  @media (min-width: 640px) {
+    .hero-brand-moment__accent img {
+      max-height: 3.75rem;
+      max-width: 4.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-brand-moment__accent img {
+      max-height: 4.25rem;
+      max-width: 5rem;
+    }
+  }
+
   .hero-brand-moment__content {
-    @apply mx-auto flex w-full max-w-4xl flex-col items-center justify-center;
+    @apply relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center;
   }
 
   .hero-brand-moment__logo {
@@ -330,8 +597,22 @@
     color: var(--header-book-fg);
   }
 
+  .cottages-showcase-section {
+    --cottages-showcase-accent: var(--home-philosophy-bg);
+  }
+
   .cottages-showcase-section__heading {
-    color: var(--header-book-fg);
+    @apply font-bold text-4xl sm:text-5xl md:text-[3.25rem] lg:text-6xl leading-tight;
+    color: var(--cottages-showcase-accent);
+  }
+
+  .cottages-showcase-section__title-link {
+    @apply font-bold;
+    color: var(--cottages-showcase-accent);
+  }
+
+  .cottages-showcase-section__title-link:hover {
+    opacity: 0.85;
   }
 
   .cottages-showcase-carousel__track {
@@ -412,8 +693,9 @@
   }
 
   .reservations-panel__bar {
-    @apply font-sans px-4 sm:px-6 py-2.5 text-[0.8125rem] font-semibold uppercase tracking-wide text-white;
-    background-color: #1a1a1a;
+    @apply font-sans px-4 sm:px-6 py-2.5 text-[0.8125rem] font-semibold uppercase tracking-wide;
+    color: var(--hero-brand-moment-bg);
+    background-color: #66140e;
   }
 
   .reservations-panel__body {
@@ -478,12 +760,14 @@
   }
 
   .reservations-cta {
-    @apply font-sans inline-flex items-center justify-center px-8 py-3 text-xs font-semibold uppercase tracking-wide text-white transition disabled:opacity-60;
-    background-color: #1a1a1a;
+    @apply font-sans inline-flex items-center justify-center px-8 py-3 text-xs font-semibold uppercase tracking-wide transition disabled:opacity-60;
+    color: var(--hero-brand-moment-bg);
+    background-color: #66140e;
   }
 
   .reservations-cta:hover:not(:disabled) {
-    background-color: #333;
+    color: var(--hero-brand-moment-bg);
+    background-color: #52100b;
   }
 
   .reservations-cta--secondary {
@@ -499,11 +783,14 @@
   }
 
   .reservations-search-summary {
-    @apply border border-[#e0e0e0] bg-white font-sans;
+    @apply border font-sans;
+    background-color: var(--hero-brand-moment-bg);
+    border-color: #c4bea8;
   }
 
   .reservations-search-summary__inner {
     @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 p-3 sm:p-4 items-end;
+    background-color: var(--hero-brand-moment-bg);
   }
 
   .reservations-search-summary__field {
@@ -531,13 +818,12 @@
   }
 
   .reservations-room-card__hero {
-    @apply grid grid-cols-1 md:grid-cols-[minmax(13rem,17.5rem)_1fr_minmax(11rem,16rem)] gap-4 sm:gap-6 items-center mx-4 mt-4 sm:mx-5 sm:mt-5 p-4 sm:p-5;
-    background-color: #f0f0f0;
+    @apply grid grid-cols-1 md:grid-cols-[minmax(13rem,17.5rem)_1fr_minmax(11rem,16rem)] gap-4 sm:gap-6 items-center mx-4 mt-4 sm:mx-5 sm:mt-5 p-4 sm:p-5 bg-white;
     border-radius: 0.25rem;
   }
 
   .reservations-room-card__title {
-    @apply font-sans text-lg sm:text-xl font-bold text-[#2d2d2d] leading-snug;
+    @apply font-sans text-xl sm:text-2xl md:text-[1.75rem] font-bold text-[#2d2d2d] leading-snug;
   }
 
   .reservations-room-card__image {
@@ -601,19 +887,30 @@
   }
 
   .reservations-room-card__tabs {
-    @apply flex border-b border-[#e0e0e0] mx-4 sm:mx-5 mt-3 font-sans;
+    @apply flex mx-4 sm:mx-5 mt-3 font-sans border-b-2;
+    background-color: #66140e;
+    border-color: #52100b;
   }
 
   .reservations-room-card__tab {
-    @apply px-5 py-2.5 text-sm font-normal text-[#666] border-b-2 border-transparent -mb-px hover:text-[#2a2a2a];
+    @apply px-5 py-2.5 text-sm font-normal uppercase tracking-wide border-b-2 border-transparent -mb-0.5 transition;
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 78%, transparent);
+  }
+
+  .reservations-room-card__tab:hover {
+    color: var(--hero-brand-moment-bg);
   }
 
   .reservations-room-card__tab--active {
-    @apply text-[#2a2a2a] font-semibold border-[#2a2a2a] bg-[#f7f7f7];
+    @apply font-semibold;
+    color: var(--hero-brand-moment-bg);
+    background-color: #52100b;
+    border-color: var(--hero-brand-moment-bg);
   }
 
   .reservations-room-card__tab-panel {
     @apply px-4 sm:px-5 py-4 sm:py-5 font-sans text-sm text-[#4a4a4a];
+    background-color: var(--hero-brand-moment-bg);
   }
 
   .reservations-rate-row {
@@ -645,8 +942,65 @@
     @apply font-sans text-[0.9375rem] sm:text-base font-normal leading-normal text-[#3d3d3d] antialiased;
   }
 
+  .cottage-detail-content__header .heading-display {
+    color: var(--home-philosophy-bg);
+  }
+
   .cottage-detail-content__prose {
     @apply text-sm text-forest-700 leading-relaxed;
+  }
+
+  .cottage-detail-content__intro .reservations-rate-row__heading {
+    @apply text-xl sm:text-2xl md:text-[1.75rem];
+  }
+
+  .cottage-detail-content__intro .cottage-detail-content__prose {
+    @apply text-base sm:text-lg md:text-xl leading-relaxed;
+  }
+
+  .cottage-detail-content__amenities {
+    @apply border p-4 sm:p-5 md:p-6;
+    background-color: var(--hero-brand-moment-bg);
+    border-color: #c4bea8;
+  }
+
+  .cottage-detail-content__amenities .reservations-rate-row__heading {
+    @apply text-xl sm:text-2xl md:text-[1.75rem];
+  }
+
+  .cottage-detail-content__amenities ul {
+    @apply text-base sm:text-lg gap-3;
+  }
+
+  .cottage-detail-hero {
+    @apply relative w-full bg-forest-950;
+  }
+
+  .cottage-detail-hero__frame {
+    @apply relative overflow-hidden;
+    height: min(72vh, 720px);
+    min-height: 280px;
+  }
+
+  @media (min-width: 640px) {
+    .cottage-detail-hero__frame {
+      min-height: 440px;
+    }
+  }
+
+  .cottage-detail-hero__image {
+    @apply absolute inset-0 h-full w-full object-cover object-center;
+  }
+
+  .cottage-detail-hero .reservations-room-photos__nav {
+    @apply z-10 text-2xl;
+    background-color: var(--hero-brand-moment-bg);
+    color: #66140e;
+  }
+
+  .cottage-detail-hero .reservations-room-photos__nav:hover {
+    background-color: #e8c992;
+    color: #52100b;
   }
 
   .booking-panel {
@@ -726,7 +1080,9 @@
   }
 
   .reservations-booking-summary {
-    @apply border border-[#e0e0e0] bg-white p-4 sm:p-5 text-base text-[#4a4a4a] font-sans lg:sticky lg:top-[calc(var(--site-header-h)+1rem)];
+    @apply border p-4 sm:p-5 text-base text-[#4a4a4a] font-sans lg:sticky lg:top-[calc(var(--site-header-h)+1rem)];
+    background-color: var(--hero-brand-moment-bg);
+    border-color: #c4bea8;
   }
 
   .reservations-booking-summary__title {
@@ -813,11 +1169,15 @@
   }
 
   .reservations-sidebar__note {
-    @apply bg-[#e8f4e6] border border-[#c5dcc0] p-4 text-forest-800 text-sm leading-relaxed;
+    @apply border p-4 text-forest-800 text-sm leading-relaxed;
+    background-color: var(--hero-brand-moment-bg);
+    border-color: #c4bea8;
   }
 
   .reservations-sidebar__highlights {
-    @apply border border-sand-200 bg-sand-50 p-4 text-forest-700;
+    @apply border p-4 text-forest-700;
+    background-color: var(--hero-brand-moment-bg);
+    border-color: #c4bea8;
   }
 
   .time-for-the-soul-section__cta {

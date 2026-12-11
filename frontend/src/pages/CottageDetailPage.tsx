@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api } from '../api';
 import type { Cottage } from '../types';
+import { CottageDetailHeroSlider } from '../components/CottageDetailHeroSlider';
 import { FaqAccordion } from '../components/FaqAccordion';
-import { BookingPanel } from '../components/BookingPanel';
 import {
   COTTAGE_AMENITIES,
   cottageDisplayName,
+  cottagePhotoUrls,
   cottageProseText,
   getCottageBySlug,
 } from '../data/cottagesFallback';
@@ -45,32 +46,33 @@ export function CottageDetailPage() {
 
   if (!cottage) return <div className="section-pad text-center">Loading cottage…</div>;
 
+  const photos = cottagePhotoUrls(cottage);
+
   return (
     <>
-      <section className="relative h-[50vh] min-h-[280px] sm:min-h-[440px]">
-        <img src={cottage.heroImage} alt={cottage.name} className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 to-transparent" />
-        <div className="relative h-full flex flex-col justify-end section-pad max-w-7xl mx-auto">
-          <Link to="/cottages" className="text-sand-200/80 text-sm mb-4 hover:text-gold-400">
-            ← Cottages
-          </Link>
-          <h1 className="heading-display text-sand-50">{cottageDisplayName(cottage)}</h1>
-          <p className="text-base sm:text-xl text-sand-100/90 mt-3 font-display italic">{cottage.tagline}</p>
-        </div>
-      </section>
+      <CottageDetailHeroSlider photos={photos} cottageName={cottage.name} />
 
-      <section className="cottage-detail-content section-pad max-w-7xl mx-auto grid lg:grid-cols-3 gap-8 lg:gap-16">
-        <div className="lg:col-span-2 space-y-12">
-          <div>
-            <h2 className="reservations-rate-row__heading mb-4">Welcome to {cottage.name}</h2>
+      <section className="cottage-detail-content section-pad max-w-7xl mx-auto">
+        <header className="cottage-detail-content__header mb-10 sm:mb-12 md:mb-14">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+            <h1 className="heading-display">{cottageDisplayName(cottage)}</h1>
+            <Link to="/reservations" className="site-header-book self-start sm:self-auto">
+              Book now
+            </Link>
+          </div>
+        </header>
+
+        <div className="w-full space-y-12">
+          <div className="cottage-detail-content__intro">
+            <h2 className="reservations-rate-row__heading mb-4 sm:mb-5">Welcome to {cottage.name}</h2>
             <p className="cottage-detail-content__prose">
               {cottageProseText(cottage.longDescription || cottage.description || '')}
             </p>
           </div>
 
-          <div>
+          <div className="cottage-detail-content__amenities">
             <h2 className="reservations-rate-row__heading mb-4 sm:mb-6">Amenities</h2>
-            <ul className="grid sm:grid-cols-2 gap-2 text-sm text-forest-700">
+            <ul className="grid sm:grid-cols-2 text-forest-700">
               {COTTAGE_AMENITIES.map((a) => (
                 <li key={a} className="flex gap-2">
                   <span className="text-gold-500">✓</span>
@@ -80,25 +82,13 @@ export function CottageDetailPage() {
             </ul>
           </div>
 
-          {(cottage.gallery || []).length > 0 && (
-            <div className="grid grid-cols-2 gap-4">
-              {cottage.gallery!.map((src) => (
-                <img key={src} src={src} alt="" className="w-full h-48 object-cover" />
-              ))}
-            </div>
-          )}
-
-          <div id="faq">
+          <div id="faq" className="cottage-detail-content__faq">
             <h2 className="reservations-rate-row__heading mb-4 sm:mb-6">Frequently asked questions</h2>
             <p className="text-sm text-forest-600 mb-6">
               Everything guests ask before arriving at {cottage.name}.
             </p>
             <FaqAccordion faqs={cottage.faqs || []} />
           </div>
-        </div>
-
-        <div>
-          <BookingPanel cottage={cottage} />
         </div>
       </section>
     </>

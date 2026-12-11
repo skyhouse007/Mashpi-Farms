@@ -27,6 +27,135 @@ function defaultRange() {
   return { from: isoDate(from), to: isoDate(to) };
 }
 
+function startOfMonth(d: Date) {
+  return new Date(d.getFullYear(), d.getMonth(), 1);
+}
+
+function addMonths(d: Date, n: number) {
+  return startOfMonth(new Date(d.getFullYear(), d.getMonth() + n, 1));
+}
+
+function occupiedNightSet(bookings: Booking[]) {
+  const set = new Set<string>();
+  for (const b of bookings) {
+    if (b.status === 'cancelled') continue;
+    const end = new Date(b.checkOutDate);
+    end.setHours(0, 0, 0, 0);
+    const cursor = new Date(b.checkInDate);
+    cursor.setHours(0, 0, 0, 0);
+    while (cursor < end) {
+      set.add(isoDate(cursor));
+      cursor.setDate(cursor.getDate() + 1);
+    }
+  }
+  return set;
+}
+
+const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+
+type BookingToolView = 'calendar' | 'reservation';
+
+const MAX_GUEST_ID_FILE_BYTES = 2.5 * 1024 * 1024;
+
+function bookingToolTabClass(active: boolean) {
+  return `text-xs font-semibold uppercase tracking-widest px-3 py-2 border transition-colors ${
+    active
+      ? 'admin-nav-link--active border-[#66140e]'
+      : 'border-sand-200 bg-white text-forest-800 hover:border-forest-700'
+  }`;
+}
+
+function CottageBookingCalendar({
+  bookings,
+  month,
+  onPrevMonth,
+  onNextMonth,
+}: {
+  bookings: Booking[];
+  month: Date;
+  onPrevMonth: () => void;
+  onNextMonth: () => void;
+}) {
+  const occupied = useMemo(() => occupiedNightSet(bookings), [bookings]);
+  const today = isoDate(new Date());
+
+  const { year, monthIndex, cells } = useMemo(() => {
+    const y = month.getFullYear();
+    const m = month.getMonth();
+    const first = new Date(y, m, 1);
+    const pad = first.getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const list: (number | null)[] = [];
+    for (let i = 0; i < pad; i++) list.push(null);
+    for (let day = 1; day <= daysInMonth; day++) list.push(day);
+    return { year: y, monthIndex: m, cells: list };
+  }, [month]);
+
+  const monthLabel = month.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+  return (
+    <div className="admin-cottage-calendar">
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <button
+          type="button"
+          className="admin-cottage-calendar__nav"
+          onClick={onPrevMonth}
+          aria-label="Previous month"
+        >
+          ←
+        </button>
+        <p className="admin-cottage-calendar__month">{monthLabel}</p>
+        <button
+          type="button"
+          className="admin-cottage-calendar__nav"
+          onClick={onNextMonth}
+          aria-label="Next month"
+        >
+          →
+        </button>
+      </div>
+      <div className="grid grid-cols-7 gap-1 text-center text-[0.65rem] sm:text-xs font-semibold uppercase tracking-wide mb-2">
+        {WEEKDAY_LABELS.map((label) => (
+          <span key={label} className="admin-cottage-calendar__weekday">
+            {label}
+          </span>
+        ))}
+      </div>
+      <div className="grid grid-cols-7 gap-1 text-center text-sm">
+        {cells.map((day, idx) => {
+          if (day === null) {
+            return <span key={`pad-${idx}`} className="aspect-square" aria-hidden />;
+          }
+          const key = isoDate(new Date(year, monthIndex, day));
+          const reserved = occupied.has(key);
+          const isToday = key === today;
+          return (
+            <span
+              key={key}
+              className={`admin-cottage-calendar__day${
+                reserved ? ' admin-cottage-calendar__day--reserved' : ''
+              }${isToday && !reserved ? ' admin-cottage-calendar__day--today' : ''}`}
+              title={reserved ? 'Reserved' : undefined}
+            >
+              {day}
+            </span>
+          );
+        })}
+      </div>
+      <p className="admin-cottage-calendar__legend">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="admin-cottage-calendar__swatch--reserved" aria-hidden />
+          Reserved night
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="admin-cottage-calendar__swatch--today" aria-hidden />
+          Today
+        </span>
+      </p>
+    </div>
+  );
+}
+
 export function AdminCottagesPage() {
   const token = getToken();
   const [cottages, setCottages] = useState<Cottage[]>([]);
@@ -51,9 +180,14 @@ export function AdminCottagesPage() {
   const [reserveGuests, setReserveGuests] = useState(2);
   const [reserveNotes, setReserveNotes] = useState('');
   const [reservePaid, setReservePaid] = useState(false);
+  const [reserveGuestId, setReserveGuestId] = useState('');
+  const [reserveIdDocument, setReserveIdDocument] = useState('');
+  const [reserveIdDocumentName, setReserveIdDocumentName] = useState('');
   const [checkingAvail, setCheckingAvail] = useState(false);
   const [slotAvailable, setSlotAvailable] = useState<boolean | null>(null);
   const [creating, setCreating] = useState(false);
+  const [calendarMonth, setCalendarMonth] = useState(() => startOfMonth(new Date()));
+  const [bookingToolView, setBookingToolView] = useState<BookingToolView>('calendar');
 
   const selected = useMemo(() => cottages.find((c) => c._id === selectedId) ?? null, [cottages, selectedId]);
   const canManageBookings = cottageSource === 'admin';
@@ -135,6 +269,11 @@ export function AdminCottagesPage() {
   }, [selectedId, loadBookings, canManageBookings]);
 
   useEffect(() => {
+    setCalendarMonth(startOfMonth(new Date()));
+    setBookingToolView('calendar');
+  }, [selectedId]);
+
+  useEffect(() => {
     if (!selected?.slug || !reserveCheckIn || !reserveCheckOut) {
       setSlotAvailable(null);
       return;
@@ -172,6 +311,31 @@ export function AdminCottagesPage() {
     }
   }
 
+  function onGuestIdFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) {
+      setReserveIdDocument('');
+      setReserveIdDocumentName('');
+      return;
+    }
+    if (file.size > MAX_GUEST_ID_FILE_BYTES) {
+      setError('ID document must be 2.5 MB or smaller.');
+      e.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result;
+      if (typeof result === 'string') {
+        setReserveIdDocument(result);
+        setReserveIdDocumentName(file.name);
+        setError('');
+      }
+    };
+    reader.onerror = () => setError('Could not read ID document.');
+    reader.readAsDataURL(file);
+  }
+
   async function createReservation(e: React.FormEvent) {
     e.preventDefault();
     if (!selected) return;
@@ -183,6 +347,9 @@ export function AdminCottagesPage() {
         guestName: reserveName.trim(),
         guestEmail: reserveEmail.trim(),
         guestPhone: reservePhone.trim() || undefined,
+        guestIdNumber: reserveGuestId.trim() || undefined,
+        guestIdDocument: reserveIdDocument || undefined,
+        guestIdDocumentName: reserveIdDocumentName || undefined,
         checkInDate: reserveCheckIn,
         checkOutDate: reserveCheckOut,
         guests: reserveGuests,
@@ -196,6 +363,9 @@ export function AdminCottagesPage() {
       setReserveName('');
       setReserveEmail('');
       setReservePhone('');
+      setReserveGuestId('');
+      setReserveIdDocument('');
+      setReserveIdDocumentName('');
       setReserveNotes('');
       setSlotAvailable(null);
       await loadBookings(selected._id);
@@ -203,18 +373,6 @@ export function AdminCottagesPage() {
       setError(err instanceof Error ? err.message : 'Could not create booking');
     } finally {
       setCreating(false);
-    }
-  }
-
-  async function cancelBooking(bookingId: string) {
-    if (!selected || !window.confirm('Cancel this booking and free these dates?')) return;
-    setError('');
-    try {
-      await api.adminUpdateBooking(token, bookingId, { status: 'cancelled' });
-      setMessage('Booking cancelled — dates are available again.');
-      await loadBookings(selected._id);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Cancel failed');
     }
   }
 
@@ -276,12 +434,32 @@ export function AdminCottagesPage() {
         </div>
 
         {selected && !loadingCottages && (
-          <div className="bg-white border border-sand-200 p-5 sm:p-6 space-y-6 min-w-0">
-            <h2 className="font-display text-2xl text-forest-950">{cottageDisplayName(selected)}</h2>
-            <p className="text-sm text-forest-600">
-              Showing confirmed and pending stays through{' '}
-              {new Date(range.to).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}.
-            </p>
+          <div className="space-y-4 min-w-0">
+            <header>
+              <h2 className="font-display text-2xl text-forest-950">{cottageDisplayName(selected)}</h2>
+              <p className="text-sm text-forest-600 mt-1">
+                Showing confirmed and pending stays through{' '}
+                {new Date(range.to).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}.
+              </p>
+              <nav className="mt-4 flex flex-wrap gap-2" aria-label="Cottage booking tools">
+                <button
+                  type="button"
+                  className={bookingToolTabClass(bookingToolView === 'calendar')}
+                  aria-current={bookingToolView === 'calendar' ? 'page' : undefined}
+                  onClick={() => setBookingToolView('calendar')}
+                >
+                  Booking calendar
+                </button>
+                <button
+                  type="button"
+                  className={bookingToolTabClass(bookingToolView === 'reservation')}
+                  aria-current={bookingToolView === 'reservation' ? 'page' : undefined}
+                  onClick={() => setBookingToolView('reservation')}
+                >
+                  Do reservation
+                </button>
+              </nav>
+            </header>
 
             {!canManageBookings && (
               <p className="text-sm text-forest-600 bg-sand-50 border border-sand-200 p-3">
@@ -289,139 +467,193 @@ export function AdminCottagesPage() {
               </p>
             )}
 
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-forest-600 mb-3">Reserved dates</h3>
+            {bookingToolView === 'calendar' && (
+            <section
+              id="admin-booking-calendar"
+              className="admin-booking-calendar-panel"
+              aria-labelledby="admin-booking-calendar-heading"
+            >
+              <h3 id="admin-booking-calendar-heading" className="admin-booking-calendar-panel__eyebrow">
+                Booking calendar
+              </h3>
+              <p className="admin-booking-calendar-panel__lead">
+                Nights blocked for this cottage match what guests see when booking online.
+              </p>
               {!canManageBookings ? (
-                <p className="text-sm text-forest-500">—</p>
+                <p className="admin-booking-calendar-panel__status">Calendar unavailable without admin API.</p>
               ) : loadingBookings ? (
-                <p className="text-sm text-forest-500">Loading…</p>
-              ) : bookings.length === 0 ? (
-                <p className="text-sm text-forest-600">No bookings in this window — all dates are open unless guests book online.</p>
+                <p className="admin-booking-calendar-panel__status">Loading calendar…</p>
               ) : (
-                <ul className="space-y-2 text-sm max-h-56 overflow-y-auto">
-                  {bookings.map((b) => (
-                    <li key={b._id} className="flex flex-wrap items-start justify-between gap-2 border border-sand-100 p-3">
-                      <div>
-                        <p className="font-medium text-forest-900">{formatStayRange(b.checkInDate, b.checkOutDate)}</p>
-                        <p className="text-forest-700">{b.guestName}</p>
-                        <p className="text-xs text-forest-500">
-                          {b.guestEmail} · {b.guests} guests · {b.status} · {b.paymentStatus}
-                          {b.confirmationCode && ` · ${b.confirmationCode}`}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        className="text-xs uppercase tracking-wide text-red-700 hover:underline"
-                        onClick={() => cancelBooking(b._id)}
-                      >
-                        Cancel
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                <CottageBookingCalendar
+                  bookings={bookings}
+                  month={calendarMonth}
+                  onPrevMonth={() => setCalendarMonth((m) => addMonths(m, -1))}
+                  onNextMonth={() => setCalendarMonth((m) => addMonths(m, 1))}
+                />
               )}
-            </div>
+            </section>
+            )}
 
+            {bookingToolView === 'reservation' && (
+            <section id="admin-do-reservation" className="admin-reservation-panel" aria-label="Do reservation">
             <form
               onSubmit={createReservation}
-              className={`border-t border-sand-200 pt-6 space-y-4 ${canManageBookings ? '' : 'opacity-50 pointer-events-none'}`}
+              className={`admin-reservation-panel__form admin-reservation-panel__form--only ${
+                canManageBookings ? '' : 'opacity-50 pointer-events-none'
+              }`}
             >
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-forest-600">Reserve dates</h3>
+              <h4 id="admin-do-reservation-heading" className="admin-reservation-panel__section-title mb-0">
+                New stay details
+              </h4>
               <div className="grid sm:grid-cols-2 gap-3">
-                <label className="block text-xs uppercase text-forest-600">
-                  Check-in
+                <div className="admin-reservation-panel__date-field">
+                  {!reserveCheckIn && (
+                    <span className="admin-reservation-panel__date-placeholder" aria-hidden>
+                      Check-in
+                    </span>
+                  )}
                   <input
                     type="date"
                     required
-                    className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+                    aria-label="Check-in"
+                    className={`admin-reservation-panel__input admin-reservation-panel__input--date${
+                      reserveCheckIn ? ' admin-reservation-panel__input--date--filled' : ' admin-reservation-panel__input--date--empty'
+                    }`}
                     value={reserveCheckIn}
                     min={isoDate(new Date())}
                     onChange={(e) => setReserveCheckIn(e.target.value)}
                   />
-                </label>
-                <label className="block text-xs uppercase text-forest-600">
-                  Check-out
+                </div>
+                <div className="admin-reservation-panel__date-field">
+                  {!reserveCheckOut && (
+                    <span className="admin-reservation-panel__date-placeholder" aria-hidden>
+                      Check-out
+                    </span>
+                  )}
                   <input
                     type="date"
                     required
-                    className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
+                    aria-label="Check-out"
+                    className={`admin-reservation-panel__input admin-reservation-panel__input--date${
+                      reserveCheckOut ? ' admin-reservation-panel__input--date--filled' : ' admin-reservation-panel__input--date--empty'
+                    }`}
                     value={reserveCheckOut}
                     min={reserveCheckIn || isoDate(new Date())}
                     onChange={(e) => setReserveCheckOut(e.target.value)}
                   />
-                </label>
+                </div>
               </div>
               {reserveCheckIn && reserveCheckOut && (
                 <p className="text-sm">
-                  {checkingAvail && <span className="text-forest-500">Checking availability…</span>}
+                  {checkingAvail && (
+                    <span className="admin-reservation-panel__avail--pending">Checking availability…</span>
+                  )}
                   {!checkingAvail && slotAvailable === true && (
-                    <span className="text-green-800 font-medium">Available for guests on the website.</span>
+                    <span className="admin-reservation-panel__avail--ok">Available for guests on the website.</span>
                   )}
                   {!checkingAvail && slotAvailable === false && (
-                    <span className="text-red-700 font-medium">Not available — overlaps an existing booking.</span>
+                    <span className="admin-reservation-panel__avail--bad">
+                      Not available — overlaps an existing booking.
+                    </span>
                   )}
                 </p>
               )}
-              <label className="block text-xs uppercase text-forest-600">
-                Guest name
+              <input
+                required
+                aria-label="Guest name"
+                placeholder="Guest name"
+                autoComplete="name"
+                className="admin-reservation-panel__input"
+                value={reserveName}
+                onChange={(e) => setReserveName(e.target.value)}
+              />
+              <input
+                type="email"
+                required
+                aria-label="Email"
+                placeholder="Email"
+                autoComplete="email"
+                className="admin-reservation-panel__input"
+                value={reserveEmail}
+                onChange={(e) => setReserveEmail(e.target.value)}
+              />
+              <input
+                type="tel"
+                aria-label="Phone"
+                placeholder="Phone"
+                autoComplete="tel"
+                className="admin-reservation-panel__input"
+                value={reservePhone}
+                onChange={(e) => setReservePhone(e.target.value)}
+              />
+              <input
+                type="number"
+                min={1}
+                max={selected.maxGuests}
+                aria-label="Guests"
+                placeholder={`Guests (max ${selected.maxGuests})`}
+                className="admin-reservation-panel__input"
+                value={reserveGuests}
+                onChange={(e) => setReserveGuests(Number(e.target.value))}
+              />
+              <textarea
+                rows={2}
+                aria-label="Notes"
+                placeholder="Notes"
+                className="admin-reservation-panel__input"
+                value={reserveNotes}
+                onChange={(e) => setReserveNotes(e.target.value)}
+              />
+              <input
+                aria-label="Customer ID number"
+                placeholder="Customer ID number"
+                className="admin-reservation-panel__input"
+                value={reserveGuestId}
+                onChange={(e) => setReserveGuestId(e.target.value)}
+              />
+              <label className="admin-reservation-panel__file-label">
+                <span
+                  className={
+                    reserveIdDocumentName
+                      ? 'admin-reservation-panel__file-label-text--chosen'
+                      : 'admin-reservation-panel__file-label-text'
+                  }
+                >
+                  {reserveIdDocumentName || 'Upload customer ID (photo or PDF)'}
+                </span>
                 <input
-                  required
-                  className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
-                  value={reserveName}
-                  onChange={(e) => setReserveName(e.target.value)}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                  className="admin-reservation-panel__file-input"
+                  onChange={onGuestIdFileChange}
                 />
               </label>
-              <label className="block text-xs uppercase text-forest-600">
-                Email
-                <input
-                  type="email"
-                  required
-                  className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
-                  value={reserveEmail}
-                  onChange={(e) => setReserveEmail(e.target.value)}
-                />
-              </label>
-              <label className="block text-xs uppercase text-forest-600">
-                Phone
-                <input
-                  type="tel"
-                  className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
-                  value={reservePhone}
-                  onChange={(e) => setReservePhone(e.target.value)}
-                />
-              </label>
-              <label className="block text-xs uppercase text-forest-600">
-                Guests
-                <input
-                  type="number"
-                  min={1}
-                  max={selected.maxGuests}
-                  className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
-                  value={reserveGuests}
-                  onChange={(e) => setReserveGuests(Number(e.target.value))}
-                />
-              </label>
-              <label className="block text-xs uppercase text-forest-600">
-                Notes
-                <textarea
-                  rows={2}
-                  className="mt-1 w-full border border-sand-200 px-3 py-2 text-sm"
-                  value={reserveNotes}
-                  onChange={(e) => setReserveNotes(e.target.value)}
-                />
-              </label>
-              <label className="flex items-center gap-2 text-sm text-forest-700">
+              {reserveIdDocumentName && (
+                <button
+                  type="button"
+                  className="admin-reservation-panel__file-clear"
+                  onClick={() => {
+                    setReserveIdDocument('');
+                    setReserveIdDocumentName('');
+                  }}
+                >
+                  Remove uploaded ID
+                </button>
+              )}
+              <label className="admin-reservation-panel__checkbox-label">
                 <input type="checkbox" checked={reservePaid} onChange={(e) => setReservePaid(e.target.checked)} />
                 Mark as paid
               </label>
               <button
                 type="submit"
-                className="btn-primary"
+                className="admin-reservation-panel__submit"
                 disabled={creating || slotAvailable === false}
               >
                 {creating ? 'Saving…' : 'Confirm reservation'}
               </button>
             </form>
+            </section>
+            )}
           </div>
         )}
       </div>

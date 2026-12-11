@@ -106,6 +106,9 @@ export const api = {
       guestName: string;
       guestEmail: string;
       guestPhone?: string;
+      guestIdNumber?: string;
+      guestIdDocument?: string;
+      guestIdDocumentName?: string;
       checkInDate: string;
       checkOutDate: string;
       checkInTime?: string;

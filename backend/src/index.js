@@ -62,7 +62,7 @@ app.use(
 );
 
 app.use('/api/payments/webhook', express.raw({ type: 'application/json' }));
-app.use(express.json());
+app.use(express.json({ limit: '5mb' }));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'mashpifarms-api' }));
 

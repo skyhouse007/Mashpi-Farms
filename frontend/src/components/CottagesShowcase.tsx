@@ -145,7 +145,7 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
                     <h3 className="mt-5 text-center sm:text-left">
                       <Link
                         to={`/cottages/${cottage.slug}`}
-                        className="font-display text-2xl font-normal leading-snug sm:text-3xl line-clamp-2 text-[var(--header-book-fg)] group-hover:opacity-85"
+                        className="cottages-showcase-section__title-link font-display text-2xl leading-snug sm:text-3xl line-clamp-2 transition-opacity"
                       >
                         {cottageDisplayName(cottage)}
                       </Link>

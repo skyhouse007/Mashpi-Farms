@@ -29,6 +29,18 @@ export function cottageProseText(text: string) {
     .join(' ');
 }
 
+/** Hero image first, then gallery — no duplicate URLs. */
+export function cottagePhotoUrls(cottage: { heroImage: string; gallery?: string[] }) {
+  const seen = new Set<string>();
+  const urls: string[] = [];
+  for (const src of [cottage.heroImage, ...(cottage.gallery ?? [])]) {
+    if (!src || seen.has(src)) continue;
+    seen.add(src);
+    urls.push(src);
+  }
+  return urls;
+}
+
 /** Offline / no-API preview data — mirrors backend seed. */
 export const COTTAGES_FALLBACK: Cottage[] = [
   {

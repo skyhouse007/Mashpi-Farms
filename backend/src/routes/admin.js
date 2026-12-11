@@ -97,7 +97,14 @@ router.post(
         specialRequests,
         status,
         paymentStatus,
+        guestIdNumber,
+        guestIdDocument,
+        guestIdDocumentName,
       } = req.body;
+
+      if (guestIdDocument && guestIdDocument.length > 3_500_000) {
+        return res.status(400).json({ message: 'ID document is too large (max about 2.5 MB)' });
+      }
 
       const cottage = await Cottage.findById(cottageId);
       if (!cottage) return res.status(404).json({ message: 'Cottage not found' });
@@ -138,6 +145,9 @@ router.post(
         pricePerNight: cottage.pricePerNight,
         totalAmount,
         specialRequests,
+        guestIdNumber: guestIdNumber?.trim() || undefined,
+        guestIdDocument: guestIdDocument || undefined,
+        guestIdDocumentName: guestIdDocumentName?.trim() || undefined,
         status: status || 'confirmed',
         paymentStatus: paymentStatus || 'unpaid',
         confirmationCode: generateConfirmationCode(),

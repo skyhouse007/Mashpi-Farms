@@ -4,7 +4,7 @@ import { clearToken } from '../auth';
 
 const link = ({ isActive }: { isActive: boolean }) =>
   `block px-4 py-3 text-sm rounded-lg ${
-    isActive ? 'bg-forest-800 text-sand-50' : 'text-forest-800 hover:bg-sand-100'
+    isActive ? 'admin-nav-link--active' : 'text-forest-800 hover:bg-sand-100'
   }`;
 
 function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
