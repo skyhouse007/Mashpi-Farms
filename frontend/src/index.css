@@ -545,6 +545,32 @@
     min-height: clamp(32rem, 58vh, 46rem);
   }
 
+  @media (max-width: 767px) {
+    .luxury-rest__copy {
+      box-sizing: border-box;
+      height: var(--luxury-rest-band-h, auto);
+      min-height: var(--luxury-rest-band-h, 11rem);
+      max-height: var(--luxury-rest-band-h, none);
+      @apply !py-5 !px-4;
+    }
+
+    .luxury-rest__copy .luxury-rest__heading {
+      @apply text-xl leading-snug;
+    }
+
+    .luxury-rest__copy .luxury-rest__lead {
+      @apply mt-3 text-base leading-snug;
+    }
+
+    .luxury-rest__video-wrap {
+      @apply w-full;
+    }
+
+    .luxury-rest__video {
+      @apply block h-auto w-full max-w-full object-contain;
+    }
+  }
+
   .luxury-rest__heading {
     @apply font-display m-0 text-2xl sm:text-3xl md:text-4xl font-normal uppercase tracking-[0.18em] leading-snug md:leading-tight;
   }

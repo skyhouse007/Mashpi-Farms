@@ -13,6 +13,8 @@ type Props = {
   quality?: number;
   /** `fill` = cover a fixed box; `natural` = full width, height from video aspect ratio. */
   layout?: 'fill' | 'natural';
+  /** Fired with the rendered wrapper height when `layout` is `natural` (e.g. sync title band on mobile). */
+  onNaturalHeight?: (height: number) => void;
 } & Pick<VideoHTMLAttributes<HTMLVideoElement>, 'onLoadedData'>;
 
 type SrcStage = 'cdnWeb' | 'cdnTranscode' | 'localWeb' | 'cdnOrig' | 'localOrig';
@@ -25,6 +27,7 @@ export function OptimizedBackgroundVideo({
   maxWidth = 1280,
   quality = 45,
   layout = 'fill',
+  onNaturalHeight,
   onLoadedData,
 }: Props) {
   const { ref, inView } = useInView<HTMLDivElement>({
@@ -52,6 +55,26 @@ export function OptimizedBackgroundVideo({
     if (!el || !shouldLoad) return;
     void el.play().catch(() => {});
   }, [shouldLoad, src]);
+
+  useEffect(() => {
+    if (layout !== 'natural' || !onNaturalHeight) return;
+    const wrap = ref.current;
+    if (!wrap) return;
+
+    const report = () => {
+      const h = wrap.getBoundingClientRect().height;
+      if (h > 0) onNaturalHeight(h);
+    };
+
+    report();
+    const ro = new ResizeObserver(report);
+    ro.observe(wrap);
+    window.addEventListener('resize', report);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', report);
+    };
+  }, [layout, onNaturalHeight, shouldLoad, src]);
 
   const advanceStage = () => {
     setStage((current) => {
