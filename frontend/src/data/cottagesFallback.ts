@@ -42,6 +42,19 @@ export function cottagePhotoUrls(cottage: { heroImage?: string; gallery?: string
   return urls;
 }
 
+const DEFAULT_COTTAGE_HERO_VIDEO = '/videos/glass-cottage.mov';
+
+const COTTAGE_HERO_VIDEO_BY_SLUG: Record<string, string> = {
+  'earth-cottage': '/videos/cottage-01-web.mov',
+  'lake-house': '/videos/glass-cottage.mov',
+  'canopy-villa': '/videos/glass-cottage.mov',
+};
+
+/** Hero video on cottage detail + home showcase carousel. */
+export function cottageHeroVideoPath(slug: string): string {
+  return COTTAGE_HERO_VIDEO_BY_SLUG[slug] ?? DEFAULT_COTTAGE_HERO_VIDEO;
+}
+
 /** Offline / no-API preview data — mirrors backend seed. */
 export const COTTAGES_FALLBACK: Cottage[] = [
   {

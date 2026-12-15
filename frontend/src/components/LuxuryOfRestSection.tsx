@@ -17,6 +17,7 @@ export function LuxuryOfRestSection() {
                 <h2 id={`luxury-rest-heading-${index}`} className="luxury-rest__heading">
                   {slide.heading}
                 </h2>
+                {slide.lead ? <p className="luxury-rest__lead">{slide.lead}</p> : null}
               </div>
             </section>
             <section className="luxury-rest__media" aria-label={slide.ariaLabel}>

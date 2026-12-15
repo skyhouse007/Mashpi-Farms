@@ -549,6 +549,12 @@
     @apply font-display m-0 text-2xl sm:text-3xl md:text-4xl font-normal uppercase tracking-[0.18em] leading-snug md:leading-tight;
   }
 
+  .luxury-rest__lead {
+    @apply mt-6 sm:mt-8 mb-0 max-w-2xl font-sans text-lg sm:text-xl font-light normal-case tracking-normal leading-relaxed;
+    color: inherit;
+    opacity: 0.92;
+  }
+
   .luxury-rest__copy-book .luxury-rest__heading {
     color: var(--hero-brand-moment-bg);
   }
@@ -683,6 +689,14 @@
 
   .cottages-showcase-carousel__slide {
     flex: 0 0 calc(100% / var(--slides-visible, 3));
+  }
+
+  .cottages-showcase-carousel__media {
+    @apply relative aspect-[3/4] w-full bg-forest-950;
+  }
+
+  .cottages-showcase-carousel__video {
+    @apply absolute inset-0 h-full w-full object-cover object-center;
   }
 
   .cottages-showcase-carousel__nav {

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Cottage } from '../types';
-import { cottageDisplayName } from '../data/cottagesFallback';
-import { mediaUrl } from '../lib/mediaUrl';
+import { cottageDisplayName, cottageHeroVideoPath } from '../data/cottagesFallback';
+import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 
 const SLIDE_MS = 5000;
 
@@ -134,13 +134,16 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
                   aria-roledescription="slide"
                 >
                   <article className="group mx-2 h-full">
-                    <Link to={`/cottages/${cottage.slug}`} className="block overflow-hidden">
-                      <img
-                        src={mediaUrl(cottage.heroImage)}
-                        alt={cottage.name}
-                        className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-[1.02]"
-                        loading="lazy"
-                        decoding="async"
+                    <Link
+                      to={`/cottages/${cottage.slug}`}
+                      className="cottages-showcase-carousel__media block overflow-hidden"
+                    >
+                      <OptimizedBackgroundVideo
+                        videoPath={cottageHeroVideoPath(cottage.slug)}
+                        videoClassName="cottages-showcase-carousel__video transition duration-700 group-hover:scale-[1.02]"
+                        ariaLabel={`${cottage.name} at Mashpi Farms`}
+                        maxWidth={960}
+                        quality={45}
                       />
                     </Link>
                     <h3 className="mt-5 text-center sm:text-left">
