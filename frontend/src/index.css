@@ -89,10 +89,7 @@
   }
 
   .site-main {
-
     @apply flex-1 bg-sand-50;
-    padding-top: var(--site-header-h);
-
   }
 
   .site-main--hero-under-header {
@@ -100,7 +97,7 @@
   }
 
   .site-header {
-    @apply fixed top-0 inset-x-0 z-50;
+    @apply relative z-40 w-full;
   }
 
   .site-header--overlay,
@@ -531,12 +528,31 @@
     @apply relative w-full bg-forest-950;
   }
 
-  .luxury-rest__video-wrap {
-    @apply block w-full;
+  .luxury-rest__video-wrap,
+  .site-responsive-video-wrap {
+    @apply block w-full max-w-full;
+  }
+
+  .site-responsive-video-wrap--fill {
+    @apply max-w-full;
+  }
+
+  .luxury-rest__video,
+  .site-responsive-video {
+    @apply block max-w-full;
   }
 
   .luxury-rest__video {
-    @apply block h-auto w-full max-w-full object-contain align-top;
+    @apply h-auto w-full object-contain align-top;
+  }
+
+  .luxury-rest__video--framed,
+  .site-responsive-video-wrap .site-responsive-video.luxury-rest__video {
+    @apply h-full w-full object-contain;
+  }
+
+  .site-responsive-video-wrap--fill .site-responsive-video {
+    @apply h-full w-full object-cover object-center;
   }
 
   .luxury-rest__copy {
@@ -566,7 +582,7 @@
       @apply w-full;
     }
 
-    .luxury-rest__video {
+    .luxury-rest__video:not(.luxury-rest__video--framed) {
       @apply block h-auto w-full max-w-full object-contain;
     }
   }
@@ -595,7 +611,7 @@
   }
 
   .home-scroll-target {
-    scroll-margin-top: var(--site-header-h);
+    scroll-margin-top: 1rem;
   }
 
   .site-logo {
@@ -740,7 +756,7 @@
 
   .time-for-the-soul-section #time-for-the-soul-heading {
     @apply font-display font-normal;
-    color: #f5f7f0;
+    color: #fff;
   }
 
   .time-for-the-soul-section p {
@@ -1079,14 +1095,14 @@
   }
 
   .cottage-detail-hero__frame {
-    @apply relative overflow-hidden;
-    height: min(72vh, 720px);
-    min-height: 280px;
+    @apply relative w-full max-w-full overflow-hidden;
+    height: min(72vh, 45rem);
+    min-height: min(38vh, 17.5rem);
   }
 
   @media (min-width: 640px) {
     .cottage-detail-hero__frame {
-      min-height: 440px;
+      min-height: min(48vh, 27.5rem);
     }
   }
 
@@ -1273,7 +1289,8 @@
   }
 
   .time-for-the-soul-section__cta {
-    @apply inline-flex items-center justify-center rounded-none px-10 sm:px-14 py-3.5 sm:py-4 text-sm sm:text-base font-semibold uppercase tracking-[0.22em] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-50;
+    @apply inline-flex items-center justify-center rounded-none px-10 sm:px-14 py-3.5 sm:py-4 text-sm sm:text-base font-semibold uppercase tracking-[0.22em] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: var(--home-philosophy-bg);
     background-color: var(--site-cta-burgundy);
     color: var(--hero-brand-moment-bg);
   }
@@ -1366,37 +1383,54 @@
   }
 
   .site-footer {
-    @apply font-sans font-normal border-t;
-    --footer-bg: #f7f4d5;
-    --footer-text: #2c3e50;
-    --footer-muted: #556575;
-    --footer-line: #c4bea8;
-    --footer-pill-border: #6b7c8d;
-    --footer-pill-hover-bg: #e8e3cb;
+    @apply font-sans font-normal border-t-0;
+    --footer-bg: var(--hero-brand-moment-bg);
+    --footer-bg-deep: #52100b;
+    --footer-text: var(--header-book-fg);
+    --footer-muted: rgb(44 62 80 / 0.62);
+    --footer-line: var(--header-book-border);
+    --footer-heading: rgb(44 62 80 / 0.52);
     background-color: var(--footer-bg);
     color: var(--footer-text);
-    border-color: var(--footer-line);
+  }
+
+  .site-footer__inner {
+    background-color: var(--hero-brand-moment-bg);
   }
 
   .site-footer__grid {
-    @apply grid gap-10 md:gap-12 lg:gap-16 lg:grid-cols-3 items-start;
+    @apply grid gap-10 md:gap-12 lg:gap-14 lg:grid-cols-3 items-start;
   }
 
   .site-footer__col {
     @apply flex flex-col items-start gap-0 min-w-0;
   }
 
+  .site-footer__col--lead {
+    @apply lg:pr-8 lg:border-r;
+    border-color: var(--footer-line);
+  }
+
   .site-footer__col--info,
   .site-footer__col--address {
-    @apply lg:pt-1;
+    @apply lg:pt-0;
+  }
+
+  .site-footer__logo-wrap {
+    @apply mb-8 md:mb-10;
+  }
+
+  .site-footer__col-heading {
+    @apply m-0 mb-4 font-sans text-[0.7rem] sm:text-xs font-semibold uppercase tracking-[0.22em];
+    color: var(--footer-heading);
   }
 
   .site-footer__policies {
-    @apply flex flex-col gap-3 w-full;
+    @apply flex flex-col gap-3 w-full mb-0;
   }
 
   .site-footer__policy-link {
-    @apply text-sm sm:text-base font-normal transition;
+    @apply text-sm sm:text-base font-normal transition-opacity;
     color: var(--footer-text);
   }
 
@@ -1405,7 +1439,8 @@
   }
 
   .site-footer__admission {
-    @apply mt-8 max-w-md;
+    @apply mt-8 max-w-md pt-8 border-t;
+    border-color: var(--footer-line);
   }
 
   .site-footer__admission-title {
@@ -1424,12 +1459,12 @@
   }
 
   .site-footer__info-link {
-    @apply transition;
+    @apply transition-opacity;
     color: inherit;
   }
 
   .site-footer__info-link:hover {
-    color: #105666;
+    opacity: 0.78;
   }
 
   .site-footer__info-link--underline {
@@ -1437,9 +1472,9 @@
   }
 
   .site-footer__pill-btn {
-    @apply inline-flex items-center justify-center mt-6 px-8 py-2.5 rounded-none border text-xs font-semibold uppercase tracking-[0.18em] transition;
-    background-color: #66140e;
-    border-color: #66140e;
+    @apply inline-flex items-center justify-center mt-6 px-8 py-2.5 rounded-full border text-xs font-semibold uppercase tracking-[0.18em] transition;
+    background-color: var(--site-cta-burgundy);
+    border-color: var(--site-cta-burgundy);
     color: var(--hero-brand-moment-bg);
   }
 
@@ -1454,10 +1489,80 @@
     color: var(--footer-text);
   }
 
-  .site-footer__copyright {
-    @apply text-center text-sm font-normal py-6 px-4 border-t m-0;
-    color: var(--footer-muted);
+  .site-footer__meta {
+    @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-10 mt-10 md:mt-12 border-t;
     border-color: var(--footer-line);
+  }
+
+  .site-footer__copyright {
+    @apply text-xs sm:text-sm font-normal m-0;
+    color: var(--footer-muted);
+  }
+
+  .site-footer__meta-links {
+    @apply flex flex-wrap items-center gap-2 text-xs sm:text-sm;
+  }
+
+  .site-footer__meta-link {
+    @apply transition-opacity;
+    color: var(--footer-muted);
+  }
+
+  .site-footer__meta-link:hover {
+    opacity: 0.85;
+    color: var(--footer-text);
+  }
+
+  .site-footer__meta-sep {
+    color: var(--footer-muted);
+    opacity: 0.5;
+  }
+
+  .site-footer__roots {
+    background-color: var(--footer-bg-deep);
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 22%, transparent);
+    @apply flex items-center justify-center gap-4 sm:gap-8 md:gap-12 px-4 sm:px-8 py-10 sm:py-12 md:py-14 overflow-hidden;
+  }
+
+  .site-footer__roots-flourish {
+    @apply shrink-0 hidden sm:block;
+    width: clamp(3.25rem, 9vw, 6.25rem);
+    height: auto;
+    opacity: 0.5;
+  }
+
+  .site-footer__roots-text {
+    @apply font-display font-normal m-0 flex flex-wrap items-baseline justify-center;
+    font-size: clamp(3rem, 12.5vw, 8.25rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    gap: 0.08em 0.22em;
+    max-width: 100%;
+  }
+
+  .site-footer__roots-word {
+    @apply font-display font-normal;
+    color: inherit;
+  }
+
+  .site-footer__roots-script {
+    @apply font-display italic font-normal;
+    font-size: 0.4em;
+    letter-spacing: 0.04em;
+    transform: translateY(-0.12em);
+    color: inherit;
+    opacity: 0.92;
+  }
+
+  .site-footer__roots-dot {
+    @apply inline-block rounded-full;
+    width: 0.16em;
+    height: 0.16em;
+    margin-left: 0.06em;
+    background-color: currentColor;
+    vertical-align: baseline;
+    transform: translateY(-0.08em);
   }
 
   .footer-logo-link {
@@ -1467,6 +1572,11 @@
 
   .footer-logo {
     @apply block w-auto max-w-[9.5rem] sm:max-w-[11rem] md:max-w-[12.5rem] h-auto object-contain object-left;
+  }
+
+  .footer-logo--on-dark {
+    filter: none;
+    opacity: 1;
   }
 
   .legal-page {

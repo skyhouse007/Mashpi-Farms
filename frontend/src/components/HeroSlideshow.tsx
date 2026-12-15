@@ -10,7 +10,7 @@ type Props = {
 export function HeroSlideshow({ children }: Props) {
   return (
     <section
-      className="relative w-full min-h-[100svh] h-[100svh] overflow-hidden bg-forest-950"
+      className="relative w-full min-h-[100svh] h-[100svh] max-w-full overflow-hidden bg-forest-950"
       aria-label="Mashpi Farms estate photos"
     >
       <OptimizedBackgroundVideo

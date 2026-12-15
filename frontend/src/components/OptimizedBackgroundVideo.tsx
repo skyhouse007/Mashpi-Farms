@@ -36,6 +36,7 @@ export function OptimizedBackgroundVideo({
   });
   const videoRef = useRef<HTMLVideoElement>(null);
   const [stage, setStage] = useState<SrcStage>('cdnWeb');
+  const [naturalAspect, setNaturalAspect] = useState<string | undefined>();
   const shouldLoad = priority || inView;
 
   const webPath = videoWebPath(videoPath);
@@ -70,11 +71,22 @@ export function OptimizedBackgroundVideo({
     const ro = new ResizeObserver(report);
     ro.observe(wrap);
     window.addEventListener('resize', report);
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', report);
+    vv?.addEventListener('scroll', report);
     return () => {
       ro.disconnect();
       window.removeEventListener('resize', report);
+      vv?.removeEventListener('resize', report);
+      vv?.removeEventListener('scroll', report);
     };
-  }, [layout, onNaturalHeight, shouldLoad, src]);
+  }, [layout, onNaturalHeight, shouldLoad, src, naturalAspect]);
+
+  const captureNaturalAspect = () => {
+    const el = videoRef.current;
+    if (!el?.videoWidth || !el.videoHeight) return;
+    setNaturalAspect(`${el.videoWidth} / ${el.videoHeight}`);
+  };
 
   const advanceStage = () => {
     setStage((current) => {
@@ -90,13 +102,25 @@ export function OptimizedBackgroundVideo({
       ? mediaUrl(webPath)
       : src;
 
-  const wrapClassName = layout === 'natural' ? 'luxury-rest__video-wrap' : 'absolute inset-0';
+  const wrapClassName =
+    layout === 'natural' ? 'luxury-rest__video-wrap site-responsive-video-wrap' : 'absolute inset-0 site-responsive-video-wrap--fill';
+
+  const wrapStyle =
+    layout === 'natural' && naturalAspect ? ({ aspectRatio: naturalAspect } as const) : undefined;
+
+  const mergedVideoClassName = [
+    'site-responsive-video',
+    videoClassName,
+    layout === 'natural' && naturalAspect ? 'luxury-rest__video--framed' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div ref={ref} className={wrapClassName}>
+    <div ref={ref} className={wrapClassName} style={wrapStyle}>
       <video
         ref={videoRef}
-        className={videoClassName}
+        className={mergedVideoClassName}
         src={resolvedSrc}
         poster={!shouldLoad && poster ? poster : undefined}
         autoPlay={shouldLoad}
@@ -106,7 +130,11 @@ export function OptimizedBackgroundVideo({
         preload={shouldLoad ? (priority ? 'auto' : 'metadata') : 'none'}
         aria-label={ariaLabel}
         onError={advanceStage}
+        onLoadedMetadata={() => {
+          if (layout === 'natural') captureNaturalAspect();
+        }}
         onLoadedData={(e) => {
+          captureNaturalAspect();
           void videoRef.current?.play().catch(() => {});
           onLoadedData?.(e);
         }}

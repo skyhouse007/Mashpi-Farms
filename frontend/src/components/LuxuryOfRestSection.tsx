@@ -67,7 +67,7 @@ export function LuxuryOfRestSection() {
   return (
     <div className="luxury-rest-stack">
       {LUXURY_REST_SLIDES.map((slide, index) => {
-        const copyTheme = (['book', 'welcome', 'header', 'welcome', 'book'] as const)[index] ?? 'welcome';
+        const copyTheme = (['book', 'welcome', 'book', 'welcome', 'book'] as const)[index] ?? 'welcome';
 
         return (
           <LuxuryRestBlock key={slide.video} copyTheme={copyTheme} index={index} slide={slide} />

@@ -5,6 +5,7 @@ import { FARM_LOCATION } from '../data/farmLocation';
 import { CONTACT } from '../data/contact';
 import { FOOTER_ADMISSION, FOOTER_SUPPORT_HOURS } from '../data/footer';
 import { WhatsAppFab } from '../components/WhatsAppFab';
+import { FooterRootsFlourish } from '../components/FooterRootsFlourish';
 import { isClerkEnabled } from '../config/clerk';
 import { mediaUrl } from '../lib/mediaUrl';
 const clerkAuth = isClerkEnabled();
@@ -81,7 +82,8 @@ export function SiteLayout() {
       <footer className="site-footer">
         <div className="site-footer__inner section-pad !py-12 md:!py-16 max-w-7xl mx-auto">
           <div className="site-footer__grid">
-            <div className="site-footer__col">
+            <div className="site-footer__col site-footer__col--lead">
+              <p className="site-footer__col-heading">Policies</p>
               <nav className="site-footer__policies" aria-label="Policies">
                 <Link to="/cancellation-refund" className="site-footer__policy-link">
                   Cancellation &amp; Refund Policy
@@ -97,6 +99,7 @@ export function SiteLayout() {
             </div>
 
             <div className="site-footer__col site-footer__col--info">
+              <p className="site-footer__col-heading">Get in touch</p>
               <p className="site-footer__info-line">For more information:</p>
               <p className="site-footer__info-line">
                 Email:{' '}
@@ -117,6 +120,7 @@ export function SiteLayout() {
             </div>
 
             <div className="site-footer__col site-footer__col--address">
+              <p className="site-footer__col-heading">Visit</p>
               <address className="site-footer__address not-italic">
                 {FARM_LOCATION.name.toUpperCase()}
                 <br />
@@ -134,10 +138,36 @@ export function SiteLayout() {
               </a>
             </div>
           </div>
+
+          <div className="site-footer__meta">
+            <p className="site-footer__copyright">
+              © Mashpi Farms {new Date().getFullYear()}. All Rights Reserved.
+            </p>
+            <nav className="site-footer__meta-links" aria-label="Footer policies">
+              <Link to="/cancellation-refund" className="site-footer__meta-link">
+                Cancellation &amp; Refund Policy
+              </Link>
+              <span className="site-footer__meta-sep" aria-hidden>
+                |
+              </span>
+              <Link to="/privacy-policy" className="site-footer__meta-link">
+                Privacy Policy
+              </Link>
+            </nav>
+          </div>
         </div>
-        <p className="site-footer__copyright">
-          © Mashpi Farms {new Date().getFullYear()}. All Rights Reserved.
-        </p>
+
+        <div className="site-footer__roots" aria-hidden>
+          <FooterRootsFlourish />
+          <p className="site-footer__roots-text">
+            <span className="site-footer__roots-word">Back</span>
+            <span className="site-footer__roots-script">to the</span>
+            <span className="site-footer__roots-word">
+              roots<span className="site-footer__roots-dot">.</span>
+            </span>
+          </p>
+          <FooterRootsFlourish />
+        </div>
       </footer>
     </div>
   );
