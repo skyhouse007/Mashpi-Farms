@@ -5,7 +5,6 @@ import type { Cottage } from '../types';
 import { COTTAGES_FALLBACK } from '../data/cottagesFallback';
 import { HeroSlideshow } from '../components/HeroSlideshow';
 import { HeroBrandMomentSection } from '../components/HeroBrandMomentSection';
-import { HomeBrandSlideshowSection } from '../components/HomeBrandSlideshowSection';
 import { HomePhilosophySection } from '../components/HomePhilosophySection';
 import { LocationAboutSection } from '../components/LocationAboutSection';
 import { FarmExperiencesSection } from '../components/FarmExperiencesSection';
@@ -64,8 +63,6 @@ export function HomePage() {
       </HeroSlideshow>
 
       <HeroBrandMomentSection />
-
-      <HomeBrandSlideshowSection />
 
       <HomePhilosophySection />
 
