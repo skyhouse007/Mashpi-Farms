@@ -519,6 +519,10 @@
     @apply absolute inset-0 h-full w-full object-cover;
   }
 
+  .luxury-rest-stack {
+    @apply w-full;
+  }
+
   .luxury-rest {
     @apply grid w-full lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)];
     min-height: clamp(22rem, 42vw, 36rem);
@@ -529,11 +533,7 @@
   }
 
   .luxury-rest__video {
-    @apply absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none;
-  }
-
-  .luxury-rest__video--active {
-    @apply opacity-100;
+    @apply absolute inset-0 h-full w-full object-cover;
   }
 
   .luxury-rest__nav {
@@ -1065,19 +1065,9 @@
     }
   }
 
-  .cottage-detail-hero__image {
+  .cottage-detail-hero__image,
+  .cottage-detail-hero__video {
     @apply absolute inset-0 h-full w-full object-cover object-center;
-  }
-
-  .cottage-detail-hero .reservations-room-photos__nav {
-    @apply z-10 text-2xl;
-    background-color: var(--hero-brand-moment-bg);
-    color: #66140e;
-  }
-
-  .cottage-detail-hero .reservations-room-photos__nav:hover {
-    background-color: #e8c992;
-    color: #52100b;
   }
 
   .booking-panel {

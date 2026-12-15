@@ -1,76 +1,70 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { videoDeliveryUrl, videoMediaUrl } from '../lib/mediaUrl';
 
-const INTERVAL_MS = 4000;
+const DEFAULT_HERO_VIDEO = '/videos/glass-cottage.mov';
+
+/** Per-cottage hero clips under `public/videos` / ImageKit `site/videos`. */
+const COTTAGE_HERO_VIDEOS: Record<string, string> = {
+  'earth-cottage': '/videos/cottage-01-web.mov',
+};
+
+function heroVideoPath(slug: string): string {
+  return COTTAGE_HERO_VIDEOS[slug] ?? DEFAULT_HERO_VIDEO;
+}
 
 type Props = {
-  photos: string[];
+  cottageSlug: string;
   cottageName: string;
 };
 
-export function CottageDetailHeroSlider({ photos, cottageName }: Props) {
-  const [index, setIndex] = useState(0);
-  const last = Math.max(0, photos.length - 1);
+export function CottageDetailHeroSlider({ cottageSlug, cottageName }: Props) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [useLocal, setUseLocal] = useState(false);
+  const [useMp4Transcode, setUseMp4Transcode] = useState(true);
 
-  useEffect(() => {
-    setIndex(0);
-  }, [photos]);
+  const videoPath = heroVideoPath(cottageSlug);
+  const localSrc = videoPath;
+  const cdnOrig = videoDeliveryUrl(videoPath);
+  const cdnMp4 = videoMediaUrl(videoPath);
 
-  useEffect(() => {
-    if (photos.length <= 1) return;
-    const id = window.setInterval(() => {
-      setIndex((i) => (i >= last ? 0 : i + 1));
-    }, INTERVAL_MS);
-    return () => window.clearInterval(id);
-  }, [photos.length, last]);
-
-  function goPrev() {
-    setIndex((i) => (i <= 0 ? last : i - 1));
+  let src = localSrc;
+  if (!useLocal) {
+    if (useMp4Transcode && cdnMp4 !== cdnOrig) src = cdnMp4;
+    else src = cdnOrig;
   }
 
-  function goNext() {
-    setIndex((i) => (i >= last ? 0 : i + 1));
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    void el.play().catch(() => {});
+  }, [src]);
 
-  if (photos.length === 0) return null;
+  const onError = () => {
+    if (!useLocal) {
+      if (useMp4Transcode) {
+        setUseMp4Transcode(false);
+        return;
+      }
+      setUseLocal(true);
+    }
+  };
 
   return (
-    <section className="cottage-detail-hero" aria-label={`${cottageName} photos`} aria-roledescription="carousel">
+    <section className="cottage-detail-hero" aria-label={`${cottageName} video`}>
       <div className="cottage-detail-hero__frame">
-        {photos.map((src, i) => (
-          <img
-            key={src}
-            src={src}
-            alt={i === index ? `${cottageName} — photo ${i + 1}` : ''}
-            className={`cottage-detail-hero__image transition-opacity duration-[1.2s] ease-in-out ${
-              i === index ? 'opacity-100' : 'opacity-0'
-            }`}
-            loading={i === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-            fetchPriority={i === 0 ? 'high' : undefined}
-            aria-hidden={i !== index}
-          />
-        ))}
-
-        {photos.length > 1 && (
-          <>
-            <button
-              type="button"
-              className="reservations-room-photos__nav reservations-room-photos__nav--prev"
-              onClick={goPrev}
-              aria-label="Previous photo"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              className="reservations-room-photos__nav reservations-room-photos__nav--next"
-              onClick={goNext}
-              aria-label="Next photo"
-            >
-              ›
-            </button>
-          </>
-        )}
+        <video
+          ref={ref}
+          className="cottage-detail-hero__video"
+          src={src}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label={`${cottageName} at Mashpi Farms`}
+          onError={onError}
+          onLoadedData={() => void ref.current?.play().catch(() => {})}
+        />
       </div>
     </section>
   );

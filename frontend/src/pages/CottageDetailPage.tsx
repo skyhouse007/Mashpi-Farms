@@ -7,7 +7,6 @@ import { FaqAccordion } from '../components/FaqAccordion';
 import {
   COTTAGE_AMENITIES,
   cottageDisplayName,
-  cottagePhotoUrls,
   cottageProseText,
   getCottageBySlug,
 } from '../data/cottagesFallback';
@@ -46,11 +45,9 @@ export function CottageDetailPage() {
 
   if (!cottage) return <div className="section-pad text-center">Loading cottage…</div>;
 
-  const photos = cottagePhotoUrls(cottage);
-
   return (
     <>
-      <CottageDetailHeroSlider photos={photos} cottageName={cottage.name} />
+      <CottageDetailHeroSlider cottageSlug={cottage.slug} cottageName={cottage.name} />
 
       <section className="cottage-detail-content section-pad max-w-7xl mx-auto">
         <header className="cottage-detail-content__header mb-10 sm:mb-12 md:mb-14">

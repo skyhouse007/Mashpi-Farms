@@ -50,7 +50,7 @@ export function LuxuryRestVideo({ videoPath, active, ariaLabel }: Props) {
   return (
     <video
       ref={ref}
-      className={`luxury-rest__video${active ? ' luxury-rest__video--active' : ''}`}
+      className="luxury-rest__video"
       src={src}
       autoPlay={active}
       muted
