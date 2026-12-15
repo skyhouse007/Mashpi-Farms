@@ -1,3 +1,5 @@
+import { mediaUrl } from '../lib/mediaUrl';
+
 export const SOIL_TO_PLATE_HEADING = 'What the soil gives, we serve';
 
 export const SOIL_TO_PLATE_BODY =
@@ -14,7 +16,7 @@ export function SoilToPlateSection() {
           <p className="story-body">{SOIL_TO_PLATE_BODY}</p>
         </div>
         <img
-          src="/images/farm-papaya.png"
+          src={mediaUrl('/images/farm-papaya.png')}
           alt="Organic papaya harvested at Mashpi Farms"
           className="w-full aspect-[4/3] object-cover shadow-lg"
         />

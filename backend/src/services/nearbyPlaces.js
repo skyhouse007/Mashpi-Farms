@@ -1,3 +1,4 @@
+import { mediaUrl } from '../lib/mediaUrl.js';
 import NearbyPlaceCache from '../models/NearbyPlaceCache.js';
 import NearbyDiscoverCache from '../models/NearbyDiscoverCache.js';
 import {
@@ -157,7 +158,7 @@ function publicPlaceFromConfig(config, cache, req) {
   const name = cache?.googleName || config.name;
   const description = cache?.editorialSummary?.trim() || config.description;
 
-  let imageUrl = config.fallbackImageUrl;
+  let imageUrl = mediaUrl(config.fallbackImageUrl);
   let imageSource = 'fallback';
   if (googleEnriched && cache.photoName) {
     imageUrl = photoUrlForPlace(config.id, req);

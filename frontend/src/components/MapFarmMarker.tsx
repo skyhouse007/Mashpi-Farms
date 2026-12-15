@@ -1,6 +1,7 @@
 import L from 'leaflet';
+import { mediaUrl } from '../lib/mediaUrl';
 
-export const MASHPI_LOGO_SRC = '/mashpi-logo.png?v=3';
+export const MASHPI_LOGO_SRC = mediaUrl('/mashpi-logo.png?v=3');
 
 export function createFarmLeafletIcon(active: boolean) {
   const scale = active ? 1.1 : 1;

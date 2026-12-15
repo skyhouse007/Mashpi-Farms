@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { FARM_LOCATION } from '../data/farmLocation';
 import { NEARBY_VISIT_PLACES, type NearbyVisitPlace } from '../data/nearbyVisitPlaces';
+import { mediaUrl } from '../lib/mediaUrl';
+
+function withSiteMedia(place: NearbyVisitPlace): NearbyVisitPlace {
+  return { ...place, imageUrl: mediaUrl(place.imageUrl) };
+}
 
 const FALLBACK_MASHPI: NearbyVisitPlace = {
   id: 'mashpi',
@@ -10,7 +15,7 @@ const FALLBACK_MASHPI: NearbyVisitPlace = {
   category: 'You are here',
   description:
     'Your base in Bommasettihalli, Kotaladinne—cottages, farmland, and the green belt north of Bengaluru.',
-  imageUrl: '/hero/slide-2.jpg',
+  imageUrl: mediaUrl('/hero/slide-2.jpg'),
   lat: FARM_LOCATION.coordinates.lat,
   lng: FARM_LOCATION.coordinates.lng,
   mapsQuery: FARM_LOCATION.full,
@@ -29,8 +34,8 @@ export function useNearbyPlaces() {
       .getNearbyPlaces()
       .then(({ places: next, mashpi: farm, meta }) => {
         if (cancelled) return;
-        setPlaces(next);
-        setMashpi(farm || FALLBACK_MASHPI);
+        setPlaces(next.map(withSiteMedia));
+        setMashpi(withSiteMedia(farm || FALLBACK_MASHPI));
         setFromGoogle(
           meta.googleConfigured &&
             (next.some((p) => p.dataSource === 'google') || farm?.dataSource === 'google')
@@ -38,7 +43,7 @@ export function useNearbyPlaces() {
       })
       .catch(() => {
         if (!cancelled) {
-          setPlaces(NEARBY_VISIT_PLACES);
+          setPlaces(NEARBY_VISIT_PLACES.map(withSiteMedia));
           setMashpi(FALLBACK_MASHPI);
         }
       })

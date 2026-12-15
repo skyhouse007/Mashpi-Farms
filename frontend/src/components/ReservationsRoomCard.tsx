@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Cottage } from '../types';
 import { COTTAGE_AMENITIES, cottageDisplayName, cottageProseText } from '../data/cottagesFallback';
 import { ReservationsCancellationPolicy } from './ReservationsCancellationPolicy';
+import { mediaUrl } from '../lib/mediaUrl';
 
 type Tab = 'rates' | 'amenities' | 'photos';
 
@@ -97,13 +98,17 @@ export function ReservationsRoomCard({
 }) {
   const [tab, setTab] = useState<Tab>('rates');
   const amenities = cottage.amenities?.length ? cottage.amenities : [...COTTAGE_AMENITIES];
-  const photos = cottage.gallery?.length ? cottage.gallery : cottage.heroImage ? [cottage.heroImage] : [];
+  const photos = (cottage.gallery?.length ? cottage.gallery : cottage.heroImage ? [cottage.heroImage] : []).map(
+    (src) => mediaUrl(src),
+  );
   const description = cottage.longDescription || cottage.description || '';
 
   return (
     <article className={`reservations-room-card ${selected ? 'reservations-room-card--selected' : ''}`}>
       <div className="reservations-room-card__hero">
-        {cottage.heroImage && <img src={cottage.heroImage} alt="" className="reservations-room-card__image" />}
+        {cottage.heroImage && (
+          <img src={mediaUrl(cottage.heroImage)} alt="" className="reservations-room-card__image" />
+        )}
         <div className="reservations-room-card__hero-main">
           <h2 className="reservations-room-card__title">{cottageDisplayName(cottage)}</h2>
           <div className="reservations-room-card__meta">

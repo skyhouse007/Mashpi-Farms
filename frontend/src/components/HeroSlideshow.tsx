@@ -1,4 +1,6 @@
-const HERO_VIDEO = '/hero/NEW1.mov';
+import { mediaUrl } from '../lib/mediaUrl';
+
+const HERO_VIDEO = mediaUrl('/hero/NEW1.mov');
 
 export function HeroSlideshow() {
   return (

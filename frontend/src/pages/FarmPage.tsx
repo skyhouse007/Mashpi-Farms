@@ -3,6 +3,7 @@ import { api } from '../api';
 import type { Farm } from '../types';
 import { FARM_LOCATION } from '../data/farmLocation';
 import { FARM_FALLBACK } from '../data/farmFallback';
+import { mediaUrl } from '../lib/mediaUrl';
 
 export function FarmPage() {
   const [farm, setFarm] = useState<Farm | null>(null);
@@ -16,7 +17,7 @@ export function FarmPage() {
   return (
     <>
       <section className="relative h-[45vh] min-h-[260px] sm:min-h-[400px]">
-        <img src={farm.heroImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <img src={mediaUrl(farm.heroImage)} alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-forest-950/50" />
         <div className="relative h-full flex flex-col justify-end section-pad max-w-7xl mx-auto">
           <p className="text-gold-400 text-xs uppercase tracking-[0.35em] mb-3">The estate</p>
@@ -76,7 +77,7 @@ export function FarmPage() {
         </ul>
         <div className="grid md:grid-cols-3 gap-4 mt-16">
           {(farm.gallery || []).map((src) => (
-            <img key={src} src={src} alt="" className="w-full h-56 object-cover" />
+            <img key={src} src={mediaUrl(src)} alt="" className="w-full h-56 object-cover" />
           ))}
         </div>
       </section>

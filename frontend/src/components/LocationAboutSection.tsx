@@ -1,11 +1,12 @@
 import { LOCATION_HEADING, LOCATION_STORY } from '../data/locationAbout';
+import { mediaUrl } from '../lib/mediaUrl';
 
 export function LocationAboutSection() {
   return (
     <section className="section-pad bg-sand-50 border-t border-sand-200" aria-labelledby="location-about-heading">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-start">
         <img
-          src="/images/location-lawn.jpg"
+          src={mediaUrl('/images/location-lawn.jpg')}
           alt="Grassy lawns and trees at Mashpi Farms in Kotaladinne, Karnataka"
           className="w-full aspect-[4/3] sm:aspect-auto sm:h-[min(520px,70vw)] object-cover shadow-lg lg:sticky lg:top-56 order-1"
         />

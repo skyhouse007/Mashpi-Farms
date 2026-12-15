@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api';
 import type { Cottage } from '../types';
 import { COTTAGES_FALLBACK, bhkLabel, cottageDisplayName } from '../data/cottagesFallback';
+import { mediaUrl } from '../lib/mediaUrl';
 
 function formatInr(n: number) {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(
@@ -80,7 +81,7 @@ export function CottagesPage() {
           >
             <Link to={`/cottages/${c.slug}`} className="block overflow-hidden">
               <img
-                src={c.heroImage}
+                src={mediaUrl(c.heroImage)}
                 alt={c.name}
                 className="w-full aspect-[4/3] sm:aspect-auto sm:h-[420px] object-cover hover:scale-[1.02] transition duration-700"
               />

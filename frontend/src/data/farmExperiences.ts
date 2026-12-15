@@ -1,3 +1,5 @@
+import { mediaUrl } from '../lib/mediaUrl';
+
 export type FarmExperience = {
   slug: string;
   title: string;
@@ -17,7 +19,7 @@ export const FARM_EXPERIENCES: FarmExperience[] = [
     title: 'Bonfire evenings',
     tagline: 'Stars, embers, and quiet conversation under the Karnataka sky.',
     cardTeaser: 'Gather around the fire as the farm settles into night—music optional, phones discouraged.',
-    heroImage: '/images/experiences/bonfire-evenings.jpg',
+    heroImage: mediaUrl('/images/experiences/bonfire-evenings.jpg'),
     intro:
       'When the heat of the day lifts, we light the bonfire pit in a sheltered corner of the estate. It is slow hospitality: warm drinks, local snacks, and the kind of evening you remember because nothing was rushed.',
     body: [
@@ -38,7 +40,7 @@ export const FARM_EXPERIENCES: FarmExperience[] = [
     title: 'Discover permaculture',
     tagline: 'Walk the land with people who read the soil.',
     cardTeaser: 'See how water, compost, and canopy work together on a living regenerative farm.',
-    heroImage: '/images/experiences/discover-permaculture.jpg',
+    heroImage: mediaUrl('/images/experiences/discover-permaculture.jpg'),
     intro:
       'Mashpi is not a showcase farm behind a rope—it is a working landscape. Permaculture here means observing monsoon rhythms, planting for biodiversity, and returning nutrients to the ground that feeds our kitchens and guests.',
     body: [
@@ -59,7 +61,7 @@ export const FARM_EXPERIENCES: FarmExperience[] = [
     title: 'Intimate weddings',
     tagline: 'Vows surrounded by green—not glitter.',
     cardTeaser: 'Micro-weddings and blessings for couples who want nature, not noise.',
-    heroImage: '/images/experiences/intimate-weddings.jpg',
+    heroImage: mediaUrl('/images/experiences/intimate-weddings.jpg'),
     intro:
       'Mashpi hosts a limited number of intimate weddings each year. Picture mandap or ceremony lawn framed by trees, guest lists you actually know, and overnight stays so the celebration breathes across a weekend.',
     body: [
@@ -80,7 +82,7 @@ export const FARM_EXPERIENCES: FarmExperience[] = [
     title: 'Photoshoot location',
     tagline: 'Light, linen, and long horizons.',
     cardTeaser: 'Editorial farmland, pool lines, and forest edges—an hour from Bengaluru.',
-    heroImage: '/images/experiences/photoshoot-location.jpg',
+    heroImage: mediaUrl('/images/experiences/photoshoot-location.jpg'),
     intro:
       'Fashion, pre-wedding, lifestyle, and brand teams choose Mashpi for honest texture: laterite paths, glass cottage reflections, papaya rows, and golden-hour lawns without urban clutter.',
     body: [
@@ -101,7 +103,7 @@ export const FARM_EXPERIENCES: FarmExperience[] = [
     title: 'Outdoor lawns for special events',
     tagline: 'Milestone dinners, launches, and gatherings with room to breathe.',
     cardTeaser: 'Host product launches, reunions, or milestone dinners on manicured open lawns.',
-    heroImage: '/images/experiences/outdoor-lawns-events.jpg',
+    heroImage: mediaUrl('/images/experiences/outdoor-lawns-events.jpg'),
     intro:
       'Our lawns are shaped for tables under sky—corporate breakfasts, alumni meets, memorial lunches, and fundraiser dinners that deserve more than a hotel ballroom.',
     body: [
@@ -122,7 +124,7 @@ export const FARM_EXPERIENCES: FarmExperience[] = [
     title: 'Birthday on the farm',
     tagline: 'Cake, mud, and memories that smell like rain.',
     cardTeaser: 'Celebrations with farm walks, pool time, and bonfire options for all ages.',
-    heroImage: '/images/experiences/birthday-on-the-farm.jpg',
+    heroImage: mediaUrl('/images/experiences/birthday-on-the-farm.jpg'),
     intro:
       'Swap mall parties for barefoot lawn games, animal hellos, and a table long enough for every cousin. We help parents keep it joyful without becoming event managers.',
     body: [
@@ -143,7 +145,7 @@ export const FARM_EXPERIENCES: FarmExperience[] = [
     title: 'Meet the farm animals',
     tagline: 'Hooves, feathers, and honest farm life.',
     cardTeaser: 'Friendly introductions to the creatures that share the estate—with respect and calm.',
-    heroImage: '/images/experiences/meet-the-animals.jpg',
+    heroImage: mediaUrl('/images/experiences/meet-the-animals.jpg'),
     intro:
       'Children and adults alike light up when they meet animals in context—not a petting zoo, but a working farm where every creature has a role. We introduce feeding routines, shelter design, and why gentleness matters.',
     body: [

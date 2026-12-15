@@ -1,3 +1,5 @@
+import { mediaUrl } from '../lib/mediaUrl';
+
 type AccentPlacement = {
   src: string;
   top?: string;
@@ -35,12 +37,12 @@ export function HeroBrandMomentSection() {
           }}
           aria-hidden
         >
-          <img src={icon.src} alt="" decoding="async" />
+          <img src={mediaUrl(icon.src)} alt="" decoding="async" />
         </div>
       ))}
       <div className="hero-brand-moment__content">
         <img
-          src="/mashpi-logo.png?v=3"
+          src={mediaUrl('/mashpi-logo.png?v=3')}
           alt="Mashpi Farms — back to the roots"
           className="hero-brand-moment__logo"
           decoding="async"

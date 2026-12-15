@@ -1,4 +1,5 @@
 import type { Cottage } from '../types';
+import { mediaUrl } from '../lib/mediaUrl';
 
 /** Shared amenities listed on every cottage detail page. */
 export const COTTAGE_AMENITIES = [
@@ -36,7 +37,7 @@ export function cottagePhotoUrls(cottage: { heroImage?: string; gallery?: string
   for (const src of [cottage.heroImage, ...(cottage.gallery ?? [])]) {
     if (!src || seen.has(src)) continue;
     seen.add(src);
-    urls.push(src);
+    urls.push(mediaUrl(src));
   }
   return urls;
 }

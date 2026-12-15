@@ -6,6 +6,7 @@ import { CONTACT } from '../data/contact';
 import { FOOTER_ADMISSION, FOOTER_SUPPORT_HOURS } from '../data/footer';
 import { WhatsAppFab } from '../components/WhatsAppFab';
 import { isClerkEnabled } from '../config/clerk';
+import { mediaUrl } from '../lib/mediaUrl';
 const clerkAuth = isClerkEnabled();
 
 const HEADER_SOLID_AFTER = 80;
@@ -56,7 +57,7 @@ export function SiteLayout() {
             aria-label="Mashpi Farms — home"
           >
             <img
-              src="/mashpi-logo.png?v=3"
+              src={mediaUrl('/mashpi-logo.png?v=3')}
               alt="Mashpi Farms — Back to the roots"
               className="site-logo--header-center bg-transparent"
               decoding="async"

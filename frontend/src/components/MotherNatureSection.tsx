@@ -1,3 +1,5 @@
+import { mediaUrl } from '../lib/mediaUrl';
+
 export const MOTHER_NATURE_HEADING = 'Space to lose yourself in Mother Nature';
 
 export const MOTHER_NATURE_PARAGRAPHS = [
@@ -23,7 +25,7 @@ export function MotherNatureSection() {
           </div>
         </div>
         <img
-          src="/images/nature-walk.jpg"
+          src={mediaUrl('/images/nature-walk.jpg')}
           alt="Tree-lined path through the gardens at Mashpi Farms"
           className="w-full aspect-[4/3] object-cover shadow-lg"
         />

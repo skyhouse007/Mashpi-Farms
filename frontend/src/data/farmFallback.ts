@@ -1,4 +1,5 @@
 import type { Farm } from '../types';
+import { mediaUrl } from '../lib/mediaUrl';
 import { FARM_LOCATION } from './farmLocation';
 
 /** Offline / no-API preview — mirrors backend seed, with on-property photos. */
@@ -6,7 +7,7 @@ export const FARM_FALLBACK: Farm = {
   _id: 'fallback-farm',
   heroTitle: 'Mashpi Farms',
   heroSubtitle: 'Bangalore’s most considered nature-first luxury estate',
-  heroImage: '/hero/slide-2.jpg',
+  heroImage: mediaUrl('/hero/slide-2.jpg'),
   about:
     'Spread across restored woodland and organic farmland near Kotaladinne, Mashpi Farms is where Karnataka’s biodiversity meets intentional hospitality. We are not a hotel pasted onto land—we are land that invites you to stay.',
   philosophy:
@@ -36,7 +37,11 @@ export const FARM_FALLBACK: Farm = {
     'Local employment & fair-wage guilds',
     'Native species reforestation program',
   ],
-  gallery: ['/hero/slide-1.jpg', '/hero/slide-3.jpg', '/images/philosophy-cottage.jpg'],
+  gallery: [
+    mediaUrl('/hero/slide-1.jpg'),
+    mediaUrl('/hero/slide-3.jpg'),
+    mediaUrl('/images/philosophy-cottage.jpg'),
+  ],
   location: {
     address: FARM_LOCATION.full,
     city: 'Kotaladinne',

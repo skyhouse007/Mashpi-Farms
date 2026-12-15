@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Cottage } from '../types';
 import { cottageDisplayName } from '../data/cottagesFallback';
+import { mediaUrl } from '../lib/mediaUrl';
 
 const SLIDE_MS = 5000;
 
@@ -135,7 +136,7 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
                   <article className="group mx-2 h-full">
                     <Link to={`/cottages/${cottage.slug}`} className="block overflow-hidden">
                       <img
-                        src={cottage.heroImage}
+                        src={mediaUrl(cottage.heroImage)}
                         alt={cottage.name}
                         className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-[1.02]"
                         loading="lazy"

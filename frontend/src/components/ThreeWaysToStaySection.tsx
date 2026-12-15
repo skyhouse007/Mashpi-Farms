@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { mediaUrl } from '../lib/mediaUrl';
 
 export const THREE_WAYS_HEADING = 'Three ways to stay';
 
@@ -38,7 +39,7 @@ export function ThreeWaysToStaySection() {
         </div>
         <div className="flex flex-col items-stretch">
           <img
-            src="/images/philosophy-cottage.jpg"
+            src={mediaUrl('/images/philosophy-cottage.jpg')}
             alt="Mashpi Farms cottage surrounded by gardens"
             className="w-full aspect-[4/3] object-cover shadow-lg"
           />

@@ -2,13 +2,14 @@ import { Link } from 'react-router-dom';
 import { FARM_LOCATION } from '../data/farmLocation';
 import { DiscoverNearbySection } from '../components/DiscoverNearbySection';
 import { NEARBY_GUIDE_INTRO, NEARBY_PLACES } from '../data/nearbyGuide';
+import { mediaUrl } from '../lib/mediaUrl';
 
 export function NearbyGuidePage() {
   return (
     <>
       <section className="relative h-[40vh] min-h-[240px] sm:min-h-[320px]">
         <img
-          src="/hero/slide-1.jpg"
+          src={mediaUrl('/hero/slide-1.jpg')}
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />

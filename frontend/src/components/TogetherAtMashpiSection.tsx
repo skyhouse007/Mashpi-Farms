@@ -1,3 +1,5 @@
+import { mediaUrl } from '../lib/mediaUrl';
+
 export const TOGETHER_HEADING = 'Together, or all to yourself';
 
 export const TOGETHER_BODY =
@@ -14,7 +16,7 @@ export function TogetherAtMashpiSection() {
           <p className="story-body">{TOGETHER_BODY}</p>
         </div>
         <img
-          src="/images/pool.jpg"
+          src={mediaUrl('/images/pool.jpg')}
           alt="Swimming pool and lawn at Mashpi Farms"
           className="w-full aspect-[4/3] object-cover shadow-lg"
         />
