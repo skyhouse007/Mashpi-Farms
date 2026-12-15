@@ -12,3 +12,6 @@ backend/uploads/*.jpg
 
 # Hero source videos live on ImageKit (GitHub rejects files over 100 MB)
 frontend/public/hero/*.mov
+frontend/public/videos/*.mov
+frontend/public/videos/*.mp4
+frontend/public/videos/*.MP4

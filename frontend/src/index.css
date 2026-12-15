@@ -501,6 +501,82 @@
     @apply h-auto w-auto max-h-52 max-w-[min(92vw,26rem)] object-contain sm:max-h-60 sm:max-w-[30rem] md:max-h-72 md:max-w-[34rem] lg:max-h-[22rem] lg:max-w-[42rem] xl:max-h-[26rem] xl:max-w-[46rem];
   }
 
+  .home-photos {
+    @apply w-full;
+    background-color: var(--hero-brand-moment-bg);
+  }
+
+  .home-photos__grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-0 max-w-[100rem] mx-auto;
+    background-color: var(--hero-brand-moment-bg);
+  }
+
+  .home-photos__item {
+    @apply relative m-0 aspect-video overflow-hidden bg-forest-950;
+  }
+
+  .home-photos__image {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
+
+  .luxury-rest {
+    @apply grid w-full lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)];
+    min-height: clamp(22rem, 42vw, 36rem);
+  }
+
+  .luxury-rest__media {
+    @apply relative min-h-[min(56vw,22rem)] lg:min-h-0 overflow-hidden bg-forest-950;
+  }
+
+  .luxury-rest__video {
+    @apply absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none;
+  }
+
+  .luxury-rest__video--active {
+    @apply opacity-100;
+  }
+
+  .luxury-rest__nav {
+    @apply absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-0 text-forest-950 shadow-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400;
+    background-color: var(--hero-brand-moment-bg);
+  }
+
+  .luxury-rest__nav:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--hero-brand-moment-bg) 88%, #52100b);
+  }
+
+  .luxury-rest__nav:disabled {
+    @apply cursor-default opacity-45;
+  }
+
+  .luxury-rest__nav--prev {
+    @apply left-3 sm:left-5;
+  }
+
+  .luxury-rest__nav--next {
+    @apply right-3 sm:right-5;
+  }
+
+  .luxury-rest__panel {
+    @apply relative flex flex-col items-center justify-center px-8 py-12 sm:px-10 sm:py-14 md:px-14;
+    background-color: #66140e;
+  }
+
+  .luxury-rest__panel-inner {
+    @apply flex flex-col items-center text-center;
+  }
+
+  .luxury-rest__heading {
+    @apply font-display text-xl sm:text-2xl md:text-[1.65rem] font-normal uppercase tracking-[0.22em] leading-snug;
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .luxury-rest__top {
+    @apply absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border-0 transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400;
+    color: var(--hero-brand-moment-bg);
+    background: transparent;
+  }
+
   .home-scroll-target {
     scroll-margin-top: var(--site-header-h);
   }

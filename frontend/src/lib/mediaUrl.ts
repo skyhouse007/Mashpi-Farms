@@ -29,6 +29,16 @@ export function videoMediaUrl(path: string | undefined | null): string {
   return cdn;
 }
 
+/** Direct original file from ImageKit (use when ik-video transcoding is unavailable). */
+export function videoDeliveryUrl(path: string | undefined | null): string {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+  const cdn = mediaUrl(path);
+  if (!/^https?:\/\//i.test(cdn)) return path;
+  const base = cdn.split('?')[0];
+  return /\.(mov|mp4|webm)$/i.test(base) ? `${base}?tr=orig` : cdn;
+}
+
 export function mediaSources(path: string | undefined | null): { primary: string; fallback: string } {
   if (!path) return { primary: '', fallback: '' };
   if (/^https?:\/\//i.test(path)) return { primary: path, fallback: path };
