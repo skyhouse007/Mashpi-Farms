@@ -7,7 +7,8 @@
     "start": "node src/index.js",
     "seed": "node src/seed.js",
     "sync-nearby": "node src/syncNearbyPlaces.js",
-    "upload-site-media": "node scripts/upload-site-assets-to-imagekit.mjs"
+    "upload-site-media": "node scripts/upload-site-assets-to-imagekit.mjs",
+    "compress-site-videos": "node scripts/compress-site-videos.mjs"
   },
   "dependencies": {
     "@imagekit/nodejs": "^7.15.0",

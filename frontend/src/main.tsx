@@ -7,6 +7,7 @@ import { isClerkEnabled } from './config/clerk';
 import { clerkAppearance } from './config/clerkAppearance';
 import { logProductionDeployHints } from './config/deployCheck';
 import './index.css';
+import './luxury-rest-copy-themes.css';
 
 logProductionDeployHints();
 

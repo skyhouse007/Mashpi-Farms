@@ -157,7 +157,7 @@
     height: auto;
     max-height: none;
     color: var(--hero-brand-moment-bg);
-    background-color: #66140e;
+    background-color: var(--site-cta-burgundy);
   }
 
   .site-header-book:hover {
@@ -523,58 +523,43 @@
     @apply w-full;
   }
 
-  .luxury-rest {
-    @apply grid w-full lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)];
-    min-height: clamp(22rem, 42vw, 36rem);
+  .luxury-rest-block {
+    @apply flex w-full flex-col;
   }
 
   .luxury-rest__media {
-    @apply relative min-h-[min(56vw,22rem)] lg:min-h-0 overflow-hidden bg-forest-950;
+    @apply relative w-full bg-forest-950;
+  }
+
+  .luxury-rest__video-wrap {
+    @apply block w-full;
   }
 
   .luxury-rest__video {
-    @apply absolute inset-0 h-full w-full object-cover;
+    @apply block h-auto w-full max-w-full object-contain align-top;
   }
 
-  .luxury-rest__nav {
-    @apply absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-0 text-forest-950 shadow-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400;
-    background-color: var(--hero-brand-moment-bg);
-  }
-
-  .luxury-rest__nav:hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--hero-brand-moment-bg) 88%, #52100b);
-  }
-
-  .luxury-rest__nav:disabled {
-    @apply cursor-default opacity-45;
-  }
-
-  .luxury-rest__nav--prev {
-    @apply left-3 sm:left-5;
-  }
-
-  .luxury-rest__nav--next {
-    @apply right-3 sm:right-5;
-  }
-
-  .luxury-rest__panel {
-    @apply relative flex flex-col items-center justify-center px-8 py-12 sm:px-10 sm:py-14 md:px-14;
-    background-color: #66140e;
-  }
-
-  .luxury-rest__panel-inner {
-    @apply flex flex-col items-center text-center;
+  .luxury-rest__copy {
+    @apply flex flex-col items-center justify-center;
+    @apply !py-28 sm:!py-32 md:!py-36 lg:!py-40;
+    min-height: clamp(32rem, 58vh, 46rem);
   }
 
   .luxury-rest__heading {
-    @apply font-display text-xl sm:text-2xl md:text-[1.65rem] font-normal uppercase tracking-[0.22em] leading-snug;
+    @apply font-display m-0 text-2xl sm:text-3xl md:text-4xl font-normal uppercase tracking-[0.18em] leading-snug md:leading-tight;
+  }
+
+  .luxury-rest__copy-book .luxury-rest__heading {
     color: var(--hero-brand-moment-bg);
   }
 
-  .luxury-rest__top {
-    @apply absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border-0 transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400;
-    color: var(--hero-brand-moment-bg);
-    background: transparent;
+  .luxury-rest__copy-header .luxury-rest__heading {
+    color: var(--site-cta-burgundy);
+  }
+
+  .luxury-rest__copy-welcome .luxury-rest__heading {
+    @apply font-bold;
+    color: #fff;
   }
 
   .home-scroll-target {
@@ -1249,7 +1234,7 @@
 
   .time-for-the-soul-section__cta {
     @apply inline-flex items-center justify-center rounded-none px-10 sm:px-14 py-3.5 sm:py-4 text-sm sm:text-base font-semibold uppercase tracking-[0.22em] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-50;
-    background-color: #66140e;
+    background-color: var(--site-cta-burgundy);
     color: var(--hero-brand-moment-bg);
   }
 

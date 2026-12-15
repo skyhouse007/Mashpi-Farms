@@ -4,7 +4,7 @@ export type LuxuryRestSlide = {
   ariaLabel: string;
 };
 
-/** Left: video — right panel heading updates per slide. */
+/** Centered title block, then full-width video (alternates philosophy / story styling). */
 export const LUXURY_REST_SLIDES: LuxuryRestSlide[] = [
   {
     video: '/videos/animal-farm.mov',

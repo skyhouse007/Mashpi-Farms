@@ -19,17 +19,49 @@ export function mediaUrl(path: string | undefined | null): string {
   return `${endpoint}/mashpi/site/${key}${query}`;
 }
 
-/** CDN URL with same-path fallback when ImageKit is unreachable or over quota. */
-/** Browser-friendly MP4 from ImageKit (MOV/WEBM originals). Local paths unchanged. */
-export function videoMediaUrl(path: string | undefined | null): string {
+export type VideoTransformOptions = {
+  maxWidth?: number;
+  quality?: number;
+};
+
+function videoTransformQuery({ maxWidth = 1280, quality = 45 }: VideoTransformOptions = {}): string {
+  return `tr=w-${maxWidth},q-${quality},f-mp4`;
+}
+
+/** Prefer pre-compressed `*-web.mp4` for a site MOV/MP4 path. */
+export function videoWebPath(path: string | undefined | null): string {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+  if (/\.mp4$/i.test(path)) return path;
+  if (/\.mov$/i.test(path)) {
+    if (/-web\.mov$/i.test(path)) return path.replace(/\.mov$/i, '.mp4');
+    return path.replace(/\.mov$/i, '-web.mp4');
+  }
+  return path;
+}
+
+/** Browser-friendly MP4 from ImageKit with size/quality caps when transcoding is available. */
+export function videoMediaUrl(
+  path: string | undefined | null,
+  options?: VideoTransformOptions,
+): string {
   if (!path) return '';
   const cdn = mediaUrl(path);
   if (!/^https?:\/\//i.test(cdn)) return cdn;
-  if (/\.(mov|webm)(\?|$)/i.test(cdn)) return `${cdn.split('?')[0]}/ik-video.mp4`;
+
+  const tr = videoTransformQuery(options);
+  const base = cdn.split('?')[0];
+
+  if (/\.mp4$/i.test(base)) {
+    return `${base}?${tr}`;
+  }
+  if (/\.(mov|webm)$/i.test(base)) {
+    return `${base}/ik-video.mp4?${tr}`;
+  }
   return cdn;
 }
 
-/** Direct original file from ImageKit (use when ik-video transcoding is unavailable). */
+/** Direct original file from ImageKit (largest — last resort). */
 export function videoDeliveryUrl(path: string | undefined | null): string {
   if (!path) return '';
   if (/^https?:\/\//i.test(path)) return path;
@@ -37,6 +69,20 @@ export function videoDeliveryUrl(path: string | undefined | null): string {
   if (!/^https?:\/\//i.test(cdn)) return path;
   const base = cdn.split('?')[0];
   return /\.(mov|mp4|webm)$/i.test(base) ? `${base}?tr=orig` : cdn;
+}
+
+/** Lightweight poster while video is off-screen or buffering. */
+export function videoPosterUrl(
+  path: string | undefined | null,
+  options?: { maxWidth?: number },
+): string {
+  if (!path) return '';
+  const maxWidth = options?.maxWidth ?? 960;
+  const cdn = mediaUrl(path);
+  if (!/^https?:\/\//i.test(cdn)) return '';
+  const base = cdn.split('?')[0];
+  if (!/\.(mov|mp4|webm)$/i.test(base)) return '';
+  return `${base}/ik-thumbnail.jpg?tr=w-${maxWidth},q-70`;
 }
 
 export function mediaSources(path: string | undefined | null): { primary: string; fallback: string } {

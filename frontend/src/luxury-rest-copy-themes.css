@@ -1,0 +1,16 @@
+/* Luxury rest copy band backgrounds (plain CSS — Tailwind strips these inside @layer). */
+
+.luxury-rest__copy-book {
+  background-color: var(--site-cta-burgundy);
+  color: var(--hero-brand-moment-bg);
+}
+
+.luxury-rest__copy-header {
+  background-color: var(--hero-brand-moment-bg);
+  color: var(--site-cta-burgundy);
+}
+
+.luxury-rest__copy-welcome {
+  background-color: var(--home-philosophy-bg);
+  color: #f5f7f0;
+}
