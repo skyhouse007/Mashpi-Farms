@@ -9,3 +9,6 @@ coverage/
 frontend/dist/
 backend/uploads/*.jpg
 !backend/uploads/.gitkeep
+
+# Hero source videos live on ImageKit (GitHub rejects files over 100 MB)
+frontend/public/hero/*.mov
