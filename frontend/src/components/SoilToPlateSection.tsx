@@ -8,7 +8,7 @@ export function SoilToPlateSection() {
     <section className="section-pad bg-white border-t border-sand-200" aria-labelledby="soil-to-plate-heading">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
         <div>
-          <h2 id="soil-to-plate-heading" className="section-heading mb-6">
+          <h2 id="soil-to-plate-heading" className="section-heading soil-to-plate-section__heading mb-6">
             {SOIL_TO_PLATE_HEADING}
           </h2>
           <p className="story-body">{SOIL_TO_PLATE_BODY}</p>

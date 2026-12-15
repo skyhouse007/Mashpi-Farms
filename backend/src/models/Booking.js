@@ -9,6 +9,7 @@ const bookingSchema = new mongoose.Schema(
     guestIdNumber: String,
     guestIdDocument: String,
     guestIdDocumentName: String,
+    guestIdDocumentFileId: String,
     checkInDate: { type: Date, required: true },
     checkOutDate: { type: Date, required: true },
     checkInTime: String,

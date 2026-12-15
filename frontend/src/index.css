@@ -34,6 +34,7 @@
     --site-panel-rose: #f7f4d5;
     --hero-brand-moment-bg: #f7f4d5;
     --home-philosophy-bg: #b1a56b;
+    --site-cta-burgundy: #66140e;
     --story-section-bg: #5e4b53;
     --story-section-text: #f3ede6;
     --site-header-h: 5rem;
@@ -529,6 +530,13 @@
 
   }
 
+  .soil-to-plate-section__heading {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    background-color: var(--hero-brand-moment-bg);
+    color: var(--site-cta-burgundy);
+  }
+
   .section-lead {
 
     @apply font-display text-2xl sm:text-3xl md:text-4xl text-forest-800 font-normal leading-snug;
@@ -598,7 +606,7 @@
   }
 
   .cottages-showcase-section {
-    --cottages-showcase-accent: var(--home-philosophy-bg);
+    --cottages-showcase-accent: var(--site-cta-burgundy);
   }
 
   .cottages-showcase-section__heading {

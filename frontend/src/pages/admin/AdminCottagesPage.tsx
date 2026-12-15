@@ -183,6 +183,8 @@ export function AdminCottagesPage() {
   const [reserveGuestId, setReserveGuestId] = useState('');
   const [reserveIdDocument, setReserveIdDocument] = useState('');
   const [reserveIdDocumentName, setReserveIdDocumentName] = useState('');
+  const [reserveIdUploading, setReserveIdUploading] = useState(false);
+  const [heroUploading, setHeroUploading] = useState(false);
   const [checkingAvail, setCheckingAvail] = useState(false);
   const [slotAvailable, setSlotAvailable] = useState<boolean | null>(null);
   const [creating, setCreating] = useState(false);
@@ -299,6 +301,7 @@ export function AdminCottagesPage() {
         tagline: editing.tagline,
         pricePerNight: editing.pricePerNight,
         description: editing.description,
+        heroImage: editing.heroImage,
         isActive: (editing as Cottage & { isActive?: boolean }).isActive ?? true,
       });
       setCottages((prev) => prev.map((c) => (c._id === updated._id ? updated : c)));
@@ -311,7 +314,7 @@ export function AdminCottagesPage() {
     }
   }
 
-  function onGuestIdFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+  async function onGuestIdFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) {
       setReserveIdDocument('');
@@ -323,17 +326,43 @@ export function AdminCottagesPage() {
       e.target.value = '';
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result;
-      if (typeof result === 'string') {
-        setReserveIdDocument(result);
-        setReserveIdDocumentName(file.name);
-        setError('');
-      }
-    };
-    reader.onerror = () => setError('Could not read ID document.');
-    reader.readAsDataURL(file);
+    if (!canManageBookings) return;
+    setReserveIdUploading(true);
+    setError('');
+    try {
+      const uploaded = await api.adminUploadFile(token, file, 'guest-ids');
+      setReserveIdDocument(uploaded.url);
+      setReserveIdDocumentName(file.name);
+    } catch (err) {
+      setReserveIdDocument('');
+      setReserveIdDocumentName('');
+      e.target.value = '';
+      setError(err instanceof Error ? err.message : 'Could not upload ID document to ImageKit.');
+    } finally {
+      setReserveIdUploading(false);
+    }
+  }
+
+  async function onHeroImageFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file || !editing) return;
+    if (file.size > MAX_GUEST_ID_FILE_BYTES) {
+      setMessage('Image must be 2.5 MB or smaller.');
+      e.target.value = '';
+      return;
+    }
+    setHeroUploading(true);
+    setMessage('');
+    try {
+      const uploaded = await api.adminUploadFile(token, file, 'cottages');
+      setEditing({ ...editing, heroImage: uploaded.url });
+      setMessage('Hero image saved to ImageKit — click Save to update the cottage.');
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : 'Hero upload failed.');
+    } finally {
+      setHeroUploading(false);
+      e.target.value = '';
+    }
   }
 
   async function createReservation(e: React.FormEvent) {
@@ -619,13 +648,16 @@ export function AdminCottagesPage() {
                       : 'admin-reservation-panel__file-label-text'
                   }
                 >
-                  {reserveIdDocumentName || 'Upload customer ID (photo or PDF)'}
+                  {reserveIdUploading
+                    ? 'Uploading…'
+                    : reserveIdDocumentName || 'Upload customer ID (photo or PDF)'}
                 </span>
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp,application/pdf"
                   className="admin-reservation-panel__file-input"
                   onChange={onGuestIdFileChange}
+                  disabled={reserveIdUploading}
                 />
               </label>
               {reserveIdDocumentName && (
@@ -647,7 +679,7 @@ export function AdminCottagesPage() {
               <button
                 type="submit"
                 className="admin-reservation-panel__submit"
-                disabled={creating || slotAvailable === false}
+                disabled={creating || reserveIdUploading || slotAvailable === false}
               >
                 {creating ? 'Saving…' : 'Confirm reservation'}
               </button>
@@ -687,7 +719,7 @@ export function AdminCottagesPage() {
                 onChange={(e) => setEditing({ ...editing, pricePerNight: Number(e.target.value) })}
               />
             </label>
-            <label className="block text-xs uppercase text-forest-600 mb-6">
+            <label className="block text-xs uppercase text-forest-600 mb-3">
               Short description
               <textarea
                 rows={3}
@@ -696,8 +728,30 @@ export function AdminCottagesPage() {
                 onChange={(e) => setEditing({ ...editing, description: e.target.value })}
               />
             </label>
+            <label className="block text-xs uppercase text-forest-600 mb-3">
+              Hero image URL
+              <input
+                className="mt-1 w-full border px-3 py-2 text-sm"
+                value={editing.heroImage || ''}
+                onChange={(e) => setEditing({ ...editing, heroImage: e.target.value })}
+                placeholder="https://ik.imagekit.io/…"
+              />
+            </label>
+            <label className="block text-xs uppercase text-forest-600 mb-3">
+              {heroUploading ? 'Uploading to ImageKit…' : 'Upload hero image (ImageKit)'}
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="mt-1 w-full border px-3 py-2 text-sm"
+                disabled={heroUploading}
+                onChange={onHeroImageFileChange}
+              />
+            </label>
+            {editing.heroImage && (
+              <img src={editing.heroImage} alt="" className="w-full h-32 object-cover mb-6 border border-sand-200" />
+            )}
             <div className="flex gap-3">
-              <button type="button" className="btn-primary" disabled={saving} onClick={saveCottage}>
+              <button type="button" className="btn-primary" disabled={saving || heroUploading} onClick={saveCottage}>
                 {saving ? 'Saving…' : 'Save'}
               </button>
               <button type="button" className="btn-outline" onClick={() => setEditing(null)}>

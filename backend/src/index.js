@@ -8,6 +8,7 @@ import farmRoutes from './routes/farm.js';
 import bookingRoutes from './routes/bookings.js';
 import paymentRoutes from './routes/payments.js';
 import adminRoutes from './routes/admin.js';
+import adminUploadRoutes from './routes/uploads.js';
 import nearbyRoutes from './routes/nearby.js';
 import placesRoutes from './routes/places.js';
 import cronRoutes from './routes/cron.js';
@@ -75,6 +76,7 @@ app.use('/api/cron', cronRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/admin/upload', adminUploadRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);

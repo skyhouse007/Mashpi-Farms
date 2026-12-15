@@ -5,6 +5,7 @@ import Farm from '../models/Farm.js';
 import Booking from '../models/Booking.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { nightsBetween, datesOverlap, generateConfirmationCode } from '../utils/booking.js';
+import { isImageKitConfigured, uploadDataUrl } from '../services/imagekit.js';
 
 const router = Router();
 router.use(requireAuth, requireAdmin);
@@ -102,8 +103,25 @@ router.post(
         guestIdDocumentName,
       } = req.body;
 
-      if (guestIdDocument && guestIdDocument.length > 3_500_000) {
-        return res.status(400).json({ message: 'ID document is too large (max about 2.5 MB)' });
+      let guestIdDocumentUrl = guestIdDocument || undefined;
+      let guestIdDocumentFileId;
+
+      if (guestIdDocumentUrl?.startsWith('data:')) {
+        if (!isImageKitConfigured()) {
+          if (guestIdDocumentUrl.length > 3_500_000) {
+            return res.status(400).json({ message: 'ID document is too large (max about 2.5 MB)' });
+          }
+        } else {
+          const uploaded = await uploadDataUrl(
+            guestIdDocumentUrl,
+            guestIdDocumentName || 'guest-id',
+            'guest-ids'
+          );
+          guestIdDocumentUrl = uploaded.url;
+          guestIdDocumentFileId = uploaded.fileId;
+        }
+      } else if (guestIdDocumentUrl && !/^https?:\/\//i.test(guestIdDocumentUrl)) {
+        return res.status(400).json({ message: 'ID document must be uploaded via ImageKit' });
       }
 
       const cottage = await Cottage.findById(cottageId);
@@ -146,8 +164,9 @@ router.post(
         totalAmount,
         specialRequests,
         guestIdNumber: guestIdNumber?.trim() || undefined,
-        guestIdDocument: guestIdDocument || undefined,
+        guestIdDocument: guestIdDocumentUrl,
         guestIdDocumentName: guestIdDocumentName?.trim() || undefined,
+        guestIdDocumentFileId: guestIdDocumentFileId || undefined,
         status: status || 'confirmed',
         paymentStatus: paymentStatus || 'unpaid',
         confirmationCode: generateConfirmationCode(),

@@ -54,6 +54,7 @@ export interface Booking {
   guestIdNumber?: string;
   guestIdDocument?: string;
   guestIdDocumentName?: string;
+  guestIdDocumentFileId?: string;
   checkInDate: string;
   checkOutDate: string;
   checkInTime?: string;

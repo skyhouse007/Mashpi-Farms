@@ -130,4 +130,36 @@ export const api = {
       headers: authHeaders(token),
       body: JSON.stringify(body),
     }),
+  adminUploadStatus: (token: string | null) =>
+    request<{ imageKit: boolean; maxFileBytes: number }>('/admin/upload/status', {
+      headers: authHeaders(token),
+    }),
+  adminUploadFile: async (
+    token: string | null,
+    file: File,
+    folder: 'guest-ids' | 'cottages' | 'gallery' | 'farm'
+  ) => {
+    const API = getApiBaseUrl();
+    const form = new FormData();
+    form.append('file', file);
+    form.append('folder', folder);
+    let res: Response;
+    try {
+      res = await fetch(`${API}/admin/upload`, {
+        method: 'POST',
+        headers: authHeaders(token),
+        body: form,
+      });
+    } catch {
+      throw new Error('Upload failed — could not reach the API.');
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || res.statusText || 'Upload failed');
+    return data as {
+      url: string;
+      fileId: string;
+      filePath?: string;
+      thumbnailUrl?: string;
+    };
+  },
 };

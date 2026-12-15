@@ -42,7 +42,7 @@ export function ThreeWaysToStaySection() {
             alt="Mashpi Farms cottage surrounded by gardens"
             className="w-full aspect-[4/3] object-cover shadow-lg"
           />
-          <Link to="/cottages" className="btn-primary mt-6 text-center">
+          <Link to="/cottages" className="site-header-book mt-6 w-full justify-center">
             See cottages
           </Link>
         </div>
