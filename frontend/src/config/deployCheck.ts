@@ -18,6 +18,18 @@ export function logProductionDeployHints(): void {
     console.warn(
       '[Mashpi] VITE_CLERK_PUBLISHABLE_KEY is missing from this build — auth uses legacy guest login. Add the key on your host and redeploy.'
     );
+  } else if (import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.trim().startsWith('pk_test_')) {
+    console.warn(
+      '[Mashpi] Clerk is using development keys (pk_test_…). For production, create a Clerk production instance and set VITE_CLERK_PUBLISHABLE_KEY to pk_live_… on Vercel, then redeploy.'
+    );
+  }
+
+  const imageKit = import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT?.trim();
+  const imageKitCdn = import.meta.env.VITE_USE_IMAGEKIT_CDN === 'true';
+  if (!imageKit || !imageKitCdn) {
+    console.warn(
+      '[Mashpi] ImageKit CDN is off or VITE_IMAGEKIT_URL_ENDPOINT is missing — hero video/images may 404 on Vercel (large videos are not in git). Set VITE_IMAGEKIT_URL_ENDPOINT and VITE_USE_IMAGEKIT_CDN=true, then redeploy.'
+    );
   }
 
   const mapsKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim();

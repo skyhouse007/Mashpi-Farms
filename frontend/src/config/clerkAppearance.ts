@@ -16,8 +16,8 @@ export const clerkAppearance = {
     fontFamilyButtons: '"Outfit", system-ui, sans-serif',
   },
   elements: {
-    rootBox: 'w-full',
-    cardBox: 'w-full shadow-none',
+    rootBox: 'w-full bg-transparent shadow-none',
+    cardBox: 'w-full bg-transparent shadow-none',
     card: 'bg-white border border-sand-200 shadow-none rounded-none w-full',
     headerTitle: 'font-display text-2xl sm:text-3xl font-normal text-forest-950',
     headerSubtitle: 'text-forest-600 text-sm font-light',

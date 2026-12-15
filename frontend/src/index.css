@@ -501,11 +501,33 @@
     @apply h-auto w-auto max-h-52 max-w-[min(92vw,26rem)] object-contain sm:max-h-60 sm:max-w-[30rem] md:max-h-72 md:max-w-[34rem] lg:max-h-[22rem] lg:max-w-[42rem] xl:max-h-[26rem] xl:max-w-[46rem];
   }
 
-  /* Clerk embed: avoid full-bleed white behind the card on auth routes */
-  .clerk-auth-root .cl-rootBox,
-  .clerk-auth-root .cl-cardBox {
-    background: transparent;
-    box-shadow: none;
+  .home-brand-slideshow {
+    @apply relative w-full overflow-hidden bg-forest-950;
+    aspect-ratio: 16 / 9;
+  }
+
+  .home-brand-slideshow__frame {
+    @apply absolute inset-0;
+  }
+
+  .home-brand-slideshow__image {
+    @apply absolute inset-0 h-full w-full object-contain object-center opacity-0 transition-opacity duration-700 ease-in-out motion-reduce:transition-none;
+  }
+
+  .home-brand-slideshow__image--active {
+    @apply opacity-100;
+  }
+
+  .home-brand-slideshow__dots {
+    @apply absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2;
+  }
+
+  .home-brand-slideshow__dot {
+    @apply h-1.5 w-1.5 rounded-full bg-sand-100/40;
+  }
+
+  .home-brand-slideshow__dot--active {
+    @apply w-6 bg-sand-50;
   }
 
   .home-scroll-target {
