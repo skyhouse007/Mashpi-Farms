@@ -1,6 +1,10 @@
-import { useEffect, useRef, useState, type VideoHTMLAttributes } from 'react';
+import { useEffect, useId, useRef, useState, type VideoHTMLAttributes } from 'react';
 import { useInView } from '../hooks/useInView';
-import { mediaUrl, videoDeliveryUrl, videoMediaUrl, videoPosterUrl, videoWebPath } from '../lib/mediaUrl';
+import { resolveVideoTransform } from '../lib/videoAdaptive';
+import { acquireVideoSlot, releaseVideoSlot } from '../lib/videoPlaybackCoordinator';
+import { safeVideoPlay } from '../lib/videoPlay';
+import { resolveOptimizedVideoUrl } from '../lib/videoResolveUrl';
+import { videoDeliveryUrl, videoMediaUrl, videoPosterUrl, videoWebPath } from '../lib/mediaUrl';
 
 type Props = {
   /** Public path e.g. `/videos/animal-farm.mov` — prefers `*-web.mp4` when present. */
@@ -15,8 +19,12 @@ type Props = {
   pauseWhenOffscreen?: boolean;
   /** Parent-section signal to start loading before the clip enters the viewport. */
   forceEngage?: boolean;
-  /** When set, play only while true (e.g. whole experience stack visible). */
+  /** When set, play only while true (e.g. active carousel slide). */
   playWhen?: boolean;
+  /** Stagger background preload when many clips engage together. */
+  engageDelayMs?: number;
+  /** Carousel mode: cap concurrent decoders. Off for stacked scroll sections. */
+  usePlaybackSlot?: boolean;
   maxWidth?: number;
   quality?: number;
   /** `fill` = cover a fixed box; `natural` = full width, height from video aspect ratio. */
@@ -36,26 +44,47 @@ export function OptimizedBackgroundVideo({
   pauseWhenOffscreen = true,
   forceEngage = false,
   playWhen,
+  engageDelayMs = 0,
+  usePlaybackSlot = true,
   maxWidth = 1280,
   quality = 45,
   layout = 'fill',
   onNaturalHeight,
   onLoadedData,
 }: Props) {
-  const { ref, inView } = useInView<HTMLDivElement>({
+  const playId = useId();
+  const { ref, inView, node: wrapNode } = useInView<HTMLDivElement>({
     rootMargin: priority ? '0px 0px' : loadRootMargin,
-    threshold: priority ? 0 : 0.05,
+    threshold: priority ? 0 : 0.12,
     once: false,
   });
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playGenRef = useRef(0);
   const [stage, setStage] = useState<SrcStage>('cdnWeb');
   const [naturalAspect, setNaturalAspect] = useState<string | undefined>();
   const [engaged, setEngaged] = useState(priority);
   const [showPoster, setShowPoster] = useState(true);
 
+  const { maxWidth: effWidth, quality: effQuality } = resolveVideoTransform({ maxWidth, quality });
+
   useEffect(() => {
-    if (priority || forceEngage || inView) setEngaged(true);
-  }, [priority, forceEngage, inView]);
+    setStage('cdnWeb');
+    setShowPoster(true);
+  }, [videoPath]);
+
+  useEffect(() => {
+    if (priority || inView) {
+      setEngaged(true);
+      return;
+    }
+    if (!forceEngage) return;
+    if (engageDelayMs <= 0) {
+      setEngaged(true);
+      return;
+    }
+    const timer = window.setTimeout(() => setEngaged(true), engageDelayMs);
+    return () => window.clearTimeout(timer);
+  }, [priority, forceEngage, inView, engageDelayMs]);
 
   const shouldLoad = priority || engaged;
   const shouldPlay = priority
@@ -68,8 +97,8 @@ export function OptimizedBackgroundVideo({
 
   const webPath = videoWebPath(videoPath);
   const paths: Record<SrcStage, string> = {
-    cdnWeb: videoMediaUrl(webPath, { maxWidth, quality }),
-    cdnTranscode: videoMediaUrl(videoPath, { maxWidth, quality }),
+    cdnWeb: videoMediaUrl(webPath, { maxWidth: effWidth, quality: effQuality }),
+    cdnTranscode: videoMediaUrl(videoPath, { maxWidth: effWidth, quality: effQuality }),
     localWeb: webPath,
     cdnOrig: videoDeliveryUrl(videoPath),
     localOrig: videoPath,
@@ -81,12 +110,45 @@ export function OptimizedBackgroundVideo({
   useEffect(() => {
     const el = videoRef.current;
     if (!el || !shouldLoad) return;
-    if (shouldPlay) {
-      void el.play().catch(() => {});
-    } else if (pauseWhenOffscreen) {
+
+    if (!shouldPlay) {
+      playGenRef.current += 1;
       el.pause();
+      if (usePlaybackSlot) releaseVideoSlot(playId, priority);
+      return;
     }
-  }, [shouldLoad, shouldPlay, pauseWhenOffscreen, src]);
+
+    const gen = ++playGenRef.current;
+    let cancelled = false;
+
+    const start = async () => {
+      if (usePlaybackSlot) {
+        try {
+          await acquireVideoSlot(playId, priority);
+        } catch {
+          return;
+        }
+      }
+      if (cancelled || gen !== playGenRef.current) {
+        if (usePlaybackSlot) releaseVideoSlot(playId, priority);
+        return;
+      }
+      const ok = await safeVideoPlay(el);
+      if (!ok && usePlaybackSlot) releaseVideoSlot(playId, priority);
+    };
+
+    void start();
+    return () => {
+      cancelled = true;
+      if (usePlaybackSlot) releaseVideoSlot(playId, priority);
+    };
+  }, [shouldLoad, shouldPlay, pauseWhenOffscreen, src, playId, priority, usePlaybackSlot]);
+
+  useEffect(() => {
+    return () => {
+      if (usePlaybackSlot) releaseVideoSlot(playId, priority);
+    };
+  }, [playId, priority, usePlaybackSlot]);
 
   useEffect(() => {
     if (shouldLoad) setShowPoster(true);
@@ -94,7 +156,7 @@ export function OptimizedBackgroundVideo({
 
   useEffect(() => {
     if (layout !== 'natural' || !onNaturalHeight) return;
-    const wrap = ref.current;
+    const wrap = wrapNode;
     if (!wrap) return;
 
     const report = () => {
@@ -115,7 +177,7 @@ export function OptimizedBackgroundVideo({
       vv?.removeEventListener('resize', report);
       vv?.removeEventListener('scroll', report);
     };
-  }, [layout, onNaturalHeight, shouldLoad, src, naturalAspect]);
+  }, [layout, onNaturalHeight, shouldLoad, src, naturalAspect, wrapNode]);
 
   const captureNaturalAspect = () => {
     const el = videoRef.current;
@@ -131,10 +193,9 @@ export function OptimizedBackgroundVideo({
     });
   };
 
-  // Prefer plain CDN MP4 URL without ik-video when file is already .mp4 on ImageKit.
   const resolvedSrc =
-    src && stage === 'cdnWeb' && webPath.endsWith('.mp4') && import.meta.env.VITE_USE_IMAGEKIT_CDN === 'true'
-      ? mediaUrl(webPath)
+    src && stage === 'cdnWeb'
+      ? resolveOptimizedVideoUrl(videoPath, { maxWidth: effWidth, quality: effQuality })
       : src;
 
   const wrapClassName =
@@ -151,6 +212,9 @@ export function OptimizedBackgroundVideo({
     .filter(Boolean)
     .join(' ');
 
+  const eagerPreload =
+    shouldLoad && (priority || shouldPlay || !pauseWhenOffscreen || forceEngage);
+
   return (
     <div ref={ref} className={wrapClassName} style={wrapStyle}>
       <video
@@ -162,7 +226,9 @@ export function OptimizedBackgroundVideo({
         muted
         loop
         playsInline
-        preload={shouldLoad ? (shouldPlay || !pauseWhenOffscreen || forceEngage ? 'auto' : 'metadata') : 'none'}
+        disablePictureInPicture
+        disableRemotePlayback
+        preload={shouldLoad ? (eagerPreload ? 'auto' : 'metadata') : 'none'}
         {...(priority ? ({ fetchpriority: 'high' } as const) : ({ fetchpriority: 'low' } as const))}
         aria-label={ariaLabel}
         onError={advanceStage}
@@ -170,12 +236,12 @@ export function OptimizedBackgroundVideo({
           if (layout === 'natural') captureNaturalAspect();
         }}
         onCanPlay={() => {
-          if (shouldPlay) void videoRef.current?.play().catch(() => {});
+          if (shouldPlay && videoRef.current) void safeVideoPlay(videoRef.current);
         }}
         onPlaying={() => setShowPoster(false)}
         onLoadedData={(e) => {
           captureNaturalAspect();
-          if (shouldPlay) void videoRef.current?.play().catch(() => {});
+          if (shouldPlay && videoRef.current) void safeVideoPlay(videoRef.current);
           onLoadedData?.(e);
         }}
       />

@@ -5,7 +5,7 @@ type Props = {
   ariaLabel: string;
   index: number;
   stackPreload: boolean;
-  stackPlaying: boolean;
+  playWhen: boolean;
   onNaturalHeight?: (height: number) => void;
 };
 
@@ -14,7 +14,7 @@ export function LuxuryRestVideo({
   ariaLabel,
   index,
   stackPreload,
-  stackPlaying,
+  playWhen,
   onNaturalHeight,
 }: Props) {
   return (
@@ -22,11 +22,13 @@ export function LuxuryRestVideo({
       videoPath={videoPath}
       videoClassName="luxury-rest__video"
       ariaLabel={ariaLabel}
-      priority={index === 0}
+      priority={false}
       loadRootMargin="800px 0px"
       pauseWhenOffscreen={false}
       forceEngage={stackPreload}
-      playWhen={stackPlaying}
+      engageDelayMs={index * 300}
+      playWhen={playWhen}
+      usePlaybackSlot={false}
       maxWidth={960}
       quality={42}
       layout="natural"

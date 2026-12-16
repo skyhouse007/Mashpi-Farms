@@ -499,19 +499,47 @@
   }
 
   .home-photos {
-    @apply w-full;
-    background-color: var(--hero-brand-moment-bg);
+    @apply w-full border-t border-sand-200 bg-white;
+  }
+
+  .home-photos + .home-philosophy-section {
+    @apply mt-0 border-t-0;
   }
 
   .home-photos__heading {
-    @apply m-0 px-4 pt-8 pb-4 sm:px-6 sm:pt-10 sm:pb-5 md:pt-12 md:pb-6 text-center font-display text-3xl sm:text-4xl md:text-[2.5rem] lg:text-5xl font-bold leading-tight;
+    @apply m-0 px-4 pt-8 pb-4 sm:px-6 sm:pt-10 sm:pb-5 md:pt-12 md:pb-6 text-center font-display text-3xl sm:text-4xl md:text-[2.5rem] lg:text-5xl leading-tight bg-white;
     color: var(--site-cta-burgundy);
-    background-color: var(--hero-brand-moment-bg);
+    font-weight: 700;
   }
 
   .home-photos__carousel-wrap {
-    @apply mx-auto max-w-[100rem] px-2 pb-3 sm:px-4 sm:pb-4;
-    background-color: var(--hero-brand-moment-bg);
+    @apply w-full pb-0;
+  }
+
+  .home-photos__carousel-stage {
+    @apply relative w-full max-w-[100vw];
+  }
+
+  .home-photos__carousel-stage::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-24 bg-gradient-to-t from-black/40 to-transparent;
+  }
+
+  .home-photos__carousel {
+    @apply w-full;
+  }
+
+  .home-photos__nav--overlay {
+    @apply absolute top-1/2 z-10 -translate-y-1/2 shadow-md;
+    --tw-ring-offset-color: transparent;
+  }
+
+  .home-photos__nav--prev {
+    @apply left-3 sm:left-4 md:left-6;
+  }
+
+  .home-photos__nav--next {
+    @apply right-3 sm:right-4 md:right-6;
   }
 
   .home-photos__track {
@@ -533,8 +561,8 @@
   .home-photos__nav {
     @apply inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
     background-color: #66140e;
-    color: var(--hero-brand-moment-bg);
-    --tw-ring-offset-color: var(--hero-brand-moment-bg);
+    color: #fff;
+    --tw-ring-offset-color: #fff;
   }
 
   .home-photos__nav:hover {
@@ -542,12 +570,26 @@
   }
 
   .home-photos__dots {
-    @apply mt-3 flex justify-center gap-2;
+    @apply flex justify-center gap-2 px-4;
+  }
+
+  .home-photos__dots--overlay {
+    @apply absolute bottom-4 left-0 right-0 z-10 mt-0 sm:bottom-5 md:bottom-6;
   }
 
   .home-photos__dot {
     @apply h-2 w-2 rounded-full border-0 p-0 transition-transform;
     background-color: rgb(0 0 0 / 0.22);
+  }
+
+  .home-photos__carousel-stage .home-photos__dot {
+    @apply h-2.5 w-2.5;
+    background-color: rgb(255 255 255 / 0.45);
+  }
+
+  .home-photos__carousel-stage .home-photos__dot--active {
+    @apply scale-110;
+    background-color: #fff;
   }
 
   .home-photos__dot--active {
@@ -611,6 +653,13 @@
   .luxury-rest__video,
   .site-responsive-video {
     @apply block max-w-full;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .site-responsive-video-wrap--fill .site-responsive-video,
+  .cottages-showcase-carousel__video {
+    will-change: transform;
   }
 
   .luxury-rest__video {
@@ -843,7 +892,7 @@
   }
 
   .home-showcase-video__intro--book {
-    background-color: var(--hero-brand-moment-bg);
+    @apply bg-white;
     color: var(--site-cta-burgundy);
   }
 
@@ -860,7 +909,7 @@
   }
 
   .home-showcase-video__section-title {
-    @apply font-display text-3xl font-normal normal-case leading-snug sm:text-4xl md:text-[2.5rem] lg:text-5xl;
+    @apply font-display text-3xl font-bold normal-case leading-snug sm:text-4xl md:text-[2.5rem] lg:text-5xl;
     color: var(--site-cta-burgundy);
   }
 
@@ -879,7 +928,15 @@
   }
 
   .home-showcase-video__carousel-wrap {
-    @apply mx-auto mt-6 max-w-[100rem] sm:mt-8 md:mt-10;
+    @apply mt-6 w-full sm:mt-8 md:mt-10;
+  }
+
+  .home-showcase-video__carousel-stage {
+    @apply relative w-full max-w-[100vw];
+  }
+
+  .home-showcase-video__carousel {
+    @apply w-full;
   }
 
   .home-showcase-video__track {
@@ -891,13 +948,13 @@
   }
 
   .home-showcase-video__frame {
-    @apply relative w-full overflow-hidden bg-forest-950;
-    height: clamp(11rem, 28vw, 22rem);
+    @apply relative m-0 w-full overflow-hidden bg-forest-950;
+    height: clamp(10rem, 26vw, 18rem);
   }
 
   @media (min-width: 768px) {
     .home-showcase-video__frame {
-      height: clamp(13rem, 24vw, 20rem);
+      height: clamp(11rem, 22vw, 20rem);
     }
   }
 

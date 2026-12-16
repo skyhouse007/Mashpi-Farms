@@ -2,9 +2,12 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { HOME_SHOWCASE_SLIDES } from '../data/homeShowcaseSlides';
 import { getExperienceBySlug } from '../data/farmExperiences';
 import { MashpiInlineQueryForm } from './MashpiInlineQueryForm';
+import { useInView } from '../hooks/useInView';
+import { prefetchVideoPaths } from '../lib/videoPrefetch';
 import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 
 const SLIDE_MS = 8000;
+const SHOWCASE_PREFETCH_OPTS = { maxWidth: 1920, quality: 45 } as const;
 
 function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -34,6 +37,11 @@ export function HomeShowcaseVideoSection() {
   const [index, setIndex] = useState(0);
   const [autoKey, setAutoKey] = useState(0);
   const [formOpen, setFormOpen] = useState(false);
+  const { ref: carouselWrapRef, inView: carouselInView } = useInView<HTMLDivElement>({
+    rootMargin: '120px 0px',
+    threshold: 0.12,
+    once: false,
+  });
 
   const active = HOME_SHOWCASE_SLIDES[index];
   const experience = getExperienceBySlug(active.experienceSlug);
@@ -62,6 +70,13 @@ export function HomeShowcaseVideoSection() {
     return () => window.clearInterval(id);
   }, [count, autoKey]);
 
+  useEffect(() => {
+    if (count <= 1) return;
+    const next = HOME_SHOWCASE_SLIDES[(index + 1) % count]?.video;
+    const prev = HOME_SHOWCASE_SLIDES[(index - 1 + count) % count]?.video;
+    prefetchVideoPaths([next, prev].filter(Boolean) as string[], SHOWCASE_PREFETCH_OPTS);
+  }, [index, count]);
+
   const openForm = () => {
     setFormOpen(true);
     window.requestAnimationFrame(() => {
@@ -88,71 +103,76 @@ export function HomeShowcaseVideoSection() {
         </div>
       </div>
 
-      <div className="home-showcase-video__carousel-wrap">
-        {showNav ? (
-          <div className="flex items-center justify-center gap-2 px-2 sm:gap-3 sm:px-4">
-            <button
-              type="button"
-              className="home-photos__nav shrink-0"
-              onClick={goPrev}
-              aria-label="Previous offering"
+      <div ref={carouselWrapRef} className="home-showcase-video__carousel-wrap">
+        <div className="home-showcase-video__carousel-stage">
+          <div
+            className="home-showcase-video__carousel w-full overflow-hidden"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Curated offerings"
+          >
+            <ul
+              className="home-showcase-video__track flex motion-reduce:transition-none"
+              style={{ transform: `translateX(-${index * 100}%)` }}
+              aria-live="polite"
             >
-              <CarouselChevron direction="left" />
-            </button>
+              {HOME_SHOWCASE_SLIDES.map((slide, slideIndex) => {
+                const exp = getExperienceBySlug(slide.experienceSlug);
+                if (!exp) return null;
 
-            <div
-              className="home-showcase-video__carousel min-w-0 flex-1 overflow-hidden"
-              role="region"
-              aria-roledescription="carousel"
-              aria-label="Curated offerings"
-            >
-              <ul
-                className="home-showcase-video__track flex motion-reduce:transition-none"
-                style={{ transform: `translateX(-${index * 100}%)` }}
-                aria-live="polite"
-              >
-                {HOME_SHOWCASE_SLIDES.map((slide, slideIndex) => {
-                  const exp = getExperienceBySlug(slide.experienceSlug);
-                  if (!exp) return null;
-
-                  return (
-                    <li
-                      key={slide.experienceSlug}
-                      className="home-showcase-video__slide"
-                      aria-roledescription="slide"
-                      aria-label={`${slideIndex + 1} of ${count}`}
-                      aria-hidden={slideIndex !== index}
-                    >
-                      <div className="home-showcase-video__frame">
-                        <OptimizedBackgroundVideo
-                          videoPath={slide.video}
-                          videoClassName="home-showcase-video__video absolute inset-0 h-full w-full object-cover object-center"
-                          ariaLabel={slide.videoAriaLabel}
-                          loadRootMargin="600px 0px"
-                          pauseWhenOffscreen={false}
-                          forceEngage={Math.abs(slideIndex - index) <= 1}
-                          playWhen={slideIndex === index}
-                          maxWidth={1920}
-                          quality={45}
-                          layout="fill"
-                        />
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              className="home-photos__nav shrink-0"
-              onClick={goNext}
-              aria-label="Next offering"
-            >
-              <CarouselChevron direction="right" />
-            </button>
+                return (
+                  <li
+                    key={slide.experienceSlug}
+                    className="home-showcase-video__slide"
+                    aria-roledescription="slide"
+                    aria-label={`${slideIndex + 1} of ${count}`}
+                    aria-hidden={slideIndex !== index}
+                  >
+                    <div className="home-showcase-video__frame">
+                      <OptimizedBackgroundVideo
+                        videoPath={slide.video}
+                        videoClassName="home-showcase-video__video absolute inset-0 h-full w-full object-cover object-center"
+                        ariaLabel={slide.videoAriaLabel}
+                        loadRootMargin="600px 0px"
+                        pauseWhenOffscreen={false}
+                        forceEngage={
+                          carouselInView &&
+                          (slideIndex === index || Math.abs(slideIndex - index) <= 1)
+                        }
+                        playWhen={carouselInView && slideIndex === index}
+                        usePlaybackSlot={false}
+                        maxWidth={1920}
+                        quality={45}
+                        layout="fill"
+                      />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        ) : null}
+
+          {showNav ? (
+            <>
+              <button
+                type="button"
+                className="home-photos__nav home-photos__nav--overlay home-photos__nav--prev"
+                onClick={goPrev}
+                aria-label="Previous offering"
+              >
+                <CarouselChevron direction="left" />
+              </button>
+              <button
+                type="button"
+                className="home-photos__nav home-photos__nav--overlay home-photos__nav--next"
+                onClick={goNext}
+                aria-label="Next offering"
+              >
+                <CarouselChevron direction="right" />
+              </button>
+            </>
+          ) : null}
+        </div>
 
         {showNav ? (
           <div className="home-photos__dots mt-4" role="tablist" aria-label="Choose offering">

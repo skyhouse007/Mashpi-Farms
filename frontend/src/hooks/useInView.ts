@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 type Options = {
   rootMargin?: string;
@@ -11,12 +11,15 @@ export function useInView<T extends Element>({
   threshold = 0.08,
   once = true,
 }: Options = {}) {
-  const ref = useRef<T | null>(null);
+  const [node, setNode] = useState<T | null>(null);
   const [inView, setInView] = useState(false);
 
+  const ref = useCallback((el: T | null) => {
+    setNode(el);
+  }, []);
+
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    if (!node) return;
 
     if (typeof IntersectionObserver === 'undefined') {
       setInView(true);
@@ -35,9 +38,9 @@ export function useInView<T extends Element>({
       { rootMargin, threshold },
     );
 
-    observer.observe(el);
+    observer.observe(node);
     return () => observer.disconnect();
-  }, [rootMargin, threshold, once]);
+  }, [node, rootMargin, threshold, once]);
 
-  return { ref, inView };
+  return { ref, inView, node };
 }

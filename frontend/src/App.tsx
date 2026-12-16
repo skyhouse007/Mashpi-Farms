@@ -22,10 +22,12 @@ import { RequireAdmin } from './components/RequireAdmin';
 import { AdminLoginRoute } from './components/AdminLoginRoute';
 import { Navigate } from 'react-router-dom';
 import { ScrollToTop } from './components/ScrollToTop';
+import { VideoResourceHints } from './components/VideoResourceHints';
 
 export default function App() {
   return (
     <>
+      <VideoResourceHints />
       <ScrollToTop />
       <Routes>
       <Route element={<SiteLayout />}>

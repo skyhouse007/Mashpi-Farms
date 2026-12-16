@@ -60,20 +60,9 @@ export function HomePhotosSection() {
         Gallery
       </h2>
       <div className="home-photos__carousel-wrap">
-        <div className="flex items-center gap-2 sm:gap-3">
-          {showNav ? (
-            <button
-              type="button"
-              className="home-photos__nav shrink-0"
-              onClick={goPrev}
-              aria-label="Previous photo"
-            >
-              <CarouselChevron direction="left" />
-            </button>
-          ) : null}
-
+        <div className="home-photos__carousel-stage">
           <div
-            className="home-photos__carousel min-w-0 flex-1 overflow-hidden"
+            className="home-photos__carousel w-full overflow-hidden"
             role="region"
             aria-roledescription="carousel"
             aria-label="Property photos"
@@ -107,34 +96,41 @@ export function HomePhotosSection() {
           </div>
 
           {showNav ? (
-            <button
-              type="button"
-              className="home-photos__nav shrink-0"
-              onClick={goNext}
-              aria-label="Next photo"
-            >
-              <CarouselChevron direction="right" />
-            </button>
+            <>
+              <button
+                type="button"
+                className="home-photos__nav home-photos__nav--overlay home-photos__nav--prev"
+                onClick={goPrev}
+                aria-label="Previous photo"
+              >
+                <CarouselChevron direction="left" />
+              </button>
+              <button
+                type="button"
+                className="home-photos__nav home-photos__nav--overlay home-photos__nav--next"
+                onClick={goNext}
+                aria-label="Next photo"
+              >
+                <CarouselChevron direction="right" />
+              </button>
+              <div className="home-photos__dots home-photos__dots--overlay" role="tablist" aria-label="Choose photo">
+                {HOME_PHOTOS.map((photo, i) => (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    className={`home-photos__dot${i === index ? ' home-photos__dot--active' : ''}`}
+                    onClick={() => {
+                      setIndex(i);
+                      setAutoKey((k) => k + 1);
+                    }}
+                    aria-label={`Show photo ${i + 1} of ${count}`}
+                    aria-current={i === index ? 'true' : undefined}
+                  />
+                ))}
+              </div>
+            </>
           ) : null}
         </div>
-
-        {showNav ? (
-          <div className="home-photos__dots" role="tablist" aria-label="Choose photo">
-            {HOME_PHOTOS.map((photo, i) => (
-              <button
-                key={photo.src}
-                type="button"
-                className={`home-photos__dot${i === index ? ' home-photos__dot--active' : ''}`}
-                onClick={() => {
-                  setIndex(i);
-                  setAutoKey((k) => k + 1);
-                }}
-                aria-label={`Show photo ${i + 1} of ${count}`}
-                aria-current={i === index ? 'true' : undefined}
-              />
-            ))}
-          </div>
-        ) : null}
       </div>
     </section>
   );

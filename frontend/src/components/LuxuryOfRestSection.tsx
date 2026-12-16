@@ -1,26 +1,39 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LUXURY_REST_SLIDES } from '../data/luxuryRestSlides';
+import { useInView } from '../hooks/useInView';
+import { prefetchVideoPath, prefetchVideoPaths } from '../lib/videoPrefetch';
 import { LuxuryRestVideo } from './LuxuryRestVideo';
+
+const LUXURY_PREFETCH_OPTS = { maxWidth: 960, quality: 42 } as const;
 
 function LuxuryRestBlock({
   copyTheme,
   index,
   slide,
   stackPreload,
-  stackPlaying,
+  onMediaVisible,
 }: {
   copyTheme: 'book' | 'welcome' | 'header';
   index: number;
   slide: (typeof LUXURY_REST_SLIDES)[number];
   stackPreload: boolean;
-  stackPlaying: boolean;
+  onMediaVisible: (index: number) => void;
 }) {
   const articleRef = useRef<HTMLElement>(null);
+  const { ref: mediaRef, inView: mediaInView } = useInView<HTMLElement>({
+    rootMargin: '5% 0px',
+    threshold: 0.2,
+    once: false,
+  });
 
   const syncBandHeight = useCallback((height: number) => {
     if (height <= 0) return;
     articleRef.current?.style.setProperty('--luxury-rest-band-h', `${Math.round(height)}px`);
   }, []);
+
+  useEffect(() => {
+    if (mediaInView) onMediaVisible(index);
+  }, [mediaInView, index, onMediaVisible]);
 
   return (
     <article
@@ -38,13 +51,17 @@ function LuxuryRestBlock({
           {slide.lead ? <p className="luxury-rest__lead">{slide.lead}</p> : null}
         </div>
       </section>
-      <section className="luxury-rest__media" aria-label={slide.ariaLabel}>
+      <section
+        ref={mediaRef}
+        className="luxury-rest__media"
+        aria-label={slide.ariaLabel}
+      >
         <LuxuryRestVideo
           videoPath={slide.video}
           ariaLabel={slide.ariaLabel}
           index={index}
           stackPreload={stackPreload}
-          stackPlaying={stackPlaying}
+          playWhen={mediaInView}
           onNaturalHeight={syncBandHeight}
         />
       </section>
@@ -55,28 +72,18 @@ function LuxuryRestBlock({
 export function LuxuryOfRestSection() {
   const stackRef = useRef<HTMLDivElement>(null);
   const [stackPreload, setStackPreload] = useState(false);
-  const [stackPlaying, setStackPlaying] = useState(false);
+
+  const handleMediaVisible = useCallback((visibleIndex: number) => {
+    const next = LUXURY_REST_SLIDES[visibleIndex + 1];
+    if (next) prefetchVideoPath(next.video, LUXURY_PREFETCH_OPTS);
+  }, []);
 
   useEffect(() => {
     const el = stackRef.current;
     if (!el) return;
 
-    const syncFromLayout = () => {
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (rect.top < vh * 1.25 && rect.bottom > -vh * 0.25) {
-        setStackPreload(true);
-        setStackPlaying(true);
-      } else if (rect.top < vh * 1.25) {
-        setStackPreload(true);
-      }
-    };
-
-    syncFromLayout();
-
     if (typeof IntersectionObserver === 'undefined') {
       setStackPreload(true);
-      setStackPlaying(true);
       return;
     }
 
@@ -87,24 +94,23 @@ export function LuxuryOfRestSection() {
           preloadObserver.disconnect();
         }
       },
-      { rootMargin: '1400px 0px', threshold: 0 },
-    );
-
-    const playObserver = new IntersectionObserver(
-      ([entry]) => {
-        setStackPlaying(Boolean(entry?.isIntersecting));
-      },
-      { rootMargin: '20% 0px', threshold: 0 },
+      { rootMargin: '1200px 0px', threshold: 0 },
     );
 
     preloadObserver.observe(el);
-    playObserver.observe(el);
 
     return () => {
       preloadObserver.disconnect();
-      playObserver.disconnect();
     };
   }, []);
+
+  useEffect(() => {
+    if (!stackPreload) return;
+    prefetchVideoPaths(
+      LUXURY_REST_SLIDES.slice(0, 2).map((s) => s.video),
+      LUXURY_PREFETCH_OPTS,
+    );
+  }, [stackPreload]);
 
   return (
     <div ref={stackRef} className="luxury-rest-stack">
@@ -118,7 +124,7 @@ export function LuxuryOfRestSection() {
             index={index}
             slide={slide}
             stackPreload={stackPreload}
-            stackPlaying={stackPlaying}
+            onMediaVisible={handleMediaVisible}
           />
         );
       })}

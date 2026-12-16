@@ -2,9 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Cottage } from '../types';
 import { cottageDisplayName, cottageHeroVideoPath } from '../data/cottagesFallback';
+import { prefetchVideoPaths } from '../lib/videoPrefetch';
 import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 
 const SLIDE_MS = 5000;
+const COTTAGE_PREFETCH_OPTS = { maxWidth: 960, quality: 45 } as const;
 
 function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -85,6 +87,14 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
     return () => window.clearInterval(id);
   }, [maxIndex, autoKey]);
 
+  useEffect(() => {
+    const paths: string[] = [];
+    for (let i = index; i <= index + visible && i < cottages.length; i++) {
+      paths.push(cottageHeroVideoPath(cottages[i].slug));
+    }
+    prefetchVideoPaths(paths, COTTAGE_PREFETCH_OPTS);
+  }, [index, visible, cottages]);
+
   const stepPercent = 100 / visible;
   const showNav = maxIndex > 0;
 
@@ -127,7 +137,13 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
               style={{ transform: `translateX(-${index * stepPercent}%)` }}
               aria-live="polite"
             >
-              {cottages.map((cottage) => (
+              {cottages.map((cottage, slideIndex) => {
+                const inWindow =
+                  slideIndex >= index && slideIndex < index + visible;
+                const nearWindow =
+                  slideIndex >= index - 1 && slideIndex < index + visible + 1;
+
+                return (
                 <li
                   key={cottage.slug}
                   className="cottages-showcase-carousel__slide"
@@ -142,6 +158,11 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
                         videoPath={cottageHeroVideoPath(cottage.slug)}
                         videoClassName="cottages-showcase-carousel__video transition duration-700 group-hover:scale-[1.02]"
                         ariaLabel={`${cottage.name} at Mashpi Farms`}
+                        loadRootMargin="500px 0px"
+                        pauseWhenOffscreen={false}
+                        forceEngage={nearWindow}
+                        playWhen={inWindow}
+                        usePlaybackSlot={false}
                         maxWidth={960}
                         quality={45}
                       />
@@ -156,7 +177,8 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
                     </h3>
                   </article>
                 </li>
-              ))}
+              );
+              })}
             </ul>
           </div>
 
