@@ -98,7 +98,7 @@ export function HomePhotosSection() {
                       className="home-photos__image"
                       loading={i === 0 ? 'eager' : 'lazy'}
                       decoding="async"
-                      fetchPriority={i === 0 ? 'high' : 'auto'}
+                      {...(i === 0 ? ({ fetchpriority: 'high' } as const) : {})}
                     />
                   </figure>
                 </li>

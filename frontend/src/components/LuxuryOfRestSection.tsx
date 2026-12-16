@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { LUXURY_REST_SLIDES } from '../data/luxuryRestSlides';
 import { LuxuryRestVideo } from './LuxuryRestVideo';
 
@@ -6,10 +6,14 @@ function LuxuryRestBlock({
   copyTheme,
   index,
   slide,
+  stackPreload,
+  stackPlaying,
 }: {
   copyTheme: 'book' | 'welcome' | 'header';
   index: number;
   slide: (typeof LUXURY_REST_SLIDES)[number];
+  stackPreload: boolean;
+  stackPlaying: boolean;
 }) {
   const articleRef = useRef<HTMLElement>(null);
 
@@ -39,6 +43,8 @@ function LuxuryRestBlock({
           videoPath={slide.video}
           ariaLabel={slide.ariaLabel}
           index={index}
+          stackPreload={stackPreload}
+          stackPlaying={stackPlaying}
           onNaturalHeight={syncBandHeight}
         />
       </section>
@@ -47,13 +53,73 @@ function LuxuryRestBlock({
 }
 
 export function LuxuryOfRestSection() {
+  const stackRef = useRef<HTMLDivElement>(null);
+  const [stackPreload, setStackPreload] = useState(false);
+  const [stackPlaying, setStackPlaying] = useState(false);
+
+  useEffect(() => {
+    const el = stackRef.current;
+    if (!el) return;
+
+    const syncFromLayout = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (rect.top < vh * 1.25 && rect.bottom > -vh * 0.25) {
+        setStackPreload(true);
+        setStackPlaying(true);
+      } else if (rect.top < vh * 1.25) {
+        setStackPreload(true);
+      }
+    };
+
+    syncFromLayout();
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setStackPreload(true);
+      setStackPlaying(true);
+      return;
+    }
+
+    const preloadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setStackPreload(true);
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: '1400px 0px', threshold: 0 },
+    );
+
+    const playObserver = new IntersectionObserver(
+      ([entry]) => {
+        setStackPlaying(Boolean(entry?.isIntersecting));
+      },
+      { rootMargin: '20% 0px', threshold: 0 },
+    );
+
+    preloadObserver.observe(el);
+    playObserver.observe(el);
+
+    return () => {
+      preloadObserver.disconnect();
+      playObserver.disconnect();
+    };
+  }, []);
+
   return (
-    <div className="luxury-rest-stack">
+    <div ref={stackRef} className="luxury-rest-stack">
       {LUXURY_REST_SLIDES.map((slide, index) => {
         const copyTheme = (['book', 'welcome', 'book', 'welcome', 'book'] as const)[index] ?? 'welcome';
 
         return (
-          <LuxuryRestBlock key={slide.video} copyTheme={copyTheme} index={index} slide={slide} />
+          <LuxuryRestBlock
+            key={slide.video}
+            copyTheme={copyTheme}
+            index={index}
+            slide={slide}
+            stackPreload={stackPreload}
+            stackPlaying={stackPlaying}
+          />
         );
       })}
     </div>

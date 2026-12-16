@@ -13,6 +13,10 @@ type Props = {
   loadRootMargin?: string;
   /** Pause when scrolled out of view (saves decode work; keeps buffer). */
   pauseWhenOffscreen?: boolean;
+  /** Parent-section signal to start loading before the clip enters the viewport. */
+  forceEngage?: boolean;
+  /** When set, play only while true (e.g. whole experience stack visible). */
+  playWhen?: boolean;
   maxWidth?: number;
   quality?: number;
   /** `fill` = cover a fixed box; `natural` = full width, height from video aspect ratio. */
@@ -30,6 +34,8 @@ export function OptimizedBackgroundVideo({
   priority = false,
   loadRootMargin = '400px 0px',
   pauseWhenOffscreen = true,
+  forceEngage = false,
+  playWhen,
   maxWidth = 1280,
   quality = 45,
   layout = 'fill',
@@ -38,7 +44,7 @@ export function OptimizedBackgroundVideo({
 }: Props) {
   const { ref, inView } = useInView<HTMLDivElement>({
     rootMargin: priority ? '0px 0px' : loadRootMargin,
-    threshold: priority ? 0 : 0.12,
+    threshold: priority ? 0 : 0.05,
     once: false,
   });
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -48,11 +54,17 @@ export function OptimizedBackgroundVideo({
   const [showPoster, setShowPoster] = useState(true);
 
   useEffect(() => {
-    if (priority || inView) setEngaged(true);
-  }, [priority, inView]);
+    if (priority || forceEngage || inView) setEngaged(true);
+  }, [priority, forceEngage, inView]);
 
   const shouldLoad = priority || engaged;
-  const shouldPlay = priority || inView;
+  const shouldPlay = priority
+    ? shouldLoad
+    : playWhen !== undefined
+      ? shouldLoad && playWhen
+      : pauseWhenOffscreen
+        ? inView
+        : shouldLoad;
 
   const webPath = videoWebPath(videoPath);
   const paths: Record<SrcStage, string> = {
@@ -150,8 +162,8 @@ export function OptimizedBackgroundVideo({
         muted
         loop
         playsInline
-        preload={shouldLoad ? (shouldPlay ? 'auto' : 'metadata') : 'none'}
-        {...(priority ? ({ fetchPriority: 'high' } as const) : ({ fetchPriority: 'low' } as const))}
+        preload={shouldLoad ? (shouldPlay || !pauseWhenOffscreen || forceEngage ? 'auto' : 'metadata') : 'none'}
+        {...(priority ? ({ fetchpriority: 'high' } as const) : ({ fetchpriority: 'low' } as const))}
         aria-label={ariaLabel}
         onError={advanceStage}
         onLoadedMetadata={() => {

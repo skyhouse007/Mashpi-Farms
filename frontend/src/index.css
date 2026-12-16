@@ -591,6 +591,7 @@
     .luxury-rest__video.luxury-rest__video--framed,
     .site-responsive-video-wrap .site-responsive-video.luxury-rest__video--framed {
       @apply h-full w-full object-cover object-center;
+      transform: translateZ(0);
     }
   }
 
@@ -769,7 +770,7 @@
   }
 
   .farm-experiences-section__heading {
-    @apply font-bold text-4xl sm:text-5xl md:text-[3.25rem] lg:text-6xl leading-tight;
+    @apply font-bold text-2xl sm:text-3xl md:text-[2rem] lg:text-4xl leading-snug tracking-tight;
     color: var(--farm-experiences-accent);
   }
 
@@ -792,9 +793,121 @@
     color: var(--header-book-fg);
   }
 
+  .farm-experiences-carousel__card {
+    @apply overflow-hidden rounded-2xl border;
+    border-color: rgb(255 255 255 / 0.14);
+    background-color: var(--home-philosophy-bg);
+  }
+
+  .farm-experiences-carousel__icon-wrap {
+    @apply inline-flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-full;
+    background-color: rgb(255 255 255 / 0.16);
+    color: #fff;
+  }
+
+  .farm-experiences-carousel__icon {
+    @apply h-7 w-7 sm:h-8 sm:w-8;
+  }
+
   .farm-experiences-carousel__caption {
-    @apply bg-white;
-    color: var(--header-book-fg);
+    background-color: transparent;
+    color: #f5f7f0;
+  }
+
+  .farm-experiences-carousel__card .farm-experiences-section__title-link {
+    color: #fff;
+  }
+
+  .farm-experiences-carousel__teaser {
+    color: #f5f7f0;
+    opacity: 0.92;
+  }
+
+  .farm-experiences-carousel__cta {
+    @apply inline-flex w-fit items-center justify-center rounded-full px-5 py-2.5 font-sans text-xs font-medium uppercase tracking-widest transition;
+    background-color: var(--site-cta-burgundy);
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .group:hover .farm-experiences-carousel__cta,
+  .group:focus-visible .farm-experiences-carousel__cta {
+    background-color: #52100b;
+  }
+
+  .home-showcase-video {
+    @apply w-full bg-white pb-10 sm:pb-12 md:pb-16;
+  }
+
+  .home-showcase-video__intro {
+    @apply px-4 py-8 sm:px-6 sm:py-10 md:py-12;
+  }
+
+  .home-showcase-video__intro--book {
+    background-color: var(--hero-brand-moment-bg);
+    color: var(--site-cta-burgundy);
+  }
+
+  .home-showcase-video__intro--book .home-showcase-video__section-title {
+    color: var(--site-cta-burgundy);
+  }
+
+  .home-showcase-video__spotlight {
+    @apply px-4 pb-2 pt-8 sm:px-6 sm:pt-10;
+  }
+
+  .home-showcase-video__inline-form-card {
+    @apply rounded-sm border border-sand-200;
+  }
+
+  .home-showcase-video__section-title {
+    @apply font-display text-3xl font-normal normal-case leading-snug sm:text-4xl md:text-[2.5rem] lg:text-5xl;
+    color: var(--site-cta-burgundy);
+  }
+
+  .home-showcase-video__spotlight-title {
+    @apply font-display text-2xl font-bold normal-case leading-snug sm:text-3xl;
+    color: var(--site-cta-burgundy);
+  }
+
+  .home-showcase-video__spotlight-copy {
+    @apply text-base sm:text-lg md:text-xl font-light leading-relaxed text-forest-600;
+  }
+
+  a.farm-experiences-carousel__cta:hover,
+  a.farm-experiences-carousel__cta:focus-visible {
+    background-color: #52100b;
+  }
+
+  .home-showcase-video__carousel-wrap {
+    @apply mx-auto mt-6 max-w-[100rem] sm:mt-8 md:mt-10;
+  }
+
+  .home-showcase-video__track {
+    transition: transform 0.5s ease-out;
+  }
+
+  .home-showcase-video__slide {
+    flex: 0 0 100%;
+  }
+
+  .home-showcase-video__frame {
+    @apply relative w-full overflow-hidden bg-forest-950;
+    height: clamp(11rem, 28vw, 22rem);
+  }
+
+  @media (min-width: 768px) {
+    .home-showcase-video__frame {
+      height: clamp(13rem, 24vw, 20rem);
+    }
+  }
+
+  .home-showcase-video__frame .site-responsive-video-wrap--fill {
+    @apply inset-0;
+  }
+
+  .home-showcase-video__video,
+  .home-showcase-video__frame .home-showcase-video__video {
+    @apply object-cover object-center;
   }
 
   .cottages-showcase-section {
@@ -1750,7 +1863,14 @@
   }
 
   .home-query-widget__dock {
-    @apply fixed right-0 top-1/2 -translate-y-1/2 flex flex-row items-stretch pointer-events-auto;
+    @apply fixed right-0 top-1/2 flex flex-row items-stretch pointer-events-auto;
+    transform: translateY(-50%);
+    transition: top 0.35s ease, transform 0.35s ease;
+  }
+
+  .home-query-widget[data-dock-top] .home-query-widget__dock {
+    top: clamp(5.5rem, 14vh, 7.5rem);
+    transform: translateY(0);
   }
 
   .home-query-widget__tabs {

@@ -10,7 +10,7 @@ import { LuxuryOfRestSection } from '../components/LuxuryOfRestSection';
 import { HomePhilosophySection } from '../components/HomePhilosophySection';
 import { LocationAboutSection } from '../components/LocationAboutSection';
 import { CottagesShowcase } from '../components/CottagesShowcase';
-import { FarmExperiencesSection } from '../components/FarmExperiencesSection';
+import { HomeShowcaseVideoSection } from '../components/HomeShowcaseVideoSection';
 import { TimeForTheSoulSection } from '../components/TimeForTheSoulSection';
 import { ReturnToWhatIsRealSection } from '../components/ReturnToWhatIsRealSection';
 import { SoilToPlateSection } from '../components/SoilToPlateSection';
@@ -98,7 +98,7 @@ export function HomePage() {
 
       <CottagesShowcase cottages={displayCottages} />
 
-      <FarmExperiencesSection />
+      <HomeShowcaseVideoSection />
 
       <TimeForTheSoulSection />
     </>

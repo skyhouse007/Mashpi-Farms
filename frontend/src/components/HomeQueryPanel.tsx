@@ -46,6 +46,23 @@ export function HomeQueryPanel() {
     return () => window.removeEventListener(MASHPI_OPEN_QUERY_EVENT, onOpenRequest);
   }, []);
 
+  const [dockAtTop, setDockAtTop] = useState(false);
+
+  useEffect(() => {
+    const section = document.getElementById('farm-experiences');
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setDockAtTop(Boolean(entry?.isIntersecting));
+      },
+      { rootMargin: '-8% 0px -35% 0px', threshold: 0 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   function toggle() {
     setOpen((v) => !v);
     if (submitted) setSubmitted(false);
@@ -74,7 +91,11 @@ export function HomeQueryPanel() {
   }
 
   return (
-    <div className="home-query-widget" data-open={open || undefined}>
+    <div
+      className="home-query-widget"
+      data-open={open || undefined}
+      data-dock-top={dockAtTop || undefined}
+    >
       {open && (
         <button
           type="button"
