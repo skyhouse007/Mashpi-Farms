@@ -17,6 +17,7 @@ export function HeroSlideshow({ children }: Props) {
         videoPath={HERO_VIDEO}
         ariaLabel="Mashpi Farms cottage amid greenery"
         priority
+        pauseWhenOffscreen={false}
         maxWidth={1920}
         quality={48}
       />

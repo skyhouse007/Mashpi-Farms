@@ -38,6 +38,7 @@ function LuxuryRestBlock({
         <LuxuryRestVideo
           videoPath={slide.video}
           ariaLabel={slide.ariaLabel}
+          index={index}
           onNaturalHeight={syncBandHeight}
         />
       </section>

@@ -15,6 +15,7 @@ export function CottageDetailHeroSlider({ cottageSlug, cottageName }: Props) {
           videoClassName="cottage-detail-hero__video"
           ariaLabel={`${cottageName} at Mashpi Farms`}
           priority
+          pauseWhenOffscreen={false}
           maxWidth={1920}
           quality={48}
         />

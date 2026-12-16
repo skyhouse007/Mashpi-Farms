@@ -503,9 +503,23 @@
     background-color: var(--hero-brand-moment-bg);
   }
 
-  .home-photos__grid {
-    @apply grid grid-cols-1 sm:grid-cols-2 gap-0 max-w-[100rem] mx-auto;
+  .home-photos__heading {
+    @apply m-0 px-4 pt-8 pb-4 sm:px-6 sm:pt-10 sm:pb-5 md:pt-12 md:pb-6 text-center font-display text-3xl sm:text-4xl md:text-[2.5rem] lg:text-5xl font-bold leading-tight;
+    color: var(--site-cta-burgundy);
     background-color: var(--hero-brand-moment-bg);
+  }
+
+  .home-photos__carousel-wrap {
+    @apply mx-auto max-w-[100rem] px-2 pb-3 sm:px-4 sm:pb-4;
+    background-color: var(--hero-brand-moment-bg);
+  }
+
+  .home-photos__track {
+    transition: transform 0.5s ease-out;
+  }
+
+  .home-photos__slide {
+    flex: 0 0 100%;
   }
 
   .home-photos__item {
@@ -514,6 +528,31 @@
 
   .home-photos__image {
     @apply absolute inset-0 h-full w-full object-cover;
+  }
+
+  .home-photos__nav {
+    @apply inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    background-color: #66140e;
+    color: var(--hero-brand-moment-bg);
+    --tw-ring-offset-color: var(--hero-brand-moment-bg);
+  }
+
+  .home-photos__nav:hover {
+    background-color: #52100b;
+  }
+
+  .home-photos__dots {
+    @apply mt-3 flex justify-center gap-2;
+  }
+
+  .home-photos__dot {
+    @apply h-2 w-2 rounded-full border-0 p-0 transition-transform;
+    background-color: rgb(0 0 0 / 0.22);
+  }
+
+  .home-photos__dot--active {
+    @apply scale-125;
+    background-color: #66140e;
   }
 
   .luxury-rest-stack {
@@ -625,7 +664,7 @@
   }
 
   .luxury-rest__heading {
-    @apply font-display m-0 text-2xl sm:text-3xl md:text-4xl font-normal uppercase tracking-[0.18em] leading-snug md:leading-tight;
+    @apply font-display m-0 text-xl sm:text-2xl md:text-3xl font-normal uppercase tracking-[0.16em] leading-snug md:leading-tight;
   }
 
   .luxury-rest__lead {

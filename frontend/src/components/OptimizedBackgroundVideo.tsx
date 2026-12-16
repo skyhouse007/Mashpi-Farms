@@ -9,6 +9,10 @@ type Props = {
   ariaLabel: string;
   /** Hero loads immediately; below-fold sections lazy-load. */
   priority?: boolean;
+  /** Intersection root margin before `src` is attached (lazy sections only). */
+  loadRootMargin?: string;
+  /** Pause when scrolled out of view (saves decode work; keeps buffer). */
+  pauseWhenOffscreen?: boolean;
   maxWidth?: number;
   quality?: number;
   /** `fill` = cover a fixed box; `natural` = full width, height from video aspect ratio. */
@@ -24,6 +28,8 @@ export function OptimizedBackgroundVideo({
   videoClassName = 'absolute inset-0 h-full w-full object-cover',
   ariaLabel,
   priority = false,
+  loadRootMargin = '400px 0px',
+  pauseWhenOffscreen = true,
   maxWidth = 1280,
   quality = 45,
   layout = 'fill',
@@ -31,13 +37,22 @@ export function OptimizedBackgroundVideo({
   onLoadedData,
 }: Props) {
   const { ref, inView } = useInView<HTMLDivElement>({
-    rootMargin: priority ? '0px' : '400px 0px',
-    once: true,
+    rootMargin: priority ? '0px 0px' : loadRootMargin,
+    threshold: priority ? 0 : 0.12,
+    once: false,
   });
   const videoRef = useRef<HTMLVideoElement>(null);
   const [stage, setStage] = useState<SrcStage>('cdnWeb');
   const [naturalAspect, setNaturalAspect] = useState<string | undefined>();
-  const shouldLoad = priority || inView;
+  const [engaged, setEngaged] = useState(priority);
+  const [showPoster, setShowPoster] = useState(true);
+
+  useEffect(() => {
+    if (priority || inView) setEngaged(true);
+  }, [priority, inView]);
+
+  const shouldLoad = priority || engaged;
+  const shouldPlay = priority || inView;
 
   const webPath = videoWebPath(videoPath);
   const paths: Record<SrcStage, string> = {
@@ -54,7 +69,15 @@ export function OptimizedBackgroundVideo({
   useEffect(() => {
     const el = videoRef.current;
     if (!el || !shouldLoad) return;
-    void el.play().catch(() => {});
+    if (shouldPlay) {
+      void el.play().catch(() => {});
+    } else if (pauseWhenOffscreen) {
+      el.pause();
+    }
+  }, [shouldLoad, shouldPlay, pauseWhenOffscreen, src]);
+
+  useEffect(() => {
+    if (shouldLoad) setShowPoster(true);
   }, [shouldLoad, src]);
 
   useEffect(() => {
@@ -122,20 +145,25 @@ export function OptimizedBackgroundVideo({
         ref={videoRef}
         className={mergedVideoClassName}
         src={resolvedSrc}
-        poster={!shouldLoad && poster ? poster : undefined}
-        autoPlay={shouldLoad}
+        poster={poster && (!shouldLoad || showPoster) ? poster : undefined}
+        autoPlay={shouldPlay}
         muted
         loop
         playsInline
-        preload={shouldLoad ? (priority ? 'auto' : 'metadata') : 'none'}
+        preload={shouldLoad ? (shouldPlay ? 'auto' : 'metadata') : 'none'}
+        {...(priority ? ({ fetchPriority: 'high' } as const) : ({ fetchPriority: 'low' } as const))}
         aria-label={ariaLabel}
         onError={advanceStage}
         onLoadedMetadata={() => {
           if (layout === 'natural') captureNaturalAspect();
         }}
+        onCanPlay={() => {
+          if (shouldPlay) void videoRef.current?.play().catch(() => {});
+        }}
+        onPlaying={() => setShowPoster(false)}
         onLoadedData={(e) => {
           captureNaturalAspect();
-          void videoRef.current?.play().catch(() => {});
+          if (shouldPlay) void videoRef.current?.play().catch(() => {});
           onLoadedData?.(e);
         }}
       />
