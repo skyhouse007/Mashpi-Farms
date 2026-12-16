@@ -524,6 +524,37 @@
     @apply flex w-full flex-col;
   }
 
+  @media (min-width: 768px) {
+    .luxury-rest-block {
+      @apply flex-row items-stretch;
+    }
+
+    .luxury-rest-block--reverse {
+      @apply flex-row-reverse;
+    }
+
+    .luxury-rest__copy {
+      @apply w-1/2 shrink-0 min-h-0;
+      box-sizing: border-box;
+      height: var(--luxury-rest-band-h, auto);
+      max-height: var(--luxury-rest-band-h, none);
+      @apply !py-8 md:!py-10 lg:!py-12;
+    }
+
+    .luxury-rest__media {
+      @apply flex w-1/2 min-h-0 flex-col justify-start self-auto overflow-hidden bg-transparent;
+    }
+
+    .luxury-rest__video-wrap {
+      @apply h-auto min-h-0 w-full;
+    }
+
+    .luxury-rest__video.luxury-rest__video--framed,
+    .site-responsive-video-wrap .site-responsive-video.luxury-rest__video--framed {
+      @apply h-full w-full object-cover object-center;
+    }
+  }
+
   .luxury-rest__media {
     @apply relative w-full bg-forest-950;
   }
@@ -559,6 +590,12 @@
     @apply flex flex-col items-center justify-center;
     @apply !py-28 sm:!py-32 md:!py-36 lg:!py-40;
     min-height: clamp(32rem, 58vh, 46rem);
+  }
+
+  @media (min-width: 768px) {
+    .luxury-rest__copy {
+      min-height: 0;
+    }
   }
 
   @media (max-width: 767px) {
@@ -686,6 +723,20 @@
   .story-welcome-heading {
     @apply font-display text-3xl sm:text-4xl md:text-5xl font-normal leading-tight;
     color: var(--story-section-text);
+  }
+
+  .farm-experiences-section {
+    --farm-experiences-accent: var(--site-cta-burgundy);
+  }
+
+  .farm-experiences-section__heading {
+    @apply font-bold text-4xl sm:text-5xl md:text-[3.25rem] lg:text-6xl leading-tight;
+    color: var(--farm-experiences-accent);
+  }
+
+  .farm-experiences-section__title-link {
+    @apply font-bold;
+    color: var(--farm-experiences-accent);
   }
 
   .farm-experiences-carousel__track {

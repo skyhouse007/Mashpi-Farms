@@ -1,8 +1,6 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { LUXURY_REST_SLIDES } from '../data/luxuryRestSlides';
 import { LuxuryRestVideo } from './LuxuryRestVideo';
-
-const MOBILE_BAND_MQ = '(max-width: 767px)';
 
 function LuxuryRestBlock({
   copyTheme,
@@ -15,32 +13,16 @@ function LuxuryRestBlock({
 }) {
   const articleRef = useRef<HTMLElement>(null);
 
-  const clearBandHeight = useCallback(() => {
-    articleRef.current?.style.removeProperty('--luxury-rest-band-h');
+  const syncBandHeight = useCallback((height: number) => {
+    if (height <= 0) return;
+    articleRef.current?.style.setProperty('--luxury-rest-band-h', `${Math.round(height)}px`);
   }, []);
 
-  const syncBandHeight = useCallback(
-    (height: number) => {
-      if (!window.matchMedia(MOBILE_BAND_MQ).matches) return;
-      articleRef.current?.style.setProperty('--luxury-rest-band-h', `${Math.round(height)}px`);
-    },
-    [],
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia(MOBILE_BAND_MQ);
-    const onChange = () => {
-      if (!mq.matches) clearBandHeight();
-    };
-    mq.addEventListener('change', onChange);
-    return () => {
-      mq.removeEventListener('change', onChange);
-      clearBandHeight();
-    };
-  }, [clearBandHeight]);
-
   return (
-    <article ref={articleRef} className="luxury-rest-block">
+    <article
+      ref={articleRef}
+      className={`luxury-rest-block${index % 2 === 1 ? ' luxury-rest-block--reverse' : ''}`}
+    >
       <section
         className={`luxury-rest__copy luxury-rest__copy-${copyTheme} section-pad text-center`}
         aria-labelledby={`luxury-rest-heading-${index}`}

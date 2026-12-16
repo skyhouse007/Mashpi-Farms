@@ -89,10 +89,17 @@ export function FarmExperiencesSection() {
   return (
     <section
       id="farm-experiences"
-      className="section-pad border-t border-sand-200 bg-white home-scroll-target"
-      aria-label="Farm experiences and celebrations"
+      className="farm-experiences-section section-pad border-t border-sand-200 bg-white home-scroll-target"
+      aria-labelledby="farm-experiences-heading"
     >
       <div className="max-w-7xl mx-auto">
+        <h2
+          id="farm-experiences-heading"
+          className="farm-experiences-section__heading section-heading mb-6 sm:mb-10 md:mb-12 text-center"
+        >
+          Services
+        </h2>
+
         <div className="flex items-center gap-2 sm:gap-4">
           {showNav && (
             <button
@@ -131,10 +138,13 @@ export function FarmExperiencesSection() {
                         decoding="async"
                       />
                     </div>
-                    <div className="farm-experiences-carousel__caption flex flex-col flex-1 p-4 sm:p-5 min-w-0">
-                      <h3 className="font-display text-2xl font-normal leading-snug sm:text-3xl line-clamp-2 text-[var(--header-book-fg)] group-hover:opacity-85">
+                    <div className="farm-experiences-carousel__caption flex flex-col flex-1 p-4 sm:p-5 min-w-0 text-left">
+                      <h3 className="farm-experiences-section__title-link font-display text-2xl font-normal leading-snug sm:text-3xl line-clamp-2 transition-opacity group-hover:opacity-85">
                         {exp.title}
                       </h3>
+                      <p className="mt-2 text-sm sm:text-base font-light leading-relaxed line-clamp-3 text-forest-600">
+                        {exp.cardTeaser}
+                      </p>
                     </div>
                   </Link>
                 </li>
