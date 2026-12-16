@@ -7,7 +7,10 @@ import {
   videoWebPath,
 } from './mediaUrl';
 
-/** Primary playback URL (web MP4, plain ImageKit file when pre-compressed). */
+/**
+ * Primary playback URL.
+ * Pre-compressed `*-web.mp4` always load from `/videos/…` (ImageKit video often 403s).
+ */
 export function resolveOptimizedVideoUrl(
   videoPath: string,
   overrides: VideoTransformOverrides = {},
@@ -17,10 +20,6 @@ export function resolveOptimizedVideoUrl(
   const webPath = videoWebPath(videoPath);
 
   if (isPrecompressedWebMp4(webPath) || isPrecompressedWebMp4(videoPath)) {
-    if (preferImageKitForSiteMedia()) {
-      const plain = imageKitSiteUrl(webPath);
-      if (/^https?:\/\//i.test(plain)) return plain;
-    }
     return webPath;
   }
 
@@ -43,16 +42,17 @@ export function resolveVideoPlaybackSources(
 ): { primary: string; fallback: string } {
   const webPath = videoWebPath(videoPath);
   const primary = resolveOptimizedVideoUrl(videoPath, overrides);
-  const plainCdn = imageKitSiteUrl(webPath);
 
   if (isPrecompressedWebMp4(webPath)) {
+    const cdn = imageKitSiteUrl(webPath);
     return {
       primary,
-      fallback: /^https?:\/\//i.test(plainCdn) ? plainCdn : webPath,
+      fallback: /^https?:\/\//i.test(cdn) ? cdn : webPath,
     };
   }
 
   if (preferImageKitForSiteMedia()) {
+    const plainCdn = imageKitSiteUrl(webPath);
     const transformed = videoMediaUrl(webPath, overrides);
     return {
       primary,

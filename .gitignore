@@ -15,3 +15,5 @@ frontend/public/hero/*.mov
 frontend/public/videos/*.mov
 frontend/public/videos/*.mp4
 frontend/public/videos/*.MP4
+!frontend/public/videos/*-web.mp4
+!frontend/public/hero/*-web.mp4

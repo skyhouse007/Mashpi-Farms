@@ -6,7 +6,6 @@ import { safeVideoPlay } from '../lib/videoPlay';
 import { resolveVideoPlaybackSources } from '../lib/videoResolveUrl';
 import {
   isPrecompressedWebMp4,
-  preferImageKitForSiteMedia,
   videoDeliveryUrl,
   videoMediaUrl,
   videoPosterUrl,
@@ -67,7 +66,10 @@ export function OptimizedBackgroundVideo({
   });
   const videoRef = useRef<HTMLVideoElement>(null);
   const playGenRef = useRef(0);
-  const [stage, setStage] = useState<SrcStage>('cdnWeb');
+  const webPathForStage = videoWebPath(videoPath);
+  const [stage, setStage] = useState<SrcStage>(() =>
+    isPrecompressedWebMp4(videoPath) || isPrecompressedWebMp4(webPathForStage) ? 'localWeb' : 'cdnWeb',
+  );
   const [naturalAspect, setNaturalAspect] = useState<string | undefined>();
   const [engaged, setEngaged] = useState(priority);
   const [showPoster, setShowPoster] = useState(true);
@@ -75,9 +77,13 @@ export function OptimizedBackgroundVideo({
   const { maxWidth: effWidth, quality: effQuality } = resolveVideoTransform({ maxWidth, quality });
 
   useEffect(() => {
-    setStage('cdnWeb');
+    setStage(
+      isPrecompressedWebMp4(videoPath) || isPrecompressedWebMp4(webPathForStage)
+        ? 'localWeb'
+        : 'cdnWeb',
+    );
     setShowPoster(true);
-  }, [videoPath]);
+  }, [videoPath, webPathForStage]);
 
   useEffect(() => {
     if (priority || inView) {
@@ -107,13 +113,12 @@ export function OptimizedBackgroundVideo({
     maxWidth: effWidth,
     quality: effQuality,
   });
-  const remoteOnly = preferImageKitForSiteMedia();
   const paths: Record<SrcStage, string> = {
     cdnWeb: delivery.primary,
     cdnTranscode: videoMediaUrl(videoPath, { maxWidth: effWidth, quality: effQuality }),
-    localWeb: remoteOnly ? delivery.primary : webPath,
+    localWeb: webPath,
     cdnOrig: videoDeliveryUrl(videoPath) || delivery.fallback,
-    localOrig: remoteOnly ? delivery.fallback : videoPath,
+    localOrig: videoPath,
   };
 
   const src = shouldLoad ? paths[stage] : undefined;
@@ -201,7 +206,7 @@ export function OptimizedBackgroundVideo({
     setStage((current) => {
       const precompressed = isPrecompressedWebMp4(videoPath) || isPrecompressedWebMp4(webPath);
       const order: SrcStage[] = precompressed
-        ? ['cdnWeb', 'cdnOrig', 'localWeb', 'localOrig']
+        ? ['localWeb', 'cdnWeb', 'cdnOrig', 'localOrig']
         : ['cdnWeb', 'cdnTranscode', 'localWeb', 'cdnOrig', 'localOrig'];
       const i = order.indexOf(current);
       return i < order.length - 1 ? order[i + 1] : current;

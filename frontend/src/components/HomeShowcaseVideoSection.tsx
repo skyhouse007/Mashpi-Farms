@@ -130,6 +130,7 @@ export function HomeShowcaseVideoSection() {
                   >
                     <div className="home-showcase-video__frame">
                       <OptimizedBackgroundVideo
+                        key={`${slide.experienceSlug}-${slideIndex === index ? 'active' : 'idle'}`}
                         videoPath={slide.video}
                         videoClassName="home-showcase-video__video absolute inset-0 h-full w-full object-cover object-center"
                         ariaLabel={slide.videoAriaLabel}
