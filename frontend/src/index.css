@@ -466,30 +466,6 @@
     min-height: clamp(28rem, 52vh, 36rem);
   }
 
-  .hero-brand-moment__accent {
-    @apply pointer-events-none absolute z-0;
-  }
-
-  .hero-brand-moment__accent img {
-    @apply block h-auto w-auto object-contain opacity-40;
-    max-height: 3.25rem;
-    max-width: 4rem;
-  }
-
-  @media (min-width: 640px) {
-    .hero-brand-moment__accent img {
-      max-height: 3.75rem;
-      max-width: 4.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .hero-brand-moment__accent img {
-      max-height: 4.25rem;
-      max-width: 5rem;
-    }
-  }
-
   .hero-brand-moment__content {
     @apply relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center;
   }
@@ -504,13 +480,6 @@
 
   .home-photos + .home-philosophy-section {
     @apply mt-0 border-t-0;
-  }
-
-  .home-photos__heading {
-    @apply m-0 px-4 pt-8 pb-4 sm:px-6 sm:pt-10 sm:pb-5 md:pt-12 md:pb-6 text-center font-display text-3xl sm:text-4xl md:text-[2.5rem] lg:text-5xl leading-tight;
-    background-color: var(--hero-brand-moment-bg);
-    color: var(--site-cta-burgundy);
-    font-weight: 700;
   }
 
   .home-photos__carousel-wrap {

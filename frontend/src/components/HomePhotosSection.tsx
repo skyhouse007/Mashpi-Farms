@@ -55,10 +55,7 @@ export function HomePhotosSection() {
   const showNav = count > 1;
 
   return (
-    <section className="home-photos" aria-labelledby="home-photos-heading">
-      <h2 id="home-photos-heading" className="home-photos__heading">
-        Gallery
-      </h2>
+    <section className="home-photos" aria-label="Property gallery">
       <div className="home-photos__carousel-wrap">
         <div className="home-photos__carousel-stage">
           <div
