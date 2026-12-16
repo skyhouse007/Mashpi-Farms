@@ -37,7 +37,7 @@ export function HomeShowcaseVideoSection() {
   const [index, setIndex] = useState(0);
   const [autoKey, setAutoKey] = useState(0);
   const [formOpen, setFormOpen] = useState(false);
-  const { ref: carouselWrapRef, inView: carouselInView } = useInView<HTMLDivElement>({
+  const { ref: carouselWrapRef } = useInView<HTMLDivElement>({
     rootMargin: '120px 0px',
     threshold: 0.12,
     once: false,
@@ -135,11 +135,8 @@ export function HomeShowcaseVideoSection() {
                         ariaLabel={slide.videoAriaLabel}
                         loadRootMargin="600px 0px"
                         pauseWhenOffscreen={false}
-                        forceEngage={
-                          carouselInView &&
-                          (slideIndex === index || Math.abs(slideIndex - index) <= 1)
-                        }
-                        playWhen={carouselInView && slideIndex === index}
+                        forceEngage={slideIndex === index || Math.abs(slideIndex - index) <= 1}
+                        playWhen={slideIndex === index}
                         usePlaybackSlot={false}
                         maxWidth={1920}
                         quality={45}

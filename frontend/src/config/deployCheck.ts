@@ -26,9 +26,13 @@ export function logProductionDeployHints(): void {
 
   const imageKit = import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT?.trim();
   const imageKitCdn = import.meta.env.VITE_USE_IMAGEKIT_CDN === 'true';
-  if (!imageKit || !imageKitCdn) {
+  if (!imageKit) {
     console.warn(
-      '[Mashpi] ImageKit CDN is off or VITE_IMAGEKIT_URL_ENDPOINT is missing — hero video/images may 404 on Vercel (large videos are not in git). Set VITE_IMAGEKIT_URL_ENDPOINT and VITE_USE_IMAGEKIT_CDN=true, then redeploy.'
+      '[Mashpi] VITE_IMAGEKIT_URL_ENDPOINT is missing — site videos (including Curated Experiences) will not play on Vercel because /videos/*.mp4 are not in git. Set VITE_IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/your_id and redeploy after uploading assets (backend: node scripts/upload-site-assets-to-imagekit.mjs).'
+    );
+  } else if (!imageKitCdn && import.meta.env.PROD) {
+    console.warn(
+      '[Mashpi] VITE_USE_IMAGEKIT_CDN is not true — production still uses ImageKit when the endpoint is set, but set VITE_USE_IMAGEKIT_CDN=true on Vercel for images too.'
     );
   }
 

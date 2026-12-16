@@ -38,6 +38,16 @@ export function useInView<T extends Element>({
       { rootMargin, threshold },
     );
 
+    const rect = node.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.bottom > 0 && rect.top < vh) {
+      setInView(true);
+      if (once) {
+        observer.disconnect();
+        return;
+      }
+    }
+
     observer.observe(node);
     return () => observer.disconnect();
   }, [node, rootMargin, threshold, once]);

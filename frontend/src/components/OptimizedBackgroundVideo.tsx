@@ -3,8 +3,15 @@ import { useInView } from '../hooks/useInView';
 import { resolveVideoTransform } from '../lib/videoAdaptive';
 import { acquireVideoSlot, releaseVideoSlot } from '../lib/videoPlaybackCoordinator';
 import { safeVideoPlay } from '../lib/videoPlay';
-import { resolveOptimizedVideoUrl } from '../lib/videoResolveUrl';
-import { videoDeliveryUrl, videoMediaUrl, videoPosterUrl, videoWebPath } from '../lib/mediaUrl';
+import { resolveVideoPlaybackSources } from '../lib/videoResolveUrl';
+import {
+  isPrecompressedWebMp4,
+  preferImageKitForSiteMedia,
+  videoDeliveryUrl,
+  videoMediaUrl,
+  videoPosterUrl,
+  videoWebPath,
+} from '../lib/mediaUrl';
 
 type Props = {
   /** Public path e.g. `/videos/animal-farm.mov` — prefers `*-web.mp4` when present. */
@@ -96,12 +103,17 @@ export function OptimizedBackgroundVideo({
         : shouldLoad;
 
   const webPath = videoWebPath(videoPath);
+  const delivery = resolveVideoPlaybackSources(videoPath, {
+    maxWidth: effWidth,
+    quality: effQuality,
+  });
+  const remoteOnly = preferImageKitForSiteMedia();
   const paths: Record<SrcStage, string> = {
-    cdnWeb: videoMediaUrl(webPath, { maxWidth: effWidth, quality: effQuality }),
+    cdnWeb: delivery.primary,
     cdnTranscode: videoMediaUrl(videoPath, { maxWidth: effWidth, quality: effQuality }),
-    localWeb: webPath,
-    cdnOrig: videoDeliveryUrl(videoPath),
-    localOrig: videoPath,
+    localWeb: remoteOnly ? delivery.primary : webPath,
+    cdnOrig: videoDeliveryUrl(videoPath) || delivery.fallback,
+    localOrig: remoteOnly ? delivery.fallback : videoPath,
   };
 
   const src = shouldLoad ? paths[stage] : undefined;
@@ -187,16 +199,16 @@ export function OptimizedBackgroundVideo({
 
   const advanceStage = () => {
     setStage((current) => {
-      const order: SrcStage[] = ['cdnWeb', 'cdnTranscode', 'localWeb', 'cdnOrig', 'localOrig'];
+      const precompressed = isPrecompressedWebMp4(videoPath) || isPrecompressedWebMp4(webPath);
+      const order: SrcStage[] = precompressed
+        ? ['cdnWeb', 'cdnOrig', 'localWeb', 'localOrig']
+        : ['cdnWeb', 'cdnTranscode', 'localWeb', 'cdnOrig', 'localOrig'];
       const i = order.indexOf(current);
       return i < order.length - 1 ? order[i + 1] : current;
     });
   };
 
-  const resolvedSrc =
-    src && stage === 'cdnWeb'
-      ? resolveOptimizedVideoUrl(videoPath, { maxWidth: effWidth, quality: effQuality })
-      : src;
+  const resolvedSrc = src;
 
   const wrapClassName =
     layout === 'natural' ? 'luxury-rest__video-wrap site-responsive-video-wrap' : 'absolute inset-0 site-responsive-video-wrap--fill';

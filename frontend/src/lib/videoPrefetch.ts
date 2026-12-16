@@ -26,9 +26,6 @@ export function prefetchVideoPath(videoPath: string, options: VideoTransformOver
     link.rel = 'prefetch';
     link.as = 'video';
     link.href = href;
-    if (/^https:\/\//i.test(href)) {
-      link.crossOrigin = 'anonymous';
-    }
     document.head.appendChild(link);
   });
 }

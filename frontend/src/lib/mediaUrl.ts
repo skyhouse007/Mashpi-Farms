@@ -1,3 +1,28 @@
+export function imageKitSiteUrl(path: string | undefined | null): string {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+
+  const endpoint = (import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT as string | undefined)?.replace(
+    /\/$/,
+    '',
+  );
+  if (!endpoint) return path;
+
+  const [pathname, ...queryParts] = path.split('?');
+  const query = queryParts.length ? `?${queryParts.join('?')}` : '';
+  const key = pathname.replace(/^\//, '');
+
+  return `${endpoint}/mashpi/site/${key}${query}`;
+}
+
+/** Production builds omit gitignored `/videos/*.mp4`; ImageKit is required on the live site. */
+export function preferImageKitForSiteMedia(): boolean {
+  const endpoint = (import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT as string | undefined)?.trim();
+  if (!endpoint) return false;
+  if (import.meta.env.VITE_USE_IMAGEKIT_CDN === 'true') return true;
+  return import.meta.env.PROD;
+}
+
 /** Local public paths → ImageKit `/mashpi/site/…` when CDN is enabled. */
 export function mediaUrl(path: string | undefined | null): string {
   if (!path) return '';
@@ -7,10 +32,8 @@ export function mediaUrl(path: string | undefined | null): string {
     /\/$/,
     '',
   );
-  const useCdn =
-    import.meta.env.VITE_USE_IMAGEKIT_CDN === 'true' && Boolean(endpoint);
-
-  if (!useCdn) return path;
+  if (!preferImageKitForSiteMedia()) return path;
+  if (!endpoint) return path;
 
   const [pathname, ...queryParts] = path.split('?');
   const query = queryParts.length ? `?${queryParts.join('?')}` : '';
@@ -26,6 +49,12 @@ export type VideoTransformOptions = {
 
 function videoTransformQuery({ maxWidth = 1280, quality = 45 }: VideoTransformOptions = {}): string {
   return `tr=w-${maxWidth},q-${quality},f-mp4`;
+}
+
+/** Git/LFS-free web encodes — serve as-is from CDN (no ik-video transform). */
+export function isPrecompressedWebMp4(path: string | undefined | null): boolean {
+  if (!path) return false;
+  return /-web\.mp4$/i.test(path.split('?')[0]);
 }
 
 /** Prefer pre-compressed `*-web.mp4` for a site MOV/MP4 path. */
@@ -51,6 +80,10 @@ export function videoMediaUrl(
 
   const tr = videoTransformQuery(options);
   const base = cdn.split('?')[0];
+
+  if (isPrecompressedWebMp4(base)) {
+    return base;
+  }
 
   if (/\.mp4$/i.test(base)) {
     return `${base}?${tr}`;
