@@ -107,7 +107,7 @@ See `backend/.env.example` and `frontend/.env.example`.
 
 **API (Render):** `https://mashpi.onrender.com` — health check: `/api/health`
 
-**Render API service (fast deploys):** set **Root Directory** to `backend`, **Build** `npm install`, **Start** `npm start`. Do not build the frontend on Render unless you host the SPA there; ~200 MB of `frontend/public` videos were making static uploads ~400 MiB. `.renderignore` skips those assets; frontend `npm run build` prunes `dist/videos` and `dist/hero` when `VITE_IMAGEKIT_URL_ENDPOINT` (or `RENDER=true`) is set.
+**Render API service (fast deploys):** set **Root Directory** to `backend`, **Build** `npm install`, **Start** `npm start`. Host the SPA on Vercel (`frontend/`). Repo `.renderignore` excludes `frontend/` so API uploads stay ~30 MiB (not ~180 MiB from videos still in git). Site MP4s live on ImageKit — not in git. Frontend build prunes `dist/videos` and `dist/hero` when ImageKit env is set. Pin Node with `backend/.node-version` (20) in Render if you want to avoid default Node 24 installs.
 
 Build frontend: `cd frontend && npm run build`  
 

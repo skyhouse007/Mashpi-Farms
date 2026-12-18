@@ -1,9 +1,9 @@
-# Faster Render builds — production frontend uses ImageKit for hero/videos (see frontend/src/lib/mediaUrl.ts).
-frontend/public/videos/
-frontend/public/hero/
-frontend/public/**/*.mov
-frontend/public/**/*.MP4
+# Mashpi API on Render (Root Directory: backend) — frontend is on Vercel.
+# Skip the whole frontend tree so deploy uploads stay small (~30 MiB vs ~180+ MiB).
+frontend/
 
-# Not needed for API service (Root Directory: backend)
-frontend/node_modules/
-frontend/dist/
+# Misc
+.git/
+**/.env
+**/.env.local
+**/node_modules/

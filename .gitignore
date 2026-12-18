@@ -10,11 +10,9 @@ frontend/dist/
 backend/uploads/*.jpg
 !backend/uploads/.gitkeep
 
-# Hero / site videos — serve via ImageKit in production (keep *-web.mp4 locally for dev only)
+# Site videos — hosted on ImageKit in prod; keep local copies untracked for offline dev if needed
 frontend/public/hero/*.mov
-frontend/public/hero/mashpi.mp4
+frontend/public/hero/*.mp4
 frontend/public/videos/*.mov
 frontend/public/videos/*.mp4
 frontend/public/videos/*.MP4
-!frontend/public/videos/*-web.mp4
-!frontend/public/hero/*-web.mp4
