@@ -1,0 +1,9 @@
+# Faster Render builds — production frontend uses ImageKit for hero/videos (see frontend/src/lib/mediaUrl.ts).
+frontend/public/videos/
+frontend/public/hero/
+frontend/public/**/*.mov
+frontend/public/**/*.MP4
+
+# Not needed for API service (Root Directory: backend)
+frontend/node_modules/
+frontend/dist/

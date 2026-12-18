@@ -1,0 +1,12 @@
+# Render Blueprint (optional). Import in Dashboard → Blueprints, or mirror these settings manually.
+services:
+  - type: web
+    name: mashpifarms-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
