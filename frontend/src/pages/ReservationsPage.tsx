@@ -1,9 +1,20 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useAuth, useUser } from '@clerk/react';
 import { api } from '../api';
 import type { Cottage } from '../types';
-import { COTTAGES_FALLBACK } from '../data/cottagesFallback';
+import {
+  COTTAGES_FALLBACK,
+  cottageDisplayName,
+  getCottageBySlug,
+  normalizeCottage,
+} from '../data/cottagesFallback';
 import { RESERVATION_GUEST_NOTE, RESERVATION_HIGHLIGHTS } from '../data/reservations';
+import { isClerkEnabled } from '../config/clerk';
+import { getGuestToken, getGuestUser } from '../guestAuth';
+import { addMyBookingRef } from '../lib/myBookingRefs';
+import { useLegacyGuestSignedIn } from '../hooks/useGuestSignedIn';
+import { saveBookIntent, consumeBookIntent, type BookIntent } from '../lib/bookIntent';
 import { ReservationsBookingSummary } from '../components/ReservationsBookingSummary';
 import { ReservationsRoomCard } from '../components/ReservationsRoomCard';
 import { ReservationsSearchSummary } from '../components/ReservationsSearchSummary';
@@ -120,7 +131,65 @@ function ReservationsSidebar() {
   );
 }
 
+type GuestProfileDefaults = { name?: string; email?: string };
+
+function loginRedirectUrl(cottageSlug?: string) {
+  const path = cottageSlug
+    ? `/reservations?cottage=${encodeURIComponent(cottageSlug)}`
+    : '/reservations';
+  return `/login?redirect=${encodeURIComponent(path)}`;
+}
+
+function cottagesForReservationSearch(all: Cottage[], focusSlug: string): Cottage[] {
+  if (!focusSlug) return all;
+  const match = all.find((c) => c.slug === focusSlug);
+  if (match) return [match];
+  const fallback = getCottageBySlug(focusSlug);
+  return fallback ? [fallback] : all;
+}
+
 export function ReservationsPage() {
+  if (isClerkEnabled()) return <ReservationsPageClerk />;
+  return <ReservationsPageLegacy />;
+}
+
+function ReservationsPageClerk() {
+  const { isSignedIn } = useAuth();
+  const { user } = useUser();
+  const profileDefaults = useMemo((): GuestProfileDefaults | undefined => {
+    if (!user) return undefined;
+    return {
+      name: user.fullName?.trim() || undefined,
+      email: user.primaryEmailAddress?.emailAddress || undefined,
+    };
+  }, [user]);
+  return <ReservationsFlow guestSignedIn={Boolean(isSignedIn)} profileDefaults={profileDefaults} />;
+}
+
+function ReservationsPageLegacy() {
+  const guestSignedIn = useLegacyGuestSignedIn();
+  const profileDefaults = useMemo((): GuestProfileDefaults | undefined => {
+    const guest = getGuestUser();
+    if (!guest) return undefined;
+    return { name: guest.name, email: guest.email };
+  }, [guestSignedIn]);
+  return <ReservationsFlow guestSignedIn={guestSignedIn} profileDefaults={profileDefaults} />;
+}
+
+function ReservationsFlow({
+  guestSignedIn,
+  profileDefaults,
+}: {
+  guestSignedIn: boolean;
+  profileDefaults?: GuestProfileDefaults;
+}) {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const focusCottageSlug = searchParams.get('cottage')?.trim() ?? '';
+  const focusCottage = useMemo(
+    () => (focusCottageSlug ? getCottageBySlug(focusCottageSlug) : undefined),
+    [focusCottageSlug],
+  );
   const today = defaultCheckIn();
   const [step, setStep] = useState<Step>('search');
   const [checkIn, setCheckIn] = useState(defaultCheckIn());
@@ -138,6 +207,8 @@ export function ReservationsPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [requestSubmitted, setRequestSubmitted] = useState(false);
+  const [requestCode, setRequestCode] = useState('');
 
   const nights = useMemo(() => (checkIn && checkOut ? nightsBetween(checkIn, checkOut) : 0), [checkIn, checkOut]);
 
@@ -162,6 +233,37 @@ export function ReservationsPage() {
     setRooms((list) => [...list, { adults: 2, children: 0 }]);
   }
 
+  const loadAvailableCottages = useCallback(
+    async (from = checkIn, to = checkOut) => {
+      let cottages: Cottage[];
+      try {
+        cottages = await api.getCottages();
+        if (!cottages.length) cottages = COTTAGES_FALLBACK;
+      } catch {
+        cottages = COTTAGES_FALLBACK;
+      }
+
+      cottages = cottagesForReservationSearch(cottages, focusCottageSlug).map(normalizeCottage);
+
+      const maxGuestsNeeded = Math.max(...rooms.map((r) => r.adults + r.children), 1);
+
+      return Promise.all(
+        cottages.map(async (cottage) => {
+          if (cottage.maxGuests < maxGuestsNeeded) {
+            return { cottage, available: false };
+          }
+          try {
+            const r = await api.checkAvailability(cottage.slug, from, to);
+            return { cottage, available: r.available };
+          } catch {
+            return { cottage, available: true };
+          }
+        })
+      );
+    },
+    [checkIn, checkOut, rooms, focusCottageSlug]
+  );
+
   async function handleCheckAvailability(e: React.FormEvent) {
     e.preventDefault();
     setSearchError('');
@@ -171,33 +273,14 @@ export function ReservationsPage() {
     }
     setSearching(true);
     try {
-      let cottages: Cottage[];
-      try {
-        cottages = await api.getCottages();
-        if (!cottages.length) cottages = COTTAGES_FALLBACK;
-      } catch {
-        cottages = COTTAGES_FALLBACK;
-      }
-
-      const maxGuestsNeeded = Math.max(...rooms.map((r) => r.adults + r.children), 1);
-
-      const checked = await Promise.all(
-        cottages.map(async (cottage) => {
-          if (cottage.maxGuests < maxGuestsNeeded) {
-            return { cottage, available: false };
-          }
-          try {
-            const r = await api.checkAvailability(cottage.slug, checkIn, checkOut);
-            return { cottage, available: r.available };
-          } catch {
-            return { cottage, available: true };
-          }
-        })
-      );
-
+      const checked = await loadAvailableCottages();
       const open = checked.filter((c) => c.available);
       if (!open.length) {
-        setSearchError('No cottages are available for these dates. Try different dates or contact us.');
+        setSearchError(
+          focusCottageSlug
+            ? 'This cottage is not available for these dates. Try different dates or contact us.'
+            : 'No cottages are available for these dates. Try different dates or contact us.',
+        );
         setAvailable([]);
         return;
       }
@@ -209,20 +292,72 @@ export function ReservationsPage() {
     }
   }
 
-  function bookCottage(slug: string) {
+  function proceedToGuestStep(slug: string) {
     setSelectedSlugs([slug]);
     setSearchError('');
     setSubmitError('');
     setAcceptedTerms(false);
+    setRequestSubmitted(false);
+    setRequestCode('');
+    if (profileDefaults?.name) setName(profileDefaults.name);
+    if (profileDefaults?.email) setEmail(profileDefaults.email);
     setStep('guest');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  function bookCottage(slug: string) {
+    if (!guestSignedIn) {
+      saveBookIntent({ slug, checkIn, checkOut });
+      navigate(loginRedirectUrl(focusCottageSlug || slug));
+      return;
+    }
+    proceedToGuestStep(slug);
+  }
+
+  const resumeBookIntent = useCallback(
+    async (intent: BookIntent) => {
+      if (intent.checkIn) setCheckIn(intent.checkIn);
+      if (intent.checkOut) setCheckOut(intent.checkOut);
+      if (nightsBetween(intent.checkIn, intent.checkOut) < 1) {
+        setSearchError('Your saved dates are invalid. Please search again.');
+        return;
+      }
+      setSearching(true);
+      setSearchError('');
+      try {
+        const checked = await loadAvailableCottages(intent.checkIn, intent.checkOut);
+        const open = checked.filter((c) => c.available);
+        setAvailable(open);
+        const chosen = open.find((c) => c.cottage.slug === intent.slug);
+        if (!chosen) {
+          setSearchError('That room is not available for your dates. Pick another room or change dates.');
+          setStep('select');
+          return;
+        }
+        proceedToGuestStep(intent.slug);
+      } finally {
+        setSearching(false);
+      }
+    },
+    [loadAvailableCottages]
+  );
+
+  useEffect(() => {
+    if (!guestSignedIn) return;
+    const intent = consumeBookIntent();
+    if (intent) void resumeBookIntent(intent);
+  }, [guestSignedIn, resumeBookIntent]);
 
   const totalAdults = rooms.reduce((n, r) => n + r.adults, 0);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!selectedCottage) return;
+    if (!guestSignedIn) {
+      saveBookIntent({ slug: selectedCottage.slug, checkIn, checkOut });
+      navigate(loginRedirectUrl(focusCottageSlug || selectedCottage.slug));
+      return;
+    }
     if (!acceptedTerms) {
       setSubmitError('Please accept the terms and conditions to continue.');
       return;
@@ -230,26 +365,31 @@ export function ReservationsPage() {
     setSubmitError('');
     setSubmitting(true);
     try {
-      const booking = await api.createBooking({
-        cottageSlug: selectedCottage.slug,
-        guestName: name,
-        guestEmail: email,
-        guestPhone: phone,
-        checkInDate: checkIn,
-        checkOutDate: checkOut,
-        checkInTime: selectedCottage.checkInTime || '14:00',
-        checkOutTime: selectedCottage.checkOutTime || '11:00',
-        guests: totalGuests,
-        specialRequests: [
-          notes,
-          promoCode && `Promo: ${promoCode}`,
-          selectedSlugs.length > 1 && `Additional cottages requested: ${selectedSlugs.slice(1).join(', ')}`,
-        ]
-          .filter(Boolean)
-          .join('\n'),
-      });
-      const checkout = await api.createCheckout(booking._id);
-      window.location.href = checkout.url;
+      const booking = await api.createBooking(
+        {
+          cottageSlug: selectedCottage.slug,
+          guestName: name,
+          guestEmail: email,
+          guestPhone: phone,
+          checkInDate: checkIn,
+          checkOutDate: checkOut,
+          checkInTime: selectedCottage.checkInTime || '14:00',
+          checkOutTime: selectedCottage.checkOutTime || '11:00',
+          guests: totalGuests,
+          specialRequests: [
+            notes,
+            promoCode && `Promo: ${promoCode}`,
+            selectedSlugs.length > 1 && `Additional cottages requested: ${selectedSlugs.slice(1).join(', ')}`,
+          ]
+            .filter(Boolean)
+            .join('\n'),
+        },
+        getGuestToken()
+      );
+      addMyBookingRef(booking.confirmationCode);
+      setRequestCode(booking.confirmationCode || '');
+      setRequestSubmitted(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : 'Booking failed');
     } finally {
@@ -267,6 +407,15 @@ export function ReservationsPage() {
             <form onSubmit={handleCheckAvailability} className="reservations-panel">
               <div className="reservations-panel__bar">Search</div>
               <div className="reservations-panel__body space-y-6">
+                {focusCottage && (
+                  <p className="text-sm text-forest-700 leading-relaxed m-0">
+                    Checking availability for{' '}
+                    <strong className="font-semibold">{cottageDisplayName(focusCottage)}</strong>.{' '}
+                    <Link to="/reservations" className="text-forest-900 underline underline-offset-2">
+                      View all cottages
+                    </Link>
+                  </p>
+                )}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <label className="reservations-field">
                     <span className="reservations-field__label">From</span>
@@ -392,6 +541,40 @@ export function ReservationsPage() {
                 <div className="reservations-panel__bar">Guest information</div>
                 <div className="reservations-panel__body">
                   <div className="reservations-guest-checkout">
+                    {requestSubmitted ? (
+                      <div className="reservations-guest-checkout__requested">
+                        <p className="reservations-guest-checkout__requested-eyebrow">Thank you</p>
+                        <h2 className="reservations-guest-checkout__requested-title">
+                          Your booking is requested!
+                        </h2>
+                        <p className="reservations-guest-checkout__requested-lead">
+                          You&apos;ll get an official call right back from the Mashpi team to confirm your
+                          stay.
+                        </p>
+                        {requestCode && (
+                          <p className="reservations-guest-checkout__requested-ref">
+                            Reference: <span className="font-mono">{requestCode}</span>
+                          </p>
+                        )}
+                        <Link
+                          to="/account"
+                          className="reservations-cta reservations-cta--book mt-6 inline-block text-center"
+                        >
+                          View in my account
+                        </Link>
+                        <button
+                          type="button"
+                          className="reservations-cta reservations-cta--book mt-6"
+                          onClick={() => {
+                            setRequestSubmitted(false);
+                            setRequestCode('');
+                            setStep('search');
+                          }}
+                        >
+                          Plan another stay
+                        </button>
+                      </div>
+                    ) : (
                     <div className="reservations-guest-checkout__form space-y-4">
                       <button
                         type="button"
@@ -485,10 +668,11 @@ export function ReservationsPage() {
 
                       <div className="reservations-guest-checkout__submit">
                         <button type="submit" className="reservations-cta reservations-cta--book" disabled={submitting}>
-                          {submitting ? 'Processing…' : 'Book now'}
+                          {submitting ? 'Sending request…' : 'Book now'}
                         </button>
                       </div>
                     </div>
+                    )}
 
                     <ReservationsBookingSummary
                       cottage={selectedCottage}

@@ -7,12 +7,14 @@ import { FOOTER_ADMISSION, FOOTER_SUPPORT_HOURS } from '../data/footer';
 import { WhatsAppFab } from '../components/WhatsAppFab';
 import { FooterRootsFlourish } from '../components/FooterRootsFlourish';
 import { isClerkEnabled } from '../config/clerk';
+import { useLegacyGuestSignedIn } from '../hooks/useGuestSignedIn';
 import { mediaUrl } from '../lib/mediaUrl';
 const clerkAuth = isClerkEnabled();
 
 const HEADER_SOLID_AFTER = 80;
 
 export function SiteLayout() {
+  const legacySignedIn = useLegacyGuestSignedIn();
   const [headerSolid, setHeaderSolid] = useState(() => window.location.pathname !== '/');
   const location = useLocation();
   const isHome = location.pathname === '/';
@@ -41,14 +43,24 @@ export function SiteLayout() {
           <div className="site-header__side site-header__side--start hidden md:flex">
             {clerkAuth && (
               <Show when="signed-in">
-                <UserButton
-                  appearance={{
-                    elements: {
-                      avatarBox: 'w-9 h-9 ring-1 ring-sand-200/80',
-                    },
-                  }}
-                />
+                <div className="flex items-center gap-3">
+                  <Link to="/account" className="text-sm text-forest-800 hover:text-forest-950 underline-offset-2 hover:underline">
+                    My stays
+                  </Link>
+                  <UserButton
+                    appearance={{
+                      elements: {
+                        avatarBox: 'w-9 h-9 ring-1 ring-sand-200/80',
+                      },
+                    }}
+                  />
+                </div>
               </Show>
+            )}
+            {!clerkAuth && legacySignedIn && (
+              <Link to="/account" className="text-sm text-forest-800 hover:text-forest-950 underline-offset-2 hover:underline">
+                My stays
+              </Link>
             )}
           </div>
 

@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { Cottage } from '../types';
 import { api } from '../api';
+import { addMyBookingRef } from '../lib/myBookingRefs';
 
 function formatInr(n: number) {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(
@@ -29,6 +31,8 @@ export function BookingPanel({ cottage }: { cottage: Cottage }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [availability, setAvailability] = useState<boolean | null>(null);
+  const [requestSubmitted, setRequestSubmitted] = useState(false);
+  const [requestCode, setRequestCode] = useState('');
 
   const nights = checkIn && checkOut ? nightsBetween(checkIn, checkOut) : 0;
   const total = nights * cottage.pricePerNight;
@@ -68,13 +72,39 @@ export function BookingPanel({ cottage }: { cottage: Cottage }) {
         guests,
         specialRequests: notes,
       });
-      const checkout = await api.createCheckout(booking._id);
-      window.location.href = checkout.url;
+      addMyBookingRef(booking.confirmationCode);
+      setRequestCode(booking.confirmationCode || '');
+      setRequestSubmitted(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Booking failed');
     } finally {
       setLoading(false);
     }
+  }
+
+  if (requestSubmitted) {
+    return (
+      <div className="booking-panel p-4 sm:p-5 md:p-6 lg:sticky lg:top-[calc(var(--site-header-h)+1rem)]">
+        <p className="reservations-guest-checkout__requested-eyebrow">Thank you</p>
+        <h2 className="reservations-guest-checkout__requested-title text-2xl sm:text-3xl">
+          Your booking is requested!
+        </h2>
+        <p className="reservations-guest-checkout__requested-lead text-base">
+          You&apos;ll get an official call right back from the Mashpi team.
+        </p>
+        {requestCode && (
+          <p className="reservations-guest-checkout__requested-ref mt-3">
+            Reference: <span className="font-mono">{requestCode}</span>
+          </p>
+        )}
+        <Link
+          to="/account"
+          className="reservations-cta reservations-cta--book mt-6 inline-block text-center w-full"
+        >
+          View in my account
+        </Link>
+      </div>
+    );
   }
 
   return (
@@ -210,10 +240,10 @@ export function BookingPanel({ cottage }: { cottage: Cottage }) {
       {error && <p className="text-sm text-red-700 mb-4">{error}</p>}
 
       <button type="submit" disabled={loading} className="reservations-cta w-full">
-        {loading ? 'Processing…' : 'Continue to payment'}
+        {loading ? 'Sending request…' : 'Book now'}
       </button>
       <p className="text-xs text-[#666] mt-4 text-center leading-relaxed">
-        Secure checkout via Stripe · Demo mode without API keys
+        Our team will call you to confirm your stay.
       </p>
     </form>
   );

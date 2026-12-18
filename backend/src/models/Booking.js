@@ -33,6 +33,36 @@ const bookingSchema = new mongoose.Schema(
     stripePaymentIntentId: String,
     specialRequests: String,
     confirmationCode: { type: String, unique: true, sparse: true },
+    stay: {
+      checkedInAt: Date,
+      checkedOutAt: Date,
+      checkInChecklist: {
+        towels: { type: Boolean, default: false },
+        roomClean: { type: Boolean, default: false },
+        bathroomClean: { type: Boolean, default: false },
+        freebiesGiven: { type: Boolean, default: false },
+      },
+      checkOutChecklist: {
+        belongingsCleared: { type: Boolean, default: false },
+        cottageInspected: { type: Boolean, default: false },
+        keysReturned: { type: Boolean, default: false },
+        extrasSettled: { type: Boolean, default: false },
+      },
+      orders: [
+        {
+          description: { type: String, required: true },
+          amount: { type: Number, required: true },
+          quantity: { type: Number, default: 1, min: 1 },
+          createdAt: { type: Date, default: Date.now },
+        },
+      ],
+      bill: {
+        generatedAt: Date,
+        roomTotal: Number,
+        ordersTotal: Number,
+        grandTotal: Number,
+      },
+    },
   },
   { timestamps: true }
 );

@@ -587,21 +587,23 @@
     .luxury-rest__copy {
       @apply w-1/2 shrink-0 min-h-0;
       box-sizing: border-box;
-      height: var(--luxury-rest-band-h, auto);
-      max-height: var(--luxury-rest-band-h, none);
+      height: auto;
+      max-height: none;
       @apply !py-8 md:!py-10 lg:!py-12;
     }
 
     .luxury-rest__media {
-      @apply flex w-1/2 min-h-0 flex-col justify-start self-auto overflow-hidden bg-transparent;
+      @apply flex w-1/2 min-h-0 flex-col justify-stretch self-stretch overflow-hidden bg-transparent;
     }
 
     .luxury-rest__video-wrap {
-      @apply h-auto min-h-0 w-full;
+      @apply h-full min-h-0 w-full flex-1;
+      aspect-ratio: auto !important;
     }
 
-    .luxury-rest__video.luxury-rest__video--framed,
-    .site-responsive-video-wrap .site-responsive-video.luxury-rest__video--framed {
+    .luxury-rest__media .site-responsive-video.luxury-rest__video,
+    .luxury-rest__media .luxury-rest__video.luxury-rest__video--framed,
+    .luxury-rest__media .site-responsive-video-wrap .site-responsive-video.luxury-rest__video--framed {
       @apply h-full w-full object-cover object-center;
       transform: translateZ(0);
     }
@@ -647,7 +649,6 @@
 
   .luxury-rest__copy {
     @apply flex flex-col items-center justify-center;
-    @apply !py-28 sm:!py-32 md:!py-36 lg:!py-40;
     min-height: clamp(32rem, 58vh, 46rem);
   }
 
@@ -1174,8 +1175,13 @@
     @apply font-sans text-xl sm:text-2xl md:text-[1.75rem] font-bold text-[#2d2d2d] leading-snug;
   }
 
-  .reservations-room-card__image {
-    @apply w-full h-48 md:h-[11.75rem] lg:h-[12.5rem] object-cover shrink-0 rounded-md;
+  .reservations-room-card__hero-media {
+    @apply relative w-full h-48 md:h-[11.75rem] lg:h-[12.5rem] shrink-0 overflow-hidden rounded-md bg-forest-950;
+  }
+
+  .reservations-room-card__image,
+  .reservations-room-card__video {
+    @apply absolute inset-0 h-full w-full object-cover object-center;
   }
 
   .reservations-room-card__hero-main {
@@ -1257,8 +1263,7 @@
   }
 
   .reservations-room-card__tab-panel {
-    @apply px-4 sm:px-5 py-4 sm:py-5 font-sans text-sm text-[#4a4a4a];
-    background-color: var(--hero-brand-moment-bg);
+    @apply bg-white px-4 sm:px-5 py-4 sm:py-5 font-sans text-sm text-[#4a4a4a];
   }
 
   .reservations-rate-row {
@@ -1291,33 +1296,137 @@
   }
 
   .cottage-detail-content__header .heading-display {
+    @apply text-4xl leading-tight sm:text-5xl md:text-6xl lg:text-7xl;
     color: var(--home-philosophy-bg);
+  }
+
+  .cottage-detail-content__header .site-header-book {
+    @apply px-4 py-2 text-sm sm:px-9 sm:py-3 sm:text-lg md:text-xl;
   }
 
   .cottage-detail-content__prose {
     @apply text-sm text-forest-700 leading-relaxed;
   }
 
-  .cottage-detail-content__intro .reservations-rate-row__heading {
-    @apply text-xl sm:text-2xl md:text-[1.75rem];
+  .cottage-detail-content .reservations-rate-row__heading {
+    @apply text-2xl sm:text-3xl md:text-4xl font-bold leading-snug;
+    color: var(--site-cta-burgundy);
   }
 
   .cottage-detail-content__intro .cottage-detail-content__prose {
     @apply text-base sm:text-lg md:text-xl leading-relaxed;
   }
 
-  .cottage-detail-content__amenities {
-    @apply border p-4 sm:p-5 md:p-6;
+  .cottage-detail-content__cta {
+    @apply flex justify-center pt-2 sm:pt-4;
+  }
+
+  .cottage-detail-content__gallery {
+    @apply mt-8 sm:mt-10 md:mt-12;
+  }
+
+  .cottage-detail-slideshow__frame {
+    @apply relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-forest-950 sm:aspect-[16/10];
+  }
+
+  .cottage-detail-slideshow__image,
+  .cottage-detail-slideshow__video {
+    @apply absolute inset-0 h-full w-full object-cover object-center;
+  }
+
+  .cottage-detail-slideshow--caption-overlay .cottage-detail-slideshow__frame::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 z-[1];
+    background: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.08),
+      rgb(0 0 0 / 0.28) 45%,
+      rgb(0 0 0 / 0.08)
+    );
+  }
+
+  .cottage-detail-slideshow__caption--overlay {
+    @apply absolute inset-0 z-[2] m-0 flex items-center justify-center gap-2.5 pointer-events-none text-center font-sans text-xl font-semibold sm:text-2xl md:text-3xl;
+    color: var(--hero-brand-moment-bg);
+    text-shadow:
+      0 1px 3px rgb(0 0 0 / 0.55),
+      0 0 28px rgb(0 0 0 / 0.35);
+  }
+
+  .cottage-detail-slideshow__nav {
+    @apply z-[3] absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border text-xl font-light leading-none shadow-md transition;
     background-color: var(--hero-brand-moment-bg);
-    border-color: #c4bea8;
+    border-color: color-mix(in srgb, var(--site-cta-burgundy) 28%, #c4bea8);
+    color: var(--site-cta-burgundy);
+    --tw-ring-offset-color: transparent;
   }
 
-  .cottage-detail-content__amenities .reservations-rate-row__heading {
-    @apply text-xl sm:text-2xl md:text-[1.75rem];
+  .cottage-detail-slideshow__nav:hover {
+    background-color: color-mix(in srgb, var(--hero-brand-moment-bg) 82%, #e8e2c8);
+    border-color: var(--site-cta-burgundy);
+    color: #52100b;
   }
 
-  .cottage-detail-content__amenities ul {
-    @apply text-base sm:text-lg gap-3;
+  .cottage-detail-slideshow__nav--prev {
+    @apply left-2;
+  }
+
+  .cottage-detail-slideshow__nav--next {
+    @apply right-2;
+  }
+
+  .cottage-detail-slideshow__fullscreen {
+    @apply absolute right-2 top-2 z-[4] flex h-9 w-9 items-center justify-center rounded-full border text-sm shadow-md transition;
+    background-color: var(--hero-brand-moment-bg);
+    border-color: color-mix(in srgb, var(--site-cta-burgundy) 28%, #c4bea8);
+    color: var(--site-cta-burgundy);
+  }
+
+  .cottage-detail-slideshow__fullscreen:hover {
+    background-color: color-mix(in srgb, var(--hero-brand-moment-bg) 82%, #e8e2c8);
+    border-color: var(--site-cta-burgundy);
+    color: #52100b;
+  }
+
+  .image-lightbox {
+    @apply fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-8;
+  }
+
+  .image-lightbox__backdrop {
+    @apply absolute inset-0 border-0;
+    background-color: rgb(0 0 0 / 0.88);
+  }
+
+  .image-lightbox__content {
+    @apply relative z-[1] flex max-h-full w-full max-w-6xl items-center justify-center;
+  }
+
+  .image-lightbox__image {
+    @apply max-h-[min(92vh,52rem)] w-auto max-w-full object-contain;
+  }
+
+  .image-lightbox__dismiss {
+    @apply fixed right-4 top-4 z-[201] flex h-11 w-11 items-center justify-center rounded-full border text-2xl leading-none shadow-md transition sm:right-6 sm:top-6;
+    background-color: var(--hero-brand-moment-bg);
+    border-color: color-mix(in srgb, var(--site-cta-burgundy) 28%, #c4bea8);
+    color: var(--site-cta-burgundy);
+  }
+
+  .image-lightbox__dismiss:hover {
+    border-color: var(--site-cta-burgundy);
+    color: #52100b;
+  }
+
+  .cottage-detail-slideshow__caption {
+    @apply m-0 mt-4 flex items-center justify-center gap-2 text-center text-2xl font-semibold text-forest-800 sm:text-3xl md:text-4xl;
+  }
+
+  .cottage-detail-content .cottage-detail-slideshow__caption {
+    color: var(--home-philosophy-bg);
+  }
+
+  .cottage-detail-slideshow__counter {
+    @apply mt-2 text-center text-xs tabular-nums text-forest-500;
   }
 
   .cottage-detail-hero {
@@ -1376,6 +1485,26 @@
 
   .reservations-guest-checkout__submit {
     @apply pt-2 space-y-5;
+  }
+
+  .reservations-guest-checkout__requested {
+    @apply lg:col-span-1 max-w-xl py-4 pr-4;
+  }
+
+  .reservations-guest-checkout__requested-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-forest-600 mb-2;
+  }
+
+  .reservations-guest-checkout__requested-title {
+    @apply font-display text-3xl sm:text-4xl text-forest-950 leading-tight mb-3;
+  }
+
+  .reservations-guest-checkout__requested-lead {
+    @apply text-base sm:text-lg text-forest-700 leading-relaxed;
+  }
+
+  .reservations-guest-checkout__requested-ref {
+    @apply mt-4 text-sm text-forest-600;
   }
 
   .reservations-cta.reservations-cta--book {
@@ -1486,12 +1615,17 @@
   }
 
   .reservations-room-photos__nav {
-    @apply absolute top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center text-2xl leading-none text-white transition;
-    background-color: rgb(0 0 0 / 0.45);
+    @apply absolute top-1/2 z-[3] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border text-xl font-light leading-none shadow-md transition;
+    background-color: var(--hero-brand-moment-bg);
+    border-color: color-mix(in srgb, var(--site-cta-burgundy) 28%, #c4bea8);
+    color: var(--site-cta-burgundy);
+    --tw-ring-offset-color: transparent;
   }
 
   .reservations-room-photos__nav:hover {
-    background-color: rgb(0 0 0 / 0.62);
+    background-color: color-mix(in srgb, var(--hero-brand-moment-bg) 82%, #e8e2c8);
+    border-color: var(--site-cta-burgundy);
+    color: #52100b;
   }
 
   .reservations-room-photos__nav--prev {
@@ -1756,8 +1890,8 @@
   }
 
   .site-footer__roots-flourish {
-    @apply shrink-0 hidden sm:block;
-    width: clamp(3.25rem, 9vw, 6.25rem);
+    @apply shrink-0 block;
+    width: clamp(2.5rem, 10vw, 6.25rem);
     height: auto;
     opacity: 0.5;
   }
@@ -2069,5 +2203,23 @@
   }
   94% {
     opacity: 0;
+  }
+}
+
+@media print {
+  aside,
+  header {
+    display: none !important;
+  }
+
+  .admin-booking-manage > p,
+  .admin-booking-manage > div:first-child,
+  .admin-booking-manage > section:not(#admin-booking-bill) {
+    display: none !important;
+  }
+
+  #admin-booking-bill {
+    border: none !important;
+    padding: 0 !important;
   }
 }

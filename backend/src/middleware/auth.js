@@ -29,3 +29,13 @@ export function requireAdmin(req, res, next) {
   }
   next();
 }
+
+export function requireGuest(req, res, next) {
+  if (process.env.ADMIN_SKIP_AUTH === 'true') {
+    return res.status(403).json({ message: 'Guest sign-in required' });
+  }
+  if (req.user?.role !== 'guest') {
+    return res.status(403).json({ message: 'Guest account required' });
+  }
+  next();
+}

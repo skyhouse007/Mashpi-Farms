@@ -21,7 +21,7 @@ router.get('/:slug/availability', async (req, res) => {
 
   const bookings = await Booking.find({
     cottage: cottage._id,
-    status: { $in: ['pending', 'confirmed'] },
+    status: 'confirmed',
     checkOutDate: { $gt: new Date(from) },
     checkInDate: { $lt: new Date(to) },
   }).select('checkInDate checkOutDate status');

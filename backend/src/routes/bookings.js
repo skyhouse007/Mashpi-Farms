@@ -43,12 +43,12 @@ router.post(
         return res.status(400).json({ message: `Maximum ${cottage.maxGuests} guests` });
       }
 
-      const conflicts = await Booking.find({
+      const confirmedStays = await Booking.find({
         cottage: cottage._id,
-        status: { $in: ['pending', 'confirmed'] },
+        status: 'confirmed',
       });
 
-      const hasConflict = conflicts.some((b) =>
+      const hasConflict = confirmedStays.some((b) =>
         datesOverlap(checkInDate, checkOutDate, b.checkInDate, b.checkOutDate)
       );
       if (hasConflict) {
@@ -60,7 +60,7 @@ router.post(
       const booking = await Booking.create({
         cottage: cottage._id,
         guestName,
-        guestEmail,
+        guestEmail: String(guestEmail).trim().toLowerCase(),
         guestPhone,
         checkInDate,
         checkOutDate,
@@ -71,6 +71,8 @@ router.post(
         pricePerNight: cottage.pricePerNight,
         totalAmount,
         specialRequests,
+        status: 'pending',
+        paymentStatus: 'unpaid',
         confirmationCode: generateConfirmationCode(),
       });
 

@@ -1,12 +1,33 @@
 import { getApiBaseUrl } from './config/apiBase';
 
+function messageFromApiBody(data: Record<string, unknown>, fallback: string): string {
+  if (typeof data.message === 'string' && data.message.trim()) return data.message;
+  const errors = data.errors;
+  if (Array.isArray(errors) && errors.length > 0) {
+    return errors
+      .map((entry) => {
+        if (!entry || typeof entry !== 'object') return fallback;
+        const row = entry as { path?: string; msg?: string };
+        const field = row.path || 'field';
+        const msg = row.msg || 'invalid';
+        return `${field}: ${msg}`;
+      })
+      .join('. ');
+  }
+  return fallback;
+}
+
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const API = getApiBaseUrl();
+  const { headers: optionHeaders, ...rest } = options ?? {};
   let res: Response;
   try {
     res = await fetch(`${API}${path}`, {
-      headers: { 'Content-Type': 'application/json', ...options?.headers },
-      ...options,
+      ...rest,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(optionHeaders as Record<string, string> | undefined),
+      },
     });
   } catch {
     const local = typeof window !== 'undefined' && window.location.hostname === 'localhost';
@@ -16,8 +37,8 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
         : 'Cannot reach the Mashpi API. Check VITE_API_URL on your host and CLIENT_URL on Render includes this site.'
     );
   }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || res.statusText);
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!res.ok) throw new Error(messageFromApiBody(data, res.statusText || 'Request failed'));
   return data as T;
 }
 
@@ -50,9 +71,15 @@ export const api = {
     ),
   directionsToFarmUrl: (placeId: string) =>
     request<{ url: string }>(`/places/directions-to-farm?placeId=${encodeURIComponent(placeId)}`),
-  createBooking: (body: Record<string, unknown>) =>
-    request<import('./types').Booking>('/bookings', { method: 'POST', body: JSON.stringify(body) }),
+  createBooking: (body: Record<string, unknown>, guestToken?: string | null) =>
+    request<import('./types').Booking>('/bookings', {
+      method: 'POST',
+      headers: guestToken ? authHeaders(guestToken) : {},
+      body: JSON.stringify(body),
+    }),
   getBooking: (code: string) => request<import('./types').Booking>(`/bookings/${code}`),
+  myBookings: (guestToken: string | null) =>
+    request<import('./types').Booking[]>('/auth/my-bookings', { headers: authHeaders(guestToken) }),
   createCheckout: (bookingId: string) =>
     request<{ url: string; demoMode?: boolean }>('/payments/create-checkout-session', {
       method: 'POST',
@@ -81,6 +108,25 @@ export const api = {
     request<import('./types').AdminStats>('/admin/stats', { headers: authHeaders(token) }),
   adminBookings: (token: string | null) =>
     request<import('./types').Booking[]>('/admin/bookings', { headers: authHeaders(token) }),
+  adminGetBooking: (token: string | null, id: string) =>
+    request<import('./types').Booking>(`/admin/bookings/${id}`, { headers: authHeaders(token) }),
+  adminUpdateBookingStay: (
+    token: string | null,
+    id: string,
+    body: {
+      action?: 'check_in' | 'add_order' | 'remove_order' | 'generate_bill' | 'check_out';
+      checkInChecklist?: Partial<import('./types').BookingStayChecklist>;
+      checkOutChecklist?: Partial<import('./types').BookingStayChecklist>;
+      order?: { description: string; amount: number; quantity?: number };
+      orderIndex?: number;
+      paymentStatus?: string;
+    }
+  ) =>
+    request<import('./types').Booking>(`/admin/bookings/${id}/stay`, {
+      method: 'PATCH',
+      headers: authHeaders(token),
+      body: JSON.stringify(body),
+    }),
   adminCottages: (token: string | null) =>
     request<import('./types').Cottage[]>('/admin/cottages', { headers: authHeaders(token) }),
   updateCottage: (token: string | null, id: string, body: Partial<import('./types').Cottage>) =>
@@ -129,6 +175,11 @@ export const api = {
       method: 'PATCH',
       headers: authHeaders(token),
       body: JSON.stringify(body),
+    }),
+  adminDeleteBooking: (token: string | null, id: string) =>
+    request<{ message: string; id: string }>(`/admin/bookings/${id}`, {
+      method: 'DELETE',
+      headers: authHeaders(token),
     }),
   adminUploadStatus: (token: string | null) =>
     request<{ imageKit: boolean; maxFileBytes: number }>('/admin/upload/status', {

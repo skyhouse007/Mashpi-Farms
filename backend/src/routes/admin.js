@@ -5,6 +5,7 @@ import Farm from '../models/Farm.js';
 import Booking from '../models/Booking.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { nightsBetween, datesOverlap, generateConfirmationCode } from '../utils/booking.js';
+import { allChecklistDone, buildBill, defaultStay } from '../utils/stayBill.js';
 import { isImageKitConfigured, uploadDataUrl } from '../services/imagekit.js';
 
 const router = Router();
@@ -43,12 +44,138 @@ router.patch('/bookings/:id', async (req, res) => {
   for (const key of allowed) {
     if (req.body[key] !== undefined) updates[key] = req.body[key];
   }
+
+  const existing = await Booking.findById(req.params.id);
+  if (!existing) return res.status(404).json({ message: 'Not found' });
+
+  if (updates.status === 'confirmed') {
+    const conflicts = await Booking.find({
+      _id: { $ne: existing._id },
+      cottage: existing.cottage,
+      status: 'confirmed',
+    });
+    const hasConflict = conflicts.some((b) =>
+      datesOverlap(existing.checkInDate, existing.checkOutDate, b.checkInDate, b.checkOutDate)
+    );
+    if (hasConflict) {
+      return res.status(409).json({ message: 'These dates overlap another confirmed stay' });
+    }
+  }
+
   const booking = await Booking.findByIdAndUpdate(req.params.id, updates, { new: true }).populate(
     'cottage',
     'name slug'
   );
-  if (!booking) return res.status(404).json({ message: 'Not found' });
   res.json(booking);
+});
+
+router.delete('/bookings/:id', async (req, res) => {
+  const booking = await Booking.findByIdAndDelete(req.params.id);
+  if (!booking) return res.status(404).json({ message: 'Booking not found' });
+  res.json({ message: 'Booking deleted', id: booking._id });
+});
+
+router.get('/bookings/:id', async (req, res) => {
+  const booking = await Booking.findById(req.params.id).populate('cottage', 'name slug pricePerNight');
+  if (!booking) return res.status(404).json({ message: 'Booking not found' });
+  res.json(booking);
+});
+
+router.patch('/bookings/:id/stay', async (req, res, next) => {
+  try {
+    const booking = await Booking.findById(req.params.id);
+    if (!booking) return res.status(404).json({ message: 'Booking not found' });
+
+    if (!booking.stay) booking.stay = defaultStay();
+
+    const { action, checkInChecklist, checkOutChecklist, order, orderIndex, paymentStatus } = req.body;
+
+    if (checkInChecklist && typeof checkInChecklist === 'object') {
+      booking.stay.checkInChecklist = {
+        ...booking.stay.checkInChecklist.toObject?.() ?? booking.stay.checkInChecklist,
+        ...checkInChecklist,
+      };
+      booking.markModified('stay.checkInChecklist');
+    }
+
+    if (checkOutChecklist && typeof checkOutChecklist === 'object') {
+      booking.stay.checkOutChecklist = {
+        ...booking.stay.checkOutChecklist.toObject?.() ?? booking.stay.checkOutChecklist,
+        ...checkOutChecklist,
+      };
+      booking.markModified('stay.checkOutChecklist');
+    }
+
+    if (action === 'check_in') {
+      if (booking.status === 'cancelled') {
+        return res.status(400).json({ message: 'Cannot check in a cancelled booking' });
+      }
+      booking.stay.checkedInAt = booking.stay.checkedInAt || new Date();
+      if (booking.status === 'pending' || booking.status === 'confirmed') {
+        booking.status = 'confirmed';
+      }
+      booking.markModified('stay');
+    }
+
+    if (action === 'add_order') {
+      if (!order?.description?.trim()) {
+        return res.status(400).json({ message: 'Order description is required' });
+      }
+      const amount = Number(order.amount);
+      if (!Number.isFinite(amount) || amount < 0) {
+        return res.status(400).json({ message: 'Order amount must be zero or positive' });
+      }
+      const quantity = Math.max(1, parseInt(order.quantity || 1, 10));
+      booking.stay.orders.push({
+        description: String(order.description).trim(),
+        amount,
+        quantity,
+        createdAt: new Date(),
+      });
+      booking.markModified('stay.orders');
+    }
+
+    if (action === 'remove_order') {
+      const idx = parseInt(orderIndex, 10);
+      if (!Number.isFinite(idx) || idx < 0 || idx >= booking.stay.orders.length) {
+        return res.status(400).json({ message: 'Invalid order index' });
+      }
+      booking.stay.orders.splice(idx, 1);
+      booking.markModified('stay.orders');
+    }
+
+    if (action === 'generate_bill') {
+      booking.stay.bill = buildBill(booking);
+      booking.markModified('stay.bill');
+    }
+
+    if (action === 'check_out') {
+      if (!booking.stay.checkedInAt) {
+        return res.status(400).json({ message: 'Record check-in before completing check-out' });
+      }
+      if (!allChecklistDone(booking.stay.checkOutChecklist)) {
+        return res.status(400).json({ message: 'Complete the check-out checklist first' });
+      }
+      booking.stay.checkedOutAt = new Date();
+      booking.stay.bill = booking.stay.bill?.generatedAt ? booking.stay.bill : buildBill(booking);
+      booking.status = 'completed';
+      booking.markModified('stay');
+    }
+
+    if (paymentStatus !== undefined) {
+      const allowed = ['unpaid', 'processing', 'paid', 'refunded', 'failed'];
+      if (!allowed.includes(paymentStatus)) {
+        return res.status(400).json({ message: 'Invalid payment status' });
+      }
+      booking.paymentStatus = paymentStatus;
+    }
+
+    await booking.save();
+    await booking.populate('cottage', 'name slug pricePerNight');
+    res.json(booking);
+  } catch (e) {
+    next(e);
+  }
 });
 
 router.get('/cottages', async (_req, res) => {
@@ -83,7 +210,13 @@ router.post(
   async (req, res, next) => {
     try {
       const errors = validationResult(req);
-      if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+      if (!errors.isEmpty()) {
+        const arr = errors.array();
+        return res.status(400).json({
+          message: arr.map((e) => `${e.path}: ${e.msg}`).join('. '),
+          errors: arr,
+        });
+      }
 
       const {
         cottageId,

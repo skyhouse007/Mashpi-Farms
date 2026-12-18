@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { getToken } from '../../auth';
 import { api } from '../../api';
 import type { Booking, Cottage } from '../../types';
@@ -23,8 +24,19 @@ function formatStayRange(checkIn: string, checkOut: string) {
 function defaultRange() {
   const from = new Date();
   const to = new Date();
-  to.setMonth(to.getMonth() + 4);
+  to.setMonth(to.getMonth() + 12);
   return { from: isoDate(from), to: isoDate(to) };
+}
+
+function mergeBookingsRange(
+  prev: { from: string; to: string },
+  checkIn: string,
+  checkOut: string
+): { from: string; to: string } {
+  let { from, to } = prev;
+  if (checkIn && checkIn < from) from = checkIn;
+  if (checkOut && checkOut > to) to = checkOut;
+  return from === prev.from && to === prev.to ? prev : { from, to };
 }
 
 function startOfMonth(d: Date) {
@@ -170,7 +182,7 @@ export function AdminCottagesPage() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
-  const range = useMemo(() => defaultRange(), []);
+  const [bookingsRange, setBookingsRange] = useState(defaultRange);
 
   const [reserveCheckIn, setReserveCheckIn] = useState('');
   const [reserveCheckOut, setReserveCheckOut] = useState('');
@@ -184,6 +196,7 @@ export function AdminCottagesPage() {
   const [reserveIdDocument, setReserveIdDocument] = useState('');
   const [reserveIdDocumentName, setReserveIdDocumentName] = useState('');
   const [reserveIdUploading, setReserveIdUploading] = useState(false);
+  const [imageKitUploadReady, setImageKitUploadReady] = useState<boolean | null>(null);
   const [heroUploading, setHeroUploading] = useState(false);
   const [checkingAvail, setCheckingAvail] = useState(false);
   const [slotAvailable, setSlotAvailable] = useState<boolean | null>(null);
@@ -252,7 +265,7 @@ export function AdminCottagesPage() {
     setLoadingBookings(true);
     setError('');
     try {
-      const list = await api.adminCottageBookings(token, cottageId, range.from, range.to);
+      const list = await api.adminCottageBookings(token, cottageId, bookingsRange.from, bookingsRange.to);
       setBookings(list);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not load bookings');
@@ -260,7 +273,7 @@ export function AdminCottagesPage() {
     } finally {
       setLoadingBookings(false);
     }
-  }, [token, range.from, range.to]);
+  }, [token, bookingsRange.from, bookingsRange.to]);
 
   useEffect(() => {
     if (!selectedId || !canManageBookings) {
@@ -269,6 +282,25 @@ export function AdminCottagesPage() {
     }
     loadBookings(selectedId);
   }, [selectedId, loadBookings, canManageBookings]);
+
+  useEffect(() => {
+    if (!canManageBookings) {
+      setImageKitUploadReady(null);
+      return;
+    }
+    let cancelled = false;
+    api
+      .adminUploadStatus(token)
+      .then((status) => {
+        if (!cancelled) setImageKitUploadReady(status.imageKit);
+      })
+      .catch(() => {
+        if (!cancelled) setImageKitUploadReady(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [token, canManageBookings]);
 
   useEffect(() => {
     setCalendarMonth(startOfMonth(new Date()));
@@ -326,7 +358,18 @@ export function AdminCottagesPage() {
       e.target.value = '';
       return;
     }
-    if (!canManageBookings) return;
+    if (!canManageBookings) {
+      setError('Connect the admin API before uploading guest IDs.');
+      e.target.value = '';
+      return;
+    }
+    if (imageKitUploadReady === false) {
+      setError(
+        'ImageKit is not configured on the API. Set IMAGEKIT_PRIVATE_KEY and IMAGEKIT_URL_ENDPOINT on the backend host, then restart.'
+      );
+      e.target.value = '';
+      return;
+    }
     setReserveIdUploading(true);
     setError('');
     try {
@@ -368,10 +411,13 @@ export function AdminCottagesPage() {
   async function createReservation(e: React.FormEvent) {
     e.preventDefault();
     if (!selected) return;
+    if (creating || reserveIdUploading) return;
     setCreating(true);
     setError('');
+    const savedCheckIn = reserveCheckIn;
+    const savedCheckOut = reserveCheckOut;
     try {
-      await api.adminCreateBooking(token, {
+      const booking = await api.adminCreateBooking(token, {
         cottageId: selected._id,
         guestName: reserveName.trim(),
         guestEmail: reserveEmail.trim(),
@@ -386,7 +432,11 @@ export function AdminCottagesPage() {
         status: 'confirmed',
         paymentStatus: reservePaid ? 'paid' : 'unpaid',
       });
-      setMessage(`Reserved ${selected.name} for ${formatStayRange(reserveCheckIn, reserveCheckOut)}.`);
+      const nextRange = mergeBookingsRange(bookingsRange, savedCheckIn, savedCheckOut);
+      setBookingsRange(nextRange);
+      setMessage(
+        `Reservation saved (${booking.confirmationCode}) — ${selected.name}, ${formatStayRange(savedCheckIn, savedCheckOut)}.`
+      );
       setReserveCheckIn('');
       setReserveCheckOut('');
       setReserveName('');
@@ -396,8 +446,12 @@ export function AdminCottagesPage() {
       setReserveIdDocument('');
       setReserveIdDocumentName('');
       setReserveNotes('');
+      setReservePaid(false);
       setSlotAvailable(null);
-      await loadBookings(selected._id);
+      setBookingToolView('calendar');
+      setCalendarMonth(startOfMonth(new Date(savedCheckIn)));
+      const list = await api.adminCottageBookings(token, selected._id, nextRange.from, nextRange.to);
+      setBookings(list);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not create booking');
     } finally {
@@ -413,7 +467,14 @@ export function AdminCottagesPage() {
         dates show as unavailable on the website.
       </p>
 
-      {message && <p className="text-sm text-forest-700 mb-3">{message}</p>}
+      {message && (
+        <p className="text-sm text-forest-700 mb-3">
+          {message}{' '}
+          <Link to="/admin/bookings" className="font-medium underline text-forest-900">
+            Open Bookings
+          </Link>
+        </p>
+      )}
       {loadHint && <p className="text-sm text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2 mb-3">{loadHint}</p>}
       {error && <p className="text-sm text-red-700 mb-3">{error}</p>}
 
@@ -468,7 +529,7 @@ export function AdminCottagesPage() {
               <h2 className="font-display text-2xl text-forest-950">{cottageDisplayName(selected)}</h2>
               <p className="text-sm text-forest-600 mt-1">
                 Showing confirmed and pending stays through{' '}
-                {new Date(range.to).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}.
+                {new Date(bookingsRange.to).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}.
               </p>
               <nav className="mt-4 flex flex-wrap gap-2" aria-label="Cottage booking tools">
                 <button
@@ -582,7 +643,7 @@ export function AdminCottagesPage() {
                   )}
                   {!checkingAvail && slotAvailable === false && (
                     <span className="admin-reservation-panel__avail--bad">
-                      Not available — overlaps an existing booking.
+                      Overlaps an existing stay — confirm only if you intend to replace or adjust dates elsewhere.
                     </span>
                   )}
                 </p>
@@ -640,6 +701,11 @@ export function AdminCottagesPage() {
                 value={reserveGuestId}
                 onChange={(e) => setReserveGuestId(e.target.value)}
               />
+              {imageKitUploadReady === false && (
+                <p className="text-sm text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2">
+                  ID uploads need ImageKit on the API (`IMAGEKIT_PRIVATE_KEY`, `IMAGEKIT_URL_ENDPOINT`).
+                </p>
+              )}
               <label className="admin-reservation-panel__file-label">
                 <span
                   className={
@@ -649,7 +715,7 @@ export function AdminCottagesPage() {
                   }
                 >
                   {reserveIdUploading
-                    ? 'Uploading…'
+                    ? 'Uploading to ImageKit…'
                     : reserveIdDocumentName || 'Upload customer ID (photo or PDF)'}
                 </span>
                 <input
@@ -657,9 +723,14 @@ export function AdminCottagesPage() {
                   accept="image/jpeg,image/png,image/webp,application/pdf"
                   className="admin-reservation-panel__file-input"
                   onChange={onGuestIdFileChange}
-                  disabled={reserveIdUploading}
+                  disabled={reserveIdUploading || imageKitUploadReady === false}
                 />
               </label>
+              {reserveIdDocument && reserveIdDocumentName && !reserveIdUploading && (
+                <p className="text-xs text-forest-600">
+                  Saved on ImageKit — will attach when you confirm the reservation.
+                </p>
+              )}
               {reserveIdDocumentName && (
                 <button
                   type="button"
@@ -678,8 +749,9 @@ export function AdminCottagesPage() {
               </label>
               <button
                 type="submit"
-                className="admin-reservation-panel__submit"
-                disabled={creating || reserveIdUploading || slotAvailable === false}
+                className="admin-reservation-panel__submit relative z-10"
+                disabled={creating || reserveIdUploading}
+                aria-disabled={creating || reserveIdUploading}
               >
                 {creating ? 'Saving…' : 'Confirm reservation'}
               </button>

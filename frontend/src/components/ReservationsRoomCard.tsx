@@ -1,9 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Cottage } from '../types';
-import { COTTAGE_AMENITIES, cottageDisplayName, cottageProseText } from '../data/cottagesFallback';
+import {
+  cottageAmenitySlides,
+  cottageDisplayName,
+  cottageHeroVideoPath,
+  cottageProseText,
+} from '../data/cottagesFallback';
+import { CottageDetailSlideshow } from './CottageDetailSlideshow';
+import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 import { ReservationsCancellationPolicy } from './ReservationsCancellationPolicy';
-import { mediaUrl } from '../lib/mediaUrl';
 
 type Tab = 'rates' | 'amenities' | 'photos';
 
@@ -97,18 +103,34 @@ export function ReservationsRoomCard({
   onBook: (slug: string) => void;
 }) {
   const [tab, setTab] = useState<Tab>('rates');
-  const amenities = cottage.amenities?.length ? cottage.amenities : [...COTTAGE_AMENITIES];
-  const photos = (cottage.gallery?.length ? cottage.gallery : cottage.heroImage ? [cottage.heroImage] : []).map(
-    (src) => mediaUrl(src),
-  );
+  const amenitySlides = useMemo(() => cottageAmenitySlides(cottage), [cottage]);
+  const photoSlides = useMemo(() => {
+    const paths = cottage.gallery?.length
+      ? cottage.gallery
+      : cottage.heroImage
+        ? [cottage.heroImage]
+        : [];
+    return paths.map((src, index) => ({
+      src,
+      alt: index === 0 ? `${cottage.name} at Mashpi Farms` : '',
+    }));
+  }, [cottage]);
   const description = cottage.longDescription || cottage.description || '';
 
   return (
     <article className={`reservations-room-card ${selected ? 'reservations-room-card--selected' : ''}`}>
       <div className="reservations-room-card__hero">
-        {cottage.heroImage && (
-          <img src={mediaUrl(cottage.heroImage)} alt="" className="reservations-room-card__image" />
-        )}
+        <div className="reservations-room-card__hero-media">
+          <OptimizedBackgroundVideo
+            videoPath={cottageHeroVideoPath(cottage.slug)}
+            videoClassName="reservations-room-card__video"
+            ariaLabel={`${cottageDisplayName(cottage)} at Mashpi Farms`}
+            loadRootMargin="200px 0px"
+            pauseWhenOffscreen
+            maxWidth={960}
+            quality={42}
+          />
+        </div>
         <div className="reservations-room-card__hero-main">
           <h2 className="reservations-room-card__title">{cottageDisplayName(cottage)}</h2>
           <div className="reservations-room-card__meta">
@@ -189,71 +211,20 @@ export function ReservationsRoomCard({
         )}
 
         {tab === 'amenities' && (
-          <ul className="grid sm:grid-cols-2 gap-2 text-sm text-forest-700">
-            {amenities.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span className="text-gold-500" aria-hidden>✓</span>
-                {item}
-              </li>
-            ))}
-          </ul>
+          <CottageDetailSlideshow
+            slides={amenitySlides}
+            ariaLabel={`${cottage.name} amenities`}
+            captionPlacement="below"
+          />
         )}
 
-        {tab === 'photos' && <CottagePhotosOneByOne photos={photos} />}
+        {tab === 'photos' &&
+          (photoSlides.length ? (
+            <CottageDetailSlideshow slides={photoSlides} ariaLabel={`${cottage.name} photos`} />
+          ) : (
+            <p className="text-sm text-forest-500 m-0">No photos available.</p>
+          ))}
       </div>
     </article>
-  );
-}
-
-function CottagePhotosOneByOne({ photos }: { photos: string[] }) {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    setIndex(0);
-  }, [photos]);
-
-  if (!photos.length) {
-    return <p className="text-sm text-forest-500">No photos available.</p>;
-  }
-
-  const last = photos.length - 1;
-
-  return (
-    <div className="reservations-room-photos">
-      <div className="reservations-room-photos__frame">
-        <img
-          src={photos[index]}
-          alt=""
-          className="reservations-room-photos__image"
-          loading="lazy"
-          decoding="async"
-        />
-        {photos.length > 1 && (
-          <>
-            <button
-              type="button"
-              className="reservations-room-photos__nav reservations-room-photos__nav--prev"
-              onClick={() => setIndex((i) => (i <= 0 ? last : i - 1))}
-              aria-label="Previous photo"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              className="reservations-room-photos__nav reservations-room-photos__nav--next"
-              onClick={() => setIndex((i) => (i >= last ? 0 : i + 1))}
-              aria-label="Next photo"
-            >
-              ›
-            </button>
-          </>
-        )}
-      </div>
-      {photos.length > 1 && (
-        <p className="reservations-room-photos__counter" aria-live="polite">
-          {index + 1} / {photos.length}
-        </p>
-      )}
-    </div>
   );
 }

@@ -1,14 +1,70 @@
 import type { Cottage } from '../types';
-import { mediaUrl } from '../lib/mediaUrl';
 
 /** Shared amenities listed on every cottage detail page. */
 export const COTTAGE_AMENITIES = [
-  'Swing',
-  'Pool access',
-  'Breakfast included',
+  'Farm animal tour',
+  'Swimming pool',
+  '5 acres farm tour',
   'Walking trails',
-  'Board games',
+  'Bonfire',
 ] as const;
+
+/** Old API/seed labels → current amenity copy. */
+const AMENITY_LABEL_ALIASES: Record<string, (typeof COTTAGE_AMENITIES)[number]> = {
+  Swing: 'Farm animal tour',
+  'Pool access': 'Swimming pool',
+  'Breakfast included': '5 acres farm tour',
+  'Board games': 'Bonfire',
+};
+
+export function normalizeCottageAmenities(amenities?: string[]): (typeof COTTAGE_AMENITIES)[number][] {
+  const source = amenities?.length ? amenities : [...COTTAGE_AMENITIES];
+  return source.map((item) => AMENITY_LABEL_ALIASES[item] ?? (item as (typeof COTTAGE_AMENITIES)[number]));
+}
+
+/** Mauna (lake-house) interior gallery — local public assets. */
+export const MAUNA_COTTAGE_GALLERY = [
+  '/images/cottages/mauna/mauna-01.jpg',
+  '/images/cottages/mauna/mauna-02.jpg',
+  '/images/cottages/mauna/mauna-03.jpg',
+  '/images/cottages/mauna/mauna-04.jpg',
+  '/images/cottages/mauna/mauna-05.jpg',
+  '/images/cottages/mauna/mauna-06.jpg',
+  '/images/cottages/mauna/mauna-07.jpg',
+  '/images/cottages/mauna/mauna-08.jpg',
+  '/images/cottages/mauna/mauna-09.jpg',
+] as const;
+
+/** Tejasvi (canopy-villa) interior gallery — local public assets. */
+export const TEJASVI_COTTAGE_GALLERY = [
+  '/images/cottages/tejasvi/tejasvi-01.jpg',
+  '/images/cottages/tejasvi/tejasvi-02.jpg',
+] as const;
+
+export function normalizeCottage<T extends { slug?: string; amenities?: string[]; heroImage?: string; gallery?: string[] }>(
+  cottage: T,
+): T {
+  const amenities = normalizeCottageAmenities(cottage.amenities);
+  if (cottage.slug === 'lake-house') {
+    const gallery = [...MAUNA_COTTAGE_GALLERY];
+    return {
+      ...cottage,
+      amenities,
+      heroImage: gallery[0],
+      gallery,
+    };
+  }
+  if (cottage.slug === 'canopy-villa') {
+    const gallery = [...TEJASVI_COTTAGE_GALLERY];
+    return {
+      ...cottage,
+      amenities,
+      heroImage: gallery[0],
+      gallery,
+    };
+  }
+  return { ...cottage, amenities };
+}
 
 const KANNADA_BY_NAME: Record<string, string> = {
   Mauna: 'ಮೌನ',
@@ -30,16 +86,38 @@ export function cottageProseText(text: string) {
     .join(' ');
 }
 
-/** Hero image first, then gallery — no duplicate URLs. */
-export function cottagePhotoUrls(cottage: { heroImage?: string; gallery?: string[] }) {
+/** Hero image first, then gallery — storage paths (use SiteImage / mediaUrl at render time). */
+export function cottageGalleryPaths(cottage: { heroImage?: string; gallery?: string[] }) {
   const seen = new Set<string>();
-  const urls: string[] = [];
+  const paths: string[] = [];
   for (const src of [cottage.heroImage, ...(cottage.gallery ?? [])]) {
     if (!src || seen.has(src)) continue;
     seen.add(src);
-    urls.push(mediaUrl(src));
+    paths.push(src);
   }
-  return urls;
+  return paths;
+}
+
+/** @deprecated Use cottageGalleryPaths — kept for imports that expected this name. */
+export const cottagePhotoUrls = cottageGalleryPaths;
+
+/** Estate videos per amenity (same clips as home luxury-rest section). */
+const COTTAGE_AMENITY_VIDEO_BY_LABEL: Record<(typeof COTTAGE_AMENITIES)[number], string> = {
+  'Farm animal tour': '/videos/animal-farm.mov',
+  'Swimming pool': '/videos/pool-edited.mov',
+  '5 acres farm tour': '/videos/permaculture.mov',
+  'Walking trails': '/videos/walkway-nature.mov',
+  Bonfire: '/videos/bonfire-night.mov',
+};
+
+/** One autoplay video slide per amenity line. */
+export function cottageAmenitySlides(_cottage: { heroImage?: string; gallery?: string[] }) {
+  return COTTAGE_AMENITIES.map((label) => ({
+    label,
+    src: '',
+    alt: label,
+    videoPath: COTTAGE_AMENITY_VIDEO_BY_LABEL[label],
+  }));
 }
 
 const DEFAULT_COTTAGE_HERO_VIDEO = '/videos/glass-cottage.mov';
@@ -47,7 +125,7 @@ const DEFAULT_COTTAGE_HERO_VIDEO = '/videos/glass-cottage.mov';
 const COTTAGE_HERO_VIDEO_BY_SLUG: Record<string, string> = {
   'earth-cottage': '/videos/cottage-01-web.mov',
   'lake-house': '/videos/glass-cottage.mov',
-  'canopy-villa': '/videos/glass-cottage.mov',
+  'canopy-villa': '/videos/cottage-01-web.mov',
 };
 
 /** Hero video on cottage detail + home showcase carousel. */
@@ -70,12 +148,8 @@ export const COTTAGES_FALLBACK: Cottage[] = [
 Wake to birdsong, enjoy farm-fresh organic meals, read, reflect, or simply sit with the trees and let your thoughts settle.
 
 Mauna: where silence speaks.`,
-    heroImage: '/hero/slide-4.jpg',
-    gallery: [
-      '/hero/slide-4.jpg',
-      '/hero/slide-2.jpg',
-      '/images/pool.jpg',
-    ],
+    heroImage: MAUNA_COTTAGE_GALLERY[0],
+    gallery: [...MAUNA_COTTAGE_GALLERY],
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 2,
     bedrooms: 1,
@@ -160,12 +234,8 @@ Aranya: your home in the heart of nature.`,
 Wake to birdsong, enjoy farm-fresh organic meals, take a dip in the pool, or sit back and watch the light move across the trees.
 
 Tejasvi: come rest, leave glowing.`,
-    heroImage: '/images/family-cottage.png',
-    gallery: [
-      '/images/family-cottage.png',
-      '/hero/slide-2.jpg',
-      '/images/pool.jpg',
-    ],
+    heroImage: TEJASVI_COTTAGE_GALLERY[0],
+    gallery: [...TEJASVI_COTTAGE_GALLERY],
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 4,
     bedrooms: 2,

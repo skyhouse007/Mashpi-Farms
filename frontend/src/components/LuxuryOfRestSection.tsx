@@ -28,6 +28,7 @@ function LuxuryRestBlock({
 
   const syncBandHeight = useCallback((height: number) => {
     if (height <= 0) return;
+    if (window.matchMedia('(min-width: 768px)').matches) return;
     articleRef.current?.style.setProperty('--luxury-rest-band-h', `${Math.round(height)}px`);
   }, []);
 

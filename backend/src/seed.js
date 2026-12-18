@@ -8,11 +8,11 @@ import Farm from './models/Farm.js';
 const IMG = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`;
 
 const COTTAGE_AMENITIES = [
-  'Swing',
-  'Pool access',
-  'Breakfast included',
+  'Farm animal tour',
+  'Swimming pool',
+  '5 acres farm tour',
   'Walking trails',
-  'Board games',
+  'Bonfire',
 ];
 
 const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/mashpifarms';
@@ -52,8 +52,18 @@ await Cottage.insertMany([
 Wake to birdsong, enjoy farm-fresh organic meals, read, reflect, or simply sit with the trees and let your thoughts settle.
 
 Mauna: where silence speaks.`,
-    heroImage: '/hero/slide-4.jpg',
-    gallery: ['/hero/slide-4.jpg', '/hero/slide-2.jpg', '/images/pool.jpg'],
+    heroImage: '/images/cottages/mauna/mauna-01.jpg',
+    gallery: [
+      '/images/cottages/mauna/mauna-01.jpg',
+      '/images/cottages/mauna/mauna-02.jpg',
+      '/images/cottages/mauna/mauna-03.jpg',
+      '/images/cottages/mauna/mauna-04.jpg',
+      '/images/cottages/mauna/mauna-05.jpg',
+      '/images/cottages/mauna/mauna-06.jpg',
+      '/images/cottages/mauna/mauna-07.jpg',
+      '/images/cottages/mauna/mauna-08.jpg',
+      '/images/cottages/mauna/mauna-09.jpg',
+    ],
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 2,
     bedrooms: 1,
@@ -138,8 +148,8 @@ Aranya: your home in the heart of nature.`,
 Wake to birdsong, enjoy farm-fresh organic meals, take a dip in the pool, or sit back and watch the light move across the trees.
 
 Tejasvi: come rest, leave glowing.`,
-    heroImage: '/images/family-cottage.png',
-    gallery: ['/images/family-cottage.png', '/hero/slide-2.jpg', '/images/pool.jpg'],
+    heroImage: '/images/cottages/tejasvi/tejasvi-01.jpg',
+    gallery: ['/images/cottages/tejasvi/tejasvi-01.jpg', '/images/cottages/tejasvi/tejasvi-02.jpg'],
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 4,
     bedrooms: 2,

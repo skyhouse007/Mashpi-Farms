@@ -15,8 +15,11 @@ import { CancellationRefundPage } from './pages/CancellationRefundPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { LoginPage } from './pages/LoginPage';
 import { SignUpPage } from './pages/SignUpPage';
+import { GuestAccountPage } from './pages/GuestAccountPage';
+import { RequireGuestSignIn } from './components/RequireGuestSignIn';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 import { AdminBookingsPage } from './pages/admin/AdminBookingsPage';
+import { AdminBookingManagePage } from './pages/admin/AdminBookingManagePage';
 import { AdminCottagesPage } from './pages/admin/AdminCottagesPage';
 import { RequireAdmin } from './components/RequireAdmin';
 import { AdminLoginRoute } from './components/AdminLoginRoute';
@@ -45,6 +48,14 @@ export default function App() {
         <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="sign-up" element={<SignUpPage />} />
+        <Route
+          path="account"
+          element={
+            <RequireGuestSignIn>
+              <GuestAccountPage />
+            </RequireGuestSignIn>
+          }
+        />
       </Route>
       <Route path="admin">
         <Route index element={<AdminLoginRoute />} />
@@ -58,6 +69,7 @@ export default function App() {
         >
           <Route path="dashboard" element={<AdminDashboardPage />} />
           <Route path="bookings" element={<AdminBookingsPage />} />
+          <Route path="bookings/:bookingId" element={<AdminBookingManagePage />} />
           <Route path="cottages" element={<AdminCottagesPage />} />
         </Route>
       </Route>

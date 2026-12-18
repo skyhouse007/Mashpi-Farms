@@ -10,6 +10,7 @@ export function getGuestToken(): string | null {
 export function setGuestSession(token: string, user: GuestUser) {
   localStorage.setItem(KEY, token);
   localStorage.setItem(USER_KEY, JSON.stringify(user));
+  window.dispatchEvent(new Event('mashpi-guest-auth'));
 }
 
 export function getGuestUser(): GuestUser | null {
@@ -25,4 +26,5 @@ export function getGuestUser(): GuestUser | null {
 export function clearGuestSession() {
   localStorage.removeItem(KEY);
   localStorage.removeItem(USER_KEY);
+  window.dispatchEvent(new Event('mashpi-guest-auth'));
 }

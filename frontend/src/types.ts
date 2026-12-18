@@ -45,6 +45,40 @@ export interface Farm {
   };
 }
 
+export interface BookingStayOrder {
+  description: string;
+  amount: number;
+  quantity: number;
+  createdAt?: string;
+}
+
+export interface BookingStayChecklist {
+  towels?: boolean;
+  roomClean?: boolean;
+  bathroomClean?: boolean;
+  freebiesGiven?: boolean;
+  belongingsCleared?: boolean;
+  cottageInspected?: boolean;
+  keysReturned?: boolean;
+  extrasSettled?: boolean;
+}
+
+export interface BookingStayBill {
+  generatedAt?: string;
+  roomTotal?: number;
+  ordersTotal?: number;
+  grandTotal?: number;
+}
+
+export interface BookingStay {
+  checkedInAt?: string;
+  checkedOutAt?: string;
+  checkInChecklist?: BookingStayChecklist;
+  checkOutChecklist?: BookingStayChecklist;
+  orders?: BookingStayOrder[];
+  bill?: BookingStayBill;
+}
+
 export interface Booking {
   _id: string;
   cottage: Cottage | string;
@@ -62,10 +96,13 @@ export interface Booking {
   guests: number;
   nights: number;
   totalAmount: number;
+  pricePerNight?: number;
   status: string;
   paymentStatus: string;
   confirmationCode?: string;
   specialRequests?: string;
+  stay?: BookingStay;
+  createdAt?: string;
 }
 
 export interface AdminStats {

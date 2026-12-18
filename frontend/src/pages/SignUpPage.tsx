@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { safeRedirectPath } from '../lib/safeRedirect';
 import { SignUp } from '@clerk/react';
 import { api } from '../api';
 import { setGuestSession } from '../guestAuth';
@@ -8,25 +9,29 @@ import { clerkAppearance } from '../config/clerkAppearance';
 import { ClerkAuthPage } from '../components/ClerkAuthPage';
 
 export function SignUpPage() {
+  const [searchParams] = useSearchParams();
+  const redirectTo = safeRedirectPath(searchParams.get('redirect'));
+  const signInTo = `/login?redirect=${encodeURIComponent(redirectTo)}`;
+
   if (isClerkEnabled()) {
     return (
       <ClerkAuthPage>
         <SignUp
           routing="path"
           path="/sign-up"
-          signInUrl="/login"
-          fallbackRedirectUrl="/"
-          forceRedirectUrl="/"
+          signInUrl={signInTo}
+          fallbackRedirectUrl={redirectTo}
+          forceRedirectUrl={redirectTo}
           appearance={clerkAppearance}
         />
       </ClerkAuthPage>
     );
   }
 
-  return <GuestSignUpForm />;
+  return <GuestSignUpForm redirectTo={redirectTo} signInTo={signInTo} />;
 }
 
-function GuestSignUpForm() {
+function GuestSignUpForm({ redirectTo, signInTo }: { redirectTo: string; signInTo: string }) {
   const navigate = useNavigate();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -41,7 +46,7 @@ function GuestSignUpForm() {
     try {
       const { token, user } = await api.guestRegister(name, email, password);
       setGuestSession(token, user);
-      navigate('/');
+      navigate(redirectTo);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Sign up failed');
     } finally {
@@ -53,7 +58,11 @@ function GuestSignUpForm() {
     <div className="section-pad max-w-md mx-auto">
       <p className="text-xs uppercase tracking-widest text-gold-500 mb-2">Join us</p>
       <h1 className="font-display text-4xl text-forest-950 mb-2">Sign up</h1>
-      <p className="text-sm text-forest-600 mb-8">Create a guest account for faster cottage bookings.</p>
+      <p className="text-sm text-forest-600 mb-8">
+        {redirectTo.startsWith('/reservations')
+          ? 'Create an account to continue your cottage booking request.'
+          : 'Create a guest account for faster cottage bookings.'}
+      </p>
       <form onSubmit={handleSubmit} className="bg-white border border-sand-200 p-5 sm:p-8 space-y-4">
         <label className="block text-xs uppercase tracking-wide text-forest-600">
           Full name
@@ -96,7 +105,7 @@ function GuestSignUpForm() {
       </form>
       <p className="text-sm text-forest-600 mt-6 text-center">
         Already have an account?{' '}
-        <Link to="/login" className="text-forest-900 border-b border-gold-400">
+        <Link to={signInTo} className="text-forest-900 border-b border-gold-400">
           Log in
         </Link>
       </p>

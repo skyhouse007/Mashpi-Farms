@@ -3,7 +3,8 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import { body, validationResult } from 'express-validator';
 import User from '../models/User.js';
-import { requireAuth } from '../middleware/auth.js';
+import Booking from '../models/Booking.js';
+import { requireAuth, requireGuest } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -90,6 +91,17 @@ router.post(
 
 router.get('/me', requireAuth, (req, res) => {
   res.json({ user: req.user });
+});
+
+router.get('/my-bookings', requireAuth, requireGuest, async (req, res) => {
+  const email = String(req.user.email || '').trim().toLowerCase();
+  const bookings = await Booking.find({
+    guestEmail: { $regex: new RegExp(`^${email.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') },
+  })
+    .populate('cottage', 'name slug heroImage')
+    .sort({ createdAt: -1 })
+    .limit(50);
+  res.json(bookings);
 });
 
 export default router;
