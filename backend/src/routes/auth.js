@@ -65,6 +65,28 @@ router.post(
   }
 );
 
+router.post('/admin/passcode', body('passcode').notEmpty(), async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+
+  const expected = process.env.ADMIN_PASSWORD || '2233';
+  if (req.body.passcode !== expected) {
+    return res.status(401).json({ message: 'Invalid passcode' });
+  }
+
+  const email = (process.env.ADMIN_EMAIL || 'admin@mashpifarms.com').toLowerCase();
+  const user = await User.findOne({ email, role: 'admin' });
+  if (!user) {
+    return res.status(503).json({ message: 'Admin account not set up. Run npm run seed in backend.' });
+  }
+
+  const token = signToken(user);
+  res.json({
+    token,
+    user: { id: user._id, name: user.name, email: user.email, role: user.role },
+  });
+});
+
 router.post(
   '/login',
   body('email').isEmail(),

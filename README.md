@@ -87,11 +87,7 @@ Site at `http://localhost:5173`
 - **Local:** `http://localhost:5173/admin`
 - **Production:** `https://your-domain.com/admin`
 
-With `VITE_ADMIN_SKIP_AUTH=true` in `frontend/.env` (default locally), use **Continue without login (dev)** until MongoDB is seeded.
-
-After `npm run seed`, sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `backend/.env`.
-
-Before production: set `VITE_ADMIN_SKIP_AUTH=false` so the dashboard requires login.
+Sign in at `/admin` with the passcode from `ADMIN_PASSWORD` in `backend/.env` (default `2233` after `npm run seed`).
 
 
 
@@ -120,4 +116,4 @@ Build frontend: `cd frontend && npm run build`
 | **Clerk Dashboard** | **Domains** → add your live site (e.g. `https://your-app.pages.dev`). **Paths** → sign-in `/login`, sign-up `/sign-up`. |
 | **Google Cloud** | Browser key: HTTP referrers must include your live origin (`https://your-domain.com/*`). Server key on Render: `GOOGLE_PLACES_API_KEY` for autocomplete & nearby data. |
 
-Turn off `VITE_ADMIN_SKIP_AUTH` on any public frontend deploy.
+Set `ADMIN_PASSWORD` to a strong secret on production API deploys.

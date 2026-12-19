@@ -90,6 +90,11 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ email, password }),
     }),
+  adminPasscodeLogin: (passcode: string) =>
+    request<{ token: string; user: { name: string; email: string } }>('/auth/admin/passcode', {
+      method: 'POST',
+      body: JSON.stringify({ passcode }),
+    }),
   guestRegister: (name: string, email: string, password: string) =>
     request<{ token: string; user: { id: string; name: string; email: string; role: string } }>(
       '/auth/register',

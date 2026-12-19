@@ -2,7 +2,6 @@
 
 interface ImportMetaEnv {
   readonly VITE_API_URL: string;
-  readonly VITE_ADMIN_SKIP_AUTH?: string;
   /** Browser key — restrict by HTTP referrer. Enables Google Maps tiles on the region map. */
   readonly VITE_GOOGLE_MAPS_API_KEY?: string;
   /** Map ID from Google Cloud → Maps → Map Management (required for Advanced Markers). */

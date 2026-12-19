@@ -27,7 +27,7 @@ try {
 }
 
 const email = process.env.ADMIN_EMAIL || 'admin@mashpifarms.com';
-const password = process.env.ADMIN_PASSWORD || 'MashpiAdmin2024!';
+const password = process.env.ADMIN_PASSWORD || '2233';
 const hash = await bcrypt.hash(password, 12);
 
 await User.deleteMany({ email });

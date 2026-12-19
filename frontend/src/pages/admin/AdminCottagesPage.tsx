@@ -234,7 +234,7 @@ export function AdminCottagesPage() {
             setCottageSource('public');
             setSelectedId((id) => id ?? publicList[0]?._id ?? null);
             setLoadHint(
-              'Could not use the admin API. Sign in at /admin, or set ADMIN_SKIP_AUTH=true in backend/.env and restart the API. Showing read-only cottage list.'
+              'Could not use the admin API. Sign in at /admin. Showing read-only cottage list.'
             );
             setError(adminErr instanceof Error ? adminErr.message : 'Admin API unavailable');
             return;
@@ -247,7 +247,7 @@ export function AdminCottagesPage() {
         setCottageSource('fallback');
         setSelectedId((id) => id ?? COTTAGES_FALLBACK[0]?._id ?? null);
         setLoadHint(
-          'API offline — showing demo cottages only. Start backend (npm run dev), set ADMIN_SKIP_AUTH=true in backend/.env, then npm run seed.'
+          'API offline — showing demo cottages only. Start backend (npm run dev) and sign in at /admin.'
         );
         setError(adminErr instanceof Error ? adminErr.message : 'Could not load cottages');
       } finally {
