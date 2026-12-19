@@ -104,18 +104,17 @@ export function videoDeliveryUrl(path: string | undefined | null): string {
   return /\.(mov|mp4|webm)$/i.test(base) ? `${base}?tr=orig` : cdn;
 }
 
-/** Lightweight poster while video is off-screen or buffering. */
-export function videoPosterUrl(
-  path: string | undefined | null,
-  options?: { maxWidth?: number },
-): string {
+/**
+ * Optional video poster. Local dev paths skip posters (no CDN). On ImageKit we omit posters:
+ * `/ik-thumbnail.jpg` often returns 403 when video thumbnails / transforms are restricted on the account.
+ * Clips are autoplay+muted and drop the poster on `playing` anyway.
+ */
+export function videoPosterUrl(path: string | undefined | null, _options?: { maxWidth?: number }): string {
   if (!path) return '';
-  const maxWidth = options?.maxWidth ?? 960;
+  if (preferImageKitForSiteMedia()) return '';
   const cdn = mediaUrl(path);
   if (!/^https?:\/\//i.test(cdn)) return '';
-  const base = cdn.split('?')[0];
-  if (!/\.(mov|mp4|webm)$/i.test(base)) return '';
-  return `${base}/ik-thumbnail.jpg?tr=w-${maxWidth},q-70`;
+  return '';
 }
 
 export function mediaSources(path: string | undefined | null): { primary: string; fallback: string } {
