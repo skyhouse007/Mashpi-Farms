@@ -466,6 +466,18 @@
     min-height: clamp(28rem, 52vh, 36rem);
   }
 
+  .hero-brand-moment__scatter {
+    @apply pointer-events-none absolute inset-0 z-[1] px-2 py-3 sm:px-4 sm:py-4;
+  }
+
+  .hero-brand-moment__scatter-icon {
+    @apply absolute block aspect-square object-contain select-none;
+    width: clamp(3.5rem, 15vmin, 5.5rem);
+    height: clamp(3.5rem, 15vmin, 5.5rem);
+    background-color: var(--hero-brand-moment-bg);
+    opacity: 0.42;
+  }
+
   .hero-brand-moment__content {
     @apply relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center;
   }
@@ -1022,7 +1034,15 @@
   }
 
   .reservations-layout--with-sidebar {
-    @apply grid lg:grid-cols-[minmax(0,1fr)_280px] gap-8 lg:gap-10 items-start;
+    @apply flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_280px] gap-8 lg:gap-10 items-start;
+  }
+
+  .reservations-layout__main {
+    @apply order-2 lg:order-none min-w-0;
+  }
+
+  .reservations-sidebar {
+    @apply order-1 lg:order-none;
   }
 
   .reservations-layout--full {
@@ -1137,6 +1157,15 @@
     border-color: #c4bea8;
   }
 
+  .reservations-search-summary__header {
+    @apply flex items-center justify-between gap-3 px-3 sm:px-4 pt-3 sm:pt-4 pb-2 border-b border-[#c4bea8]/60;
+    background-color: var(--hero-brand-moment-bg);
+  }
+
+  .reservations-search-summary__header-title {
+    @apply text-[0.6875rem] font-semibold uppercase tracking-wide text-[#555];
+  }
+
   .reservations-search-summary__inner {
     @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 p-3 sm:p-4 items-end;
     background-color: var(--hero-brand-moment-bg);
@@ -1146,12 +1175,28 @@
     @apply flex flex-col gap-1 min-w-0;
   }
 
+  .reservations-search-summary__label-row {
+    @apply flex items-center justify-between gap-2 min-w-0;
+  }
+
   .reservations-search-summary__label {
-    @apply text-[0.625rem] font-medium uppercase tracking-wide text-[#777];
+    @apply text-[0.625rem] font-medium uppercase tracking-wide text-[#777] min-w-0 truncate;
   }
 
   .reservations-search-summary__value {
     @apply text-sm text-[#2a2a2a] truncate bg-[#f3f3f3] border border-[#e5e5e5] px-3 py-2.5 font-normal;
+  }
+
+  .reservations-search-summary__edit {
+    @apply shrink-0 text-[0.6875rem] font-medium uppercase tracking-wide text-[#5a3d38] underline underline-offset-2 decoration-[#5a3d38]/40 hover:text-[#1a1a1a] hover:decoration-[#1a1a1a]/50;
+  }
+
+  .reservations-search-summary__edit--field {
+    @apply normal-case tracking-normal text-[0.625rem] py-0.5;
+  }
+
+  .reservations-search-summary__edit--header {
+    @apply py-1;
   }
 
   .reservations-search-summary__modify {

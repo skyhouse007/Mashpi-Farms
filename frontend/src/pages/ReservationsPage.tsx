@@ -287,6 +287,7 @@ function ReservationsFlow({
       setAvailable(open);
       setSelectedSlugs([]);
       setStep('select');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       setSearching(false);
     }
@@ -402,7 +403,7 @@ function ReservationsFlow({
       <h1 className="reservations-page__title">Reservations</h1>
 
       <div className={step === 'search' ? 'reservations-layout reservations-layout--with-sidebar' : 'reservations-layout reservations-layout--full'}>
-        <div>
+        <div className="reservations-layout__main">
           {step === 'search' && (
             <form onSubmit={handleCheckAvailability} className="reservations-panel">
               <div className="reservations-panel__bar">Search</div>
