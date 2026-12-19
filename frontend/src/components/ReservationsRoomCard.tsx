@@ -175,55 +175,62 @@ export function ReservationsRoomCard({
       </div>
 
       <div className="reservations-room-card__tab-panel">
-        {tab === 'rates' && (
-          <div className="reservations-rate-row">
-            <div className="min-w-0 flex-1">
-              <h3 className="reservations-rate-row__heading">
-                Cottage stay with farm breakfast &amp; estate access
-              </h3>
-              <ul className="reservations-rate-inclusions mt-4">
-                {RATE_INCLUSIONS.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              {description && (
-                <p className="cottage-detail-content__prose mt-4">{cottageProseText(description)}</p>
-              )}
-              <div className="mt-4 space-y-3 text-sm">
-                <p>
-                  <Link
-                    to={`/cottages/${cottage.slug}`}
-                    className="text-forest-800 underline underline-offset-2 hover:text-forest-950"
-                  >
-                    View cottage details
-                  </Link>
-                </p>
-                <ReservationsCancellationPolicy />
-              </div>
-            </div>
-            <div className="reservations-rate-book shrink-0 flex flex-col items-end">
-              <CottageRateBookPrice pricePerNight={cottage.pricePerNight} nights={nights} />
-              <button type="button" className="reservations-cta mt-4 w-full sm:w-auto min-w-[9rem]" onClick={() => onBook(cottage.slug)}>
-                Book now
-              </button>
-            </div>
+        <div className="reservations-rate-row">
+          <div className="min-w-0 flex-1">
+            {tab === 'rates' && (
+              <>
+                <h3 className="reservations-rate-row__heading">
+                  Cottage stay with farm breakfast &amp; estate access
+                </h3>
+                <ul className="reservations-rate-inclusions mt-4">
+                  {RATE_INCLUSIONS.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                {description && (
+                  <p className="cottage-detail-content__prose mt-4">{cottageProseText(description)}</p>
+                )}
+                <div className="mt-4 space-y-3 text-sm">
+                  <p>
+                    <Link
+                      to={`/cottages/${cottage.slug}`}
+                      className="text-forest-800 underline underline-offset-2 hover:text-forest-950"
+                    >
+                      View cottage details
+                    </Link>
+                  </p>
+                  <ReservationsCancellationPolicy />
+                </div>
+              </>
+            )}
+
+            {tab === 'amenities' && (
+              <CottageDetailSlideshow
+                slides={amenitySlides}
+                ariaLabel={`${cottage.name} amenities`}
+                captionPlacement="below"
+              />
+            )}
+
+            {tab === 'photos' &&
+              (photoSlides.length ? (
+                <CottageDetailSlideshow slides={photoSlides} ariaLabel={`${cottage.name} photos`} />
+              ) : (
+                <p className="text-sm text-forest-500 m-0">No photos available.</p>
+              ))}
           </div>
-        )}
 
-        {tab === 'amenities' && (
-          <CottageDetailSlideshow
-            slides={amenitySlides}
-            ariaLabel={`${cottage.name} amenities`}
-            captionPlacement="below"
-          />
-        )}
-
-        {tab === 'photos' &&
-          (photoSlides.length ? (
-            <CottageDetailSlideshow slides={photoSlides} ariaLabel={`${cottage.name} photos`} />
-          ) : (
-            <p className="text-sm text-forest-500 m-0">No photos available.</p>
-          ))}
+          <div className="reservations-rate-book shrink-0 flex flex-col items-end">
+            <CottageRateBookPrice pricePerNight={cottage.pricePerNight} nights={nights} />
+            <button
+              type="button"
+              className="reservations-cta mt-4 w-full sm:w-auto min-w-[9rem]"
+              onClick={() => onBook(cottage.slug)}
+            >
+              Book now
+            </button>
+          </div>
+        </div>
       </div>
     </article>
   );

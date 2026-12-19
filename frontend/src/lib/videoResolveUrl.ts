@@ -1,6 +1,6 @@
 import { type VideoTransformOverrides, resolveVideoTransform } from './videoAdaptive';
 import {
-  imageKitSiteUrl,
+  imageKitSiteVideoUrl,
   isPrecompressedWebMp4,
   preferImageKitForSiteMedia,
   videoMediaUrl,
@@ -21,7 +21,7 @@ export function resolveOptimizedVideoUrl(
 
   if (isPrecompressedWebMp4(webPath) || isPrecompressedWebMp4(videoPath)) {
     if (preferImageKitForSiteMedia()) {
-      const cdn = imageKitSiteUrl(webPath);
+      const cdn = imageKitSiteVideoUrl(webPath);
       if (/^https?:\/\//i.test(cdn)) return cdn;
     }
     return webPath;
@@ -30,7 +30,7 @@ export function resolveOptimizedVideoUrl(
   const { maxWidth, quality } = resolveVideoTransform(overrides);
 
   if (preferImageKitForSiteMedia() && /\.mp4$/i.test(webPath)) {
-    const plain = imageKitSiteUrl(webPath);
+    const plain = imageKitSiteVideoUrl(webPath);
     if (/^https?:\/\//i.test(plain)) return plain;
   }
 
@@ -48,7 +48,7 @@ export function resolveVideoPlaybackSources(
   const primary = resolveOptimizedVideoUrl(videoPath, overrides);
 
   if (isPrecompressedWebMp4(webPath)) {
-    const cdn = imageKitSiteUrl(webPath);
+    const cdn = imageKitSiteVideoUrl(webPath);
     const hasCdn = /^https?:\/\//i.test(cdn);
     return {
       primary,
@@ -57,7 +57,7 @@ export function resolveVideoPlaybackSources(
   }
 
   if (preferImageKitForSiteMedia()) {
-    const plainCdn = imageKitSiteUrl(webPath);
+    const plainCdn = imageKitSiteVideoUrl(webPath);
     const transformed = videoMediaUrl(webPath, overrides);
     return {
       primary,

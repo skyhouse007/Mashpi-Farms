@@ -15,6 +15,22 @@ export function imageKitSiteUrl(path: string | undefined | null): string {
   return `${endpoint}/mashpi/site/${key}${query}`;
 }
 
+function isVideoAssetPath(pathOrUrl: string): boolean {
+  return /\.(mov|mp4|webm)$/i.test(pathOrUrl.split('?')[0] ?? '');
+}
+
+/**
+ * ImageKit video delivery for this account requires a transformation param; bare `.mp4` URLs return 403.
+ * `tr=orig` serves the uploaded file bytes (verified on mashpi/site hero + videos).
+ */
+export function imageKitSiteVideoUrl(path: string | undefined | null): string {
+  const url = imageKitSiteUrl(path);
+  if (!/^https?:\/\//i.test(url) || !isVideoAssetPath(url)) return url;
+  if (/[?&]tr=/i.test(url)) return url;
+  const base = url.split('?')[0];
+  return `${base}?tr=orig`;
+}
+
 /** Production builds omit gitignored `/videos/*.mp4`; ImageKit is required on the live site. */
 export function preferImageKitForSiteMedia(): boolean {
   const endpoint = (import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT as string | undefined)?.trim();
@@ -82,7 +98,7 @@ export function videoMediaUrl(
   const base = cdn.split('?')[0];
 
   if (isPrecompressedWebMp4(base)) {
-    return base;
+    return `${base}?tr=orig`;
   }
 
   if (/\.mp4$/i.test(base)) {
