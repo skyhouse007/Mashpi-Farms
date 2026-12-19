@@ -6,6 +6,7 @@ import { safeVideoPlay } from '../lib/videoPlay';
 import { resolveVideoPlaybackSources } from '../lib/videoResolveUrl';
 import {
   isPrecompressedWebMp4,
+  preferImageKitForSiteMedia,
   videoDeliveryUrl,
   videoMediaUrl,
   videoPosterUrl,
@@ -67,8 +68,10 @@ export function OptimizedBackgroundVideo({
   const videoRef = useRef<HTMLVideoElement>(null);
   const playGenRef = useRef(0);
   const webPathForStage = videoWebPath(videoPath);
+  const precompressedAtMount =
+    isPrecompressedWebMp4(videoPath) || isPrecompressedWebMp4(webPathForStage);
   const [stage, setStage] = useState<SrcStage>(() =>
-    isPrecompressedWebMp4(videoPath) || isPrecompressedWebMp4(webPathForStage) ? 'localWeb' : 'cdnWeb',
+    precompressedAtMount ? (preferImageKitForSiteMedia() ? 'cdnWeb' : 'localWeb') : 'cdnWeb',
   );
   const [naturalAspect, setNaturalAspect] = useState<string | undefined>();
   const [engaged, setEngaged] = useState(priority);
@@ -77,11 +80,9 @@ export function OptimizedBackgroundVideo({
   const { maxWidth: effWidth, quality: effQuality } = resolveVideoTransform({ maxWidth, quality });
 
   useEffect(() => {
-    setStage(
-      isPrecompressedWebMp4(videoPath) || isPrecompressedWebMp4(webPathForStage)
-        ? 'localWeb'
-        : 'cdnWeb',
-    );
+    const precompressed =
+      isPrecompressedWebMp4(videoPath) || isPrecompressedWebMp4(webPathForStage);
+    setStage(precompressed ? (preferImageKitForSiteMedia() ? 'cdnWeb' : 'localWeb') : 'cdnWeb');
     setShowPoster(true);
   }, [videoPath, webPathForStage]);
 
@@ -206,7 +207,9 @@ export function OptimizedBackgroundVideo({
     setStage((current) => {
       const precompressed = isPrecompressedWebMp4(videoPath) || isPrecompressedWebMp4(webPath);
       const order: SrcStage[] = precompressed
-        ? ['localWeb', 'cdnWeb', 'cdnOrig', 'localOrig']
+        ? preferImageKitForSiteMedia()
+          ? ['cdnWeb', 'localWeb', 'cdnOrig', 'localOrig']
+          : ['localWeb', 'cdnWeb', 'cdnOrig', 'localOrig']
         : ['cdnWeb', 'cdnTranscode', 'localWeb', 'cdnOrig', 'localOrig'];
       const i = order.indexOf(current);
       return i < order.length - 1 ? order[i + 1] : current;

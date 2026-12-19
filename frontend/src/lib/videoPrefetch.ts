@@ -18,14 +18,15 @@ export function prefetchVideoPath(videoPath: string, options: VideoTransformOver
   if (!videoPath || typeof document === 'undefined') return;
 
   schedulePrefetch(() => {
-    const href = resolveOptimizedVideoUrl(videoPath, options);
+    const href = resolveOptimizedVideoUrl(videoPath, options)?.trim();
     if (!href || prefetched.has(href)) return;
+    if (!/^https?:\/\//i.test(href) && !href.startsWith('/')) return;
     prefetched.add(href);
 
     const link = document.createElement('link');
     link.rel = 'prefetch';
-    link.as = 'video';
     link.href = href;
+    if (/^https:\/\//i.test(href)) link.crossOrigin = 'anonymous';
     document.head.appendChild(link);
   });
 }

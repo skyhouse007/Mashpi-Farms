@@ -9,7 +9,7 @@ import {
 
 /**
  * Primary playback URL.
- * Pre-compressed `*-web.mp4` always load from `/videos/…` (ImageKit video often 403s).
+ * `*-web.mp4` on production → ImageKit (Vercel dist omits local /videos). Local dev → /public paths.
  */
 export function resolveOptimizedVideoUrl(
   videoPath: string,
@@ -20,6 +20,10 @@ export function resolveOptimizedVideoUrl(
   const webPath = videoWebPath(videoPath);
 
   if (isPrecompressedWebMp4(webPath) || isPrecompressedWebMp4(videoPath)) {
+    if (preferImageKitForSiteMedia()) {
+      const cdn = imageKitSiteUrl(webPath);
+      if (/^https?:\/\//i.test(cdn)) return cdn;
+    }
     return webPath;
   }
 
@@ -45,9 +49,10 @@ export function resolveVideoPlaybackSources(
 
   if (isPrecompressedWebMp4(webPath)) {
     const cdn = imageKitSiteUrl(webPath);
+    const hasCdn = /^https?:\/\//i.test(cdn);
     return {
       primary,
-      fallback: /^https?:\/\//i.test(cdn) ? cdn : webPath,
+      fallback: primary === webPath && hasCdn ? cdn : webPath,
     };
   }
 
