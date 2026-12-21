@@ -1,4 +1,4 @@
-import { COTTAGE_AMENITIES, normalizeCottageAmenities } from '../data/cottagesFallback';
+import { normalizeCottageAmenities } from '../data/cottagesFallback';
 import { COTTAGE_AMENITY_ICONS, type AmenityLabel } from './cottageAmenityIcons';
 
 const AMENITY_HIGHLIGHTS: Record<AmenityLabel, { title: string; detail: string }> = {
