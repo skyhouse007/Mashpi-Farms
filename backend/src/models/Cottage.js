@@ -22,6 +22,7 @@ const cottageSchema = new mongoose.Schema(
     amenities: [String],
     maxGuests: { type: Number, default: 2 },
     bedrooms: { type: Number, default: 1 },
+    areaSqFt: { type: Number },
     pricePerNight: { type: Number, required: true },
     checkInTime: { type: String, default: '14:00' },
     checkOutTime: { type: String, default: '11:00' },

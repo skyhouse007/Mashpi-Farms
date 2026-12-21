@@ -19,6 +19,8 @@ export interface Cottage {
   amenities?: string[];
   maxGuests: number;
   bedrooms: number;
+  /** Interior area in square feet */
+  areaSqFt?: number;
   pricePerNight: number;
   checkInTime?: string;
   checkOutTime?: string;

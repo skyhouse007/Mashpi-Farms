@@ -1,6 +1,6 @@
 import type { Cottage } from '../types';
 
-/** Shared amenities listed on every cottage detail page. */
+/** Farm experiences shown in the amenities video slideshow (and guest highlights). */
 export const COTTAGE_AMENITIES = [
   'Farm animal tour',
   'Swimming pool',
@@ -9,17 +9,35 @@ export const COTTAGE_AMENITIES = [
   'Bonfire',
 ] as const;
 
+const HOTEL_STYLE_AMENITIES = [
+  'Free wifi',
+  'Swimming pool',
+  'Room service',
+  'Free parking',
+  'Daily housekeeping',
+] as const;
+
 /** Old API/seed labels → current amenity copy. */
 const AMENITY_LABEL_ALIASES: Record<string, (typeof COTTAGE_AMENITIES)[number]> = {
   Swing: 'Farm animal tour',
   'Pool access': 'Swimming pool',
   'Breakfast included': '5 acres farm tour',
   'Board games': 'Bonfire',
+  'Free wifi': 'Farm animal tour',
+  'Room service': '5 acres farm tour',
+  'Free parking': 'Walking trails',
+  'Daily housekeeping': 'Bonfire',
 };
 
 export function normalizeCottageAmenities(amenities?: string[]): (typeof COTTAGE_AMENITIES)[number][] {
-  const source = amenities?.length ? amenities : [...COTTAGE_AMENITIES];
-  return source.map((item) => AMENITY_LABEL_ALIASES[item] ?? (item as (typeof COTTAGE_AMENITIES)[number]));
+  if (!amenities?.length) return [...COTTAGE_AMENITIES];
+  if (
+    amenities.length === HOTEL_STYLE_AMENITIES.length &&
+    amenities.every((item, i) => item === HOTEL_STYLE_AMENITIES[i])
+  ) {
+    return [...COTTAGE_AMENITIES];
+  }
+  return amenities.map((item) => AMENITY_LABEL_ALIASES[item] ?? (item as (typeof COTTAGE_AMENITIES)[number]));
 }
 
 /** Mauna (lake-house) interior gallery — local public assets. */
@@ -45,11 +63,12 @@ export function normalizeCottage<T extends { slug?: string; amenities?: string[]
   cottage: T,
 ): T {
   const amenities = normalizeCottageAmenities(cottage.amenities);
+  const areaSqFt = cottageAreaSqFt(cottage);
+  const withArea = areaSqFt != null ? { ...cottage, amenities, areaSqFt } : { ...cottage, amenities };
   if (cottage.slug === 'lake-house') {
     const gallery = [...MAUNA_COTTAGE_GALLERY];
     return {
-      ...cottage,
-      amenities,
+      ...withArea,
       heroImage: gallery[0],
       gallery,
     };
@@ -57,13 +76,12 @@ export function normalizeCottage<T extends { slug?: string; amenities?: string[]
   if (cottage.slug === 'canopy-villa') {
     const gallery = [...TEJASVI_COTTAGE_GALLERY];
     return {
-      ...cottage,
-      amenities,
+      ...withArea,
       heroImage: gallery[0],
       gallery,
     };
   }
-  return { ...cottage, amenities };
+  return withArea;
 }
 
 const KANNADA_BY_NAME: Record<string, string> = {
@@ -71,6 +89,35 @@ const KANNADA_BY_NAME: Record<string, string> = {
   Aranya: 'ಅರಣ್ಯ',
   Tejasvi: 'ತೇಜಸ್ವಿ',
 };
+
+/** Built-up area by cottage slug (Mauna, Aranya, Tejasvi). */
+export const COTTAGE_AREA_SQFT_BY_SLUG: Record<string, number> = {
+  'lake-house': 900,
+  'earth-cottage': 1100,
+  'canopy-villa': 1300,
+};
+
+export function cottageAreaSqFt(cottage: { slug?: string; areaSqFt?: number }): number | undefined {
+  if (cottage.areaSqFt != null && cottage.areaSqFt > 0) return cottage.areaSqFt;
+  if (!cottage.slug) return undefined;
+  return COTTAGE_AREA_SQFT_BY_SLUG[cottage.slug];
+}
+
+export function formatCottageAreaSqFt(sqFt: number): string {
+  return `${sqFt.toLocaleString('en-IN')} sq. ft.`;
+}
+
+export function formatCottagePriceInr(n: number): string {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(n);
+}
+
+export function cottageTaxesPerNight(pricePerNight: number): number {
+  return Math.round(pricePerNight * 0.18);
+}
 
 export function cottageDisplayName(cottage: { name: string; nameKannada?: string }) {
   const kn = cottage.nameKannada?.trim() || KANNADA_BY_NAME[cottage.name];
@@ -84,6 +131,35 @@ export function cottageProseText(text: string) {
     .map((s) => s.trim())
     .filter(Boolean)
     .join(' ');
+}
+
+export function cottageAboutSections(cottage: {
+  name: string;
+  description?: string;
+  longDescription?: string;
+  amenities?: string[];
+  maxGuests: number;
+  bedrooms: number;
+}): { heading: string; body: string }[] {
+  const stayCopy = cottageProseText(cottage.longDescription || cottage.description || '');
+  const amenities = normalizeCottageAmenities(cottage.amenities);
+  const bedroomLabel = cottage.bedrooms >= 2 ? 'two-bedroom' : 'one-bedroom';
+
+  return [
+    {
+      heading: 'Elegant accommodation',
+      body: stayCopy,
+    },
+    {
+      heading: 'Comfortable amenities',
+      body: `This ${bedroomLabel} cottage welcomes up to ${cottage.maxGuests} guests. You have ${amenities.join(', ')}, plus farm breakfast, walking trails, and pool access across the seven-acre estate.`,
+    },
+    {
+      heading: 'Convenient location',
+      body:
+        'Mashpi Farms sits north of Bengaluru on a regenerative homestead in Kotaladinne, Karnataka — about 90 minutes from Kempegowda International Airport. Guests enjoy easy drives to Nandi Hills, local villages, and quiet countryside paths.',
+    },
+  ];
 }
 
 /** Hero image first, then gallery — storage paths (use SiteImage / mediaUrl at render time). */
@@ -153,6 +229,7 @@ Mauna: where silence speaks.`,
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 2,
     bedrooms: 1,
+    areaSqFt: 900,
     pricePerNight: 11999,
     checkInTime: '14:00',
     checkOutTime: '10:30',
@@ -198,6 +275,7 @@ Aranya: your home in the heart of nature.`,
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 2,
     bedrooms: 1,
+    areaSqFt: 1100,
     pricePerNight: 14999,
     checkInTime: '15:00',
     checkOutTime: '11:00',
@@ -239,6 +317,7 @@ Tejasvi: come rest, leave glowing.`,
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 4,
     bedrooms: 2,
+    areaSqFt: 1300,
     pricePerNight: 10999,
     checkInTime: '14:00',
     checkOutTime: '11:00',
