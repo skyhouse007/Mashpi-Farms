@@ -12,7 +12,7 @@ const FALLBACK_MASHPI: NearbyVisitPlace = {
   id: 'mashpi',
   name: FARM_LOCATION.name,
   distance: '',
-  category: 'You are here',
+  category: '',
   description:
     'Your base in Bommasettihalli, Kotaladinne—cottages, farmland, and the green belt north of Bengaluru.',
   imageUrl: mediaUrl('/hero/slide-2.jpg'),

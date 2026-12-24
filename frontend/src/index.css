@@ -12,13 +12,15 @@
 
     scroll-behavior: smooth;
 
-    overflow-x: hidden;
+    overflow-x: clip;
 
   }
 
   body {
 
-    @apply bg-sand-50 text-forest-700 font-sans font-light text-lg sm:text-xl leading-relaxed antialiased overflow-x-hidden;
+    @apply bg-sand-50 text-forest-700 font-sans font-light text-lg sm:text-xl leading-relaxed antialiased;
+
+    overflow-x: clip;
 
   }
 
@@ -89,7 +91,7 @@
   }
 
   .site-main {
-    @apply flex-1 bg-sand-50;
+    @apply min-w-0 flex-1 overflow-x-clip bg-sand-50;
   }
 
   .site-main--hero-under-header {
@@ -102,54 +104,53 @@
 
   .site-header--overlay,
   .site-header--solid {
-    @apply border-b border-sand-200/55 shadow-sm backdrop-blur-[5px];
-    background: linear-gradient(
-      180deg,
-      rgb(255 255 255 / 0.92) 0%,
-      rgb(255 255 255 / 0.86) 45%,
-      rgb(255 255 255 / 0.78) 80%,
-      rgb(255 255 255 / 0.7) 100%
-    );
+    @apply border-b border-sand-200/55 shadow-sm;
+    background-color: var(--hero-brand-moment-bg);
   }
 
   .site-header__bar {
-    @apply grid w-full grid-cols-[1fr_auto_1fr] items-center overflow-hidden;
+    @apply flex w-full min-w-0 items-center overflow-hidden;
     height: var(--site-header-h);
     min-height: var(--site-header-h);
     max-height: var(--site-header-h);
+    background-color: var(--hero-brand-moment-bg);
+  }
+
+  .site-header__bar-spacer {
+    @apply min-h-0 min-w-0 flex-1 self-stretch;
+    background-color: var(--hero-brand-moment-bg);
   }
 
   .site-header__logo-link {
-    @apply relative z-10 col-start-2 row-start-1 flex min-h-0 items-center justify-center self-center px-3;
+    @apply relative z-10 flex min-h-0 shrink-0 items-center justify-start pl-4 pr-2 sm:pl-6 md:pl-10;
     height: var(--site-header-h);
     max-height: var(--site-header-h);
     background-color: var(--hero-brand-moment-bg);
   }
 
   .site-header__side {
-    @apply relative z-20 row-start-1 min-h-0 min-w-0 self-stretch;
+    @apply relative z-20 flex min-h-0 shrink-0 items-center self-stretch;
     height: var(--site-header-h);
     max-height: var(--site-header-h);
   }
 
   .site-header__side--start {
-    @apply col-start-1 flex items-center gap-3 pl-4 sm:pl-6 md:pl-10;
+    @apply gap-3 pl-3 md:pl-4;
     background-color: var(--hero-brand-moment-bg);
   }
 
   .site-header__side--end {
-    @apply col-start-3 flex items-center justify-end pr-4 sm:pr-6 md:pr-8 lg:pr-10;
+    @apply justify-end pr-4 sm:pr-6 md:pr-8 lg:pr-10;
     background-color: var(--hero-brand-moment-bg);
   }
 
   .site-logo--header-center {
-    @apply block w-auto max-w-[min(88vw,16rem)] object-contain object-center sm:max-w-[18rem] md:max-w-[24rem] lg:max-w-[min(28rem,70vw)];
-    height: var(--site-header-h);
+    @apply block h-full w-auto max-w-[min(58vw,11.5rem)] object-contain object-left sm:max-w-[12rem] md:max-w-[13.5rem];
     max-height: var(--site-header-h);
   }
 
   .site-header-book {
-    @apply inline-flex shrink-0 items-center justify-center rounded-none border-0 px-7 sm:px-9 md:px-11 py-2.5 sm:py-3 font-display text-base sm:text-lg md:text-xl font-bold normal-case tracking-normal whitespace-nowrap shadow-none transition-[background-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    @apply inline-flex shrink-0 items-center justify-center rounded-full border-0 px-7 sm:px-9 md:px-11 py-2.5 sm:py-3 font-display text-base sm:text-lg md:text-xl font-bold normal-case tracking-normal whitespace-nowrap shadow-none transition-[background-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
     --tw-ring-offset-color: var(--hero-brand-moment-bg);
     height: auto;
     max-height: none;
@@ -413,30 +414,12 @@
   }
 
   @media (max-width: 767px) {
-    .site-header--overlay,
-    .site-header--solid {
-      background: var(--hero-brand-moment-bg);
-    }
-
-    .site-header__bar {
-      grid-template-columns: 1fr auto;
-    }
-
-    .site-header__logo-link {
-      @apply col-start-1 justify-self-start justify-start pl-4 pr-2;
-      background-color: var(--hero-brand-moment-bg);
+    .site-logo--header-center {
+      max-height: calc(var(--site-header-h) - 0.5rem);
     }
 
     .site-header__side--end {
-      @apply col-start-2 items-center pr-3 sm:pr-4;
-    }
-
-    .site-logo--header-center {
-      @apply object-left;
-      width: auto;
-      max-width: min(58vw, 11.5rem);
-      height: calc(var(--site-header-h) - 0.5rem);
-      max-height: calc(var(--site-header-h) - 0.5rem);
+      @apply pr-3 sm:pr-4;
     }
   }
 
@@ -1338,10 +1321,920 @@
 
   .cottage-detail-page {
     font-family: BlinkMacSystemFont, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    @apply bg-white text-sm font-normal leading-normal text-[#1a1a1a] antialiased;
+    @apply bg-white text-sm font-normal leading-normal text-forest-800 antialiased;
   }
 
-  .cottage-detail-page .site-header-book {
+  /* Airbnb listing rhythm + Plus Jakarta Sans (Cereal-like); Mashpi forest / burgundy palette */
+  .cottage-detail-page--airbnb {
+    --cottage-airbnb-font: 'Plus Jakarta Sans', BlinkMacSystemFont, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+      sans-serif;
+    font-family: var(--cottage-airbnb-font);
+    letter-spacing: 0;
+    @apply max-w-full overflow-x-clip bg-white pb-16 text-base font-normal leading-normal text-forest-800;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-hero-grid.section-pad {
+    @apply mx-0 flex max-w-none flex-col px-0 pb-2 pt-0 sm:mx-auto sm:max-w-7xl sm:px-6 sm:pb-3 sm:pt-8 md:px-12 md:pt-10 lg:px-20 lg:pt-8;
+  }
+
+  .cottage-detail-hero-grid__toolbar--mobile-sheet {
+    @apply relative z-10 -mt-8 flex-col gap-0 rounded-t-[1.75rem] bg-white px-5 pb-4 pt-6 shadow-[0_-12px_32px_rgba(12,20,16,0.08)] sm:-mt-9 sm:rounded-t-[2rem] lg:-mt-0 lg:flex-row lg:items-start lg:justify-between lg:rounded-none lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-0 lg:shadow-none;
+  }
+
+  .cottage-detail-hero-grid__intro {
+    @apply min-w-0 flex-1;
+  }
+
+  .cottage-detail-meta--hero-sheet {
+    @apply mt-3 lg:hidden;
+  }
+
+  .cottage-detail-meta--layout {
+    @apply hidden lg:block;
+  }
+
+  @media (max-width: 1023px) {
+    .cottage-detail-page--airbnb .cottage-detail-hero-grid__toolbar--mobile-sheet .cottage-detail-hero-grid__title {
+      @apply text-center text-[1.375rem] leading-snug;
+    }
+
+    .cottage-detail-meta__hero-line {
+      @apply m-0 mt-3 text-center text-sm font-normal leading-snug text-forest-600;
+    }
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-shell.section-pad {
+    @apply pb-12 pt-2 sm:pb-16 sm:pt-4 md:pb-20 md:pt-5 lg:pt-3;
+  }
+
+  .cottage-detail-layout {
+    @apply grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start lg:gap-x-20;
+  }
+
+  .cottage-detail-layout__main {
+    @apply min-w-0;
+  }
+
+  .cottage-detail-layout__aside {
+    @apply lg:sticky lg:top-10 lg:z-30 lg:self-start;
+  }
+
+  .cottage-detail-layout__aside > .cottage-detail-booking-aside {
+    @apply lg:w-full;
+  }
+
+  .cottage-detail-layout__full {
+    @apply w-full border-t border-sand-200 pt-10 sm:pt-12;
+  }
+
+  .cottage-detail-page--airbnb .cottage-things-to-know.cottage-detail-layout__full {
+    @apply mt-0;
+  }
+
+  .cottage-detail-layout__main > .cottage-detail-meta {
+    @apply mb-6 sm:mb-7;
+  }
+
+  .cottage-detail-divider {
+    @apply my-8 border-0 border-b border-sand-200 sm:my-10;
+  }
+
+  .cottage-detail-meta {
+    @apply mb-0;
+  }
+
+  .cottage-detail-meta__subtitle {
+    @apply m-0 text-[1.375rem] font-semibold leading-snug text-forest-950;
+  }
+
+  .cottage-detail-meta__stats {
+    @apply m-0 mt-2 flex list-none flex-wrap gap-x-1 p-0 text-base font-normal text-forest-950 underline decoration-transparent;
+  }
+
+  .cottage-detail-meta__stats li:not(:last-child)::after {
+    content: '·';
+    @apply mx-2 font-normal text-forest-500;
+  }
+
+  .cottage-listing-highlights {
+    @apply pb-8 pt-0.5;
+  }
+
+  .cottage-listing-highlights__list {
+    @apply m-0 flex list-none flex-col gap-7 border-b border-sand-200 p-0 pb-8;
+  }
+
+  .cottage-hosted-by-row {
+    @apply mt-8 flex items-center gap-3;
+  }
+
+  .cottage-hosted-by-row__avatar {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-sand-200 bg-white;
+  }
+
+  .cottage-hosted-by-row__logo {
+    @apply h-full w-full object-contain p-1;
+  }
+
+  .cottage-hosted-by-row__text {
+    @apply m-0 text-base text-forest-950;
+  }
+
+  .cottage-hosted-by-row__name {
+    @apply font-semibold underline decoration-forest-500;
+  }
+
+  .cottage-detail-booking-aside {
+    @apply mb-10 lg:mb-0;
+  }
+
+  .cottage-detail-booking-fees-pill {
+    @apply mb-3 flex min-h-[4.25rem] w-full items-center justify-center gap-3 rounded-full border border-sand-200 bg-white px-6 py-[1.125rem] text-center text-base font-semibold tracking-tight text-forest-950 shadow-[0_2px_10px_rgba(12,20,16,0.08)];
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-detail-booking-fees-pill__icon {
+    @apply h-7 w-7;
+    color: var(--site-cta-burgundy);
+  }
+
+  .cottage-detail-page:not(.cottage-detail-page--airbnb) .cottage-detail-booking-fees-pill {
+    font-family: inherit;
+  }
+
+  .cottage-listing-highlights__item {
+    @apply flex gap-4;
+  }
+
+  .cottage-listing-highlights__icon {
+    @apply shrink-0 text-forest-800;
+  }
+
+  .cottage-listing-highlights__title {
+    @apply m-0 text-base font-semibold text-forest-950;
+  }
+
+  .cottage-listing-highlights__detail {
+    @apply m-0 mt-1 text-base font-normal text-forest-600;
+  }
+
+  .cottage-detail-booking-card {
+    @apply rounded-xl border border-sand-200 bg-white p-6 shadow-[0_6px_20px_rgba(12,20,16,0.1)];
+  }
+
+  .cottage-detail-booking-card__price-line {
+    @apply m-0 mb-6 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 leading-snug;
+  }
+
+  .cottage-detail-booking-card__price-meta {
+    @apply text-base font-normal text-forest-700;
+  }
+
+  .cottage-detail-booking-card__price-was {
+    @apply text-base font-normal text-forest-500 line-through;
+  }
+
+  .cottage-detail-booking-card__price {
+    @apply text-[1.375rem] font-semibold tabular-nums text-forest-950;
+  }
+
+  .cottage-detail-booking-card__fields {
+    @apply mb-4 overflow-hidden rounded-xl border border-forest-800/25;
+  }
+
+  .cottage-detail-booking-card__field-row {
+    @apply grid grid-cols-2 border-b border-forest-800/25;
+  }
+
+  .cottage-detail-booking-card__field {
+    @apply relative block cursor-pointer p-3;
+  }
+
+  .cottage-detail-booking-card__field--checkout {
+    @apply border-l border-forest-800/25;
+  }
+
+  .cottage-detail-booking-card__field-label {
+    @apply block text-[0.625rem] font-bold uppercase tracking-wide text-forest-800;
+  }
+
+  .cottage-detail-booking-card__field-value {
+    @apply block text-sm font-medium text-forest-950;
+  }
+
+  .cottage-detail-booking-card__input {
+    @apply absolute inset-0 cursor-pointer opacity-0;
+  }
+
+  .cottage-detail-booking-card__guests {
+    @apply relative block p-3;
+  }
+
+  .cottage-detail-booking-card__guest-select {
+    @apply mt-0.5 w-full border-0 bg-transparent p-0 text-sm font-medium text-forest-950 focus:outline-none focus:ring-0;
+  }
+
+  .cottage-detail-booking-card__reserve {
+    @apply mb-4 w-full rounded-full border-0 py-3.5 text-base font-semibold text-white transition;
+    background-color: var(--site-cta-burgundy);
+  }
+
+  .cottage-detail-booking-card__reserve:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .cottage-detail-booking-card__reserve:not(:disabled):hover {
+    background-color: #52100b;
+  }
+
+  .cottage-detail-booking-card__reserve--desktop-only {
+    @apply hidden lg:block;
+  }
+
+  .cottage-detail-page--mobile-booking-bar {
+    @apply pb-[5.5rem] lg:pb-0;
+  }
+
+  .cottage-detail-page--mobile-booking-bar {
+    --cottage-mobile-booking-bar-h: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cottage-detail-mobile-booking-bar {
+    @apply fixed inset-x-0 bottom-0 z-[92] flex items-center justify-between gap-3 border-t border-sand-200 bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(12,20,16,0.08)] lg:hidden;
+    touch-action: manipulation;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-detail-mobile-booking-bar__summary {
+    @apply min-w-0 flex-1 text-left;
+  }
+
+  .cottage-detail-mobile-booking-bar__price-hit {
+    @apply m-0 inline-block max-w-full cursor-pointer border-0 bg-transparent p-0 text-left;
+  }
+
+  .cottage-detail-mobile-booking-bar__price {
+    @apply block text-lg font-semibold tabular-nums leading-tight text-forest-950 underline decoration-forest-950 underline-offset-[3px];
+  }
+
+  .cottage-detail-mobile-booking-bar__meta {
+    @apply m-0 mt-0.5 text-sm font-normal leading-snug text-forest-600;
+  }
+
+  .cottage-detail-mobile-booking-bar--sheet-open {
+    @apply pointer-events-auto;
+  }
+
+  .cottage-detail-mobile-booking-bar__dates-hit {
+    @apply relative z-[2] -my-1 inline cursor-pointer border-0 bg-transparent py-1 font-normal text-forest-950 underline decoration-forest-950 underline-offset-[3px];
+    touch-action: manipulation;
+  }
+
+  .cottage-detail-mobile-booking-bar__reserve {
+    @apply shrink-0 rounded-full border-0 px-6 py-3.5 text-base font-semibold text-white transition;
+    background-color: var(--site-cta-burgundy);
+    min-width: 7.5rem;
+  }
+
+  .cottage-detail-mobile-booking-bar__reserve--save {
+    @apply bg-forest-950;
+  }
+
+  .cottage-detail-mobile-booking-bar__reserve:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .cottage-detail-mobile-booking-bar__reserve:not(:disabled):active {
+    background-color: #52100b;
+  }
+
+  .cottage-detail-mobile-booking-bar__reserve--save:not(:disabled):active {
+    @apply bg-black;
+  }
+
+  .cottage-mobile-booking-sheet__backdrop {
+    @apply fixed inset-x-0 top-0 z-[88] border-0 bg-black/25 lg:hidden;
+    bottom: var(--cottage-mobile-booking-bar-h);
+  }
+
+  .cottage-mobile-booking-sheet {
+    @apply fixed inset-x-0 z-[90] flex flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl lg:hidden;
+    bottom: var(--cottage-mobile-booking-bar-h);
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-mobile-booking-sheet--price {
+    max-height: min(58vh, calc(100dvh - var(--cottage-mobile-booking-bar-h) - 2rem));
+  }
+
+  .cottage-mobile-booking-sheet--dates {
+    height: min(85dvh, calc(100dvh - var(--cottage-mobile-booking-bar-h) - 0.5rem));
+    max-height: min(85dvh, calc(100dvh - var(--cottage-mobile-booking-bar-h) - 0.5rem));
+  }
+
+  .cottage-mobile-booking-sheet__header,
+  .cottage-mobile-booking-sheet__dates-head {
+    @apply shrink-0 border-b border-sand-200 px-4 pb-4 pt-4;
+  }
+
+  .cottage-mobile-booking-sheet__close,
+  .cottage-mobile-booking-sheet__back {
+    @apply mb-2 flex h-8 w-8 items-center justify-center rounded-full border-0 bg-transparent p-0 hover:bg-sand-100;
+  }
+
+  .cottage-mobile-booking-sheet--dates-overview {
+    max-height: min(58vh, calc(100dvh - var(--cottage-mobile-booking-bar-h) - 2rem));
+  }
+
+  .cottage-mobile-booking-sheet__title {
+    @apply m-0 text-xl font-semibold text-forest-950;
+  }
+
+  .cottage-mobile-booking-sheet__body {
+    @apply overflow-y-auto px-4 pb-6 pt-2;
+  }
+
+  .cottage-mobile-booking-sheet__row--split {
+    @apply flex items-center justify-between gap-4 py-3 text-base text-forest-950;
+  }
+
+  .cottage-mobile-booking-sheet__divider {
+    @apply m-0 border-0 border-t border-sand-200;
+  }
+
+  .cottage-mobile-booking-sheet__dates-block {
+    @apply flex items-start justify-between gap-4 py-4;
+  }
+
+  .cottage-mobile-booking-sheet__dates-label {
+    @apply m-0 text-sm font-normal text-forest-950;
+  }
+
+  .cottage-mobile-booking-sheet__dates-value {
+    @apply m-0 mt-1 text-xl font-semibold text-forest-950;
+  }
+
+  .cottage-mobile-booking-sheet__dates-note {
+    @apply m-0 mt-2 text-sm text-forest-600;
+  }
+
+  .cottage-mobile-booking-sheet__change {
+    @apply shrink-0 rounded-lg border border-sand-200 bg-white px-4 py-2 text-sm font-semibold text-forest-950;
+  }
+
+  .cottage-mobile-booking-sheet__reserve {
+    @apply mt-4 w-full rounded-full border-0 py-3.5 text-base font-semibold text-white;
+    background-color: var(--site-cta-burgundy);
+  }
+
+  .cottage-mobile-booking-sheet__dates-toolbar {
+    @apply mb-3 flex items-center justify-between gap-3;
+  }
+
+  .cottage-mobile-booking-sheet__clear-dates {
+    @apply border-0 bg-transparent p-0 text-sm font-semibold text-forest-950 underline decoration-forest-950 underline-offset-[3px] disabled:cursor-not-allowed disabled:no-underline disabled:opacity-40;
+  }
+
+  .cottage-mobile-booking-sheet__dates-nights {
+    @apply m-0 text-[1.625rem] font-semibold leading-tight text-forest-950;
+  }
+
+  .cottage-mobile-booking-sheet__dates-range {
+    @apply m-0 mt-1 text-sm font-normal text-forest-600;
+  }
+
+  .cottage-mobile-booking-sheet__dates-range--placeholder {
+    @apply text-forest-500;
+  }
+
+  .cottage-mobile-date-calendar__weekdays--sticky {
+    @apply mb-0 mt-4 grid grid-cols-7 border-b border-sand-200 pb-2 text-center text-xs font-medium text-forest-500;
+  }
+
+  .cottage-mobile-date-calendar__load-more {
+    @apply mb-4 w-full rounded-xl border border-sand-200 bg-white px-4 py-3.5 text-base font-semibold text-forest-950;
+  }
+
+  .cottage-mobile-date-calendar__scroll {
+    @apply min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-2;
+  }
+
+  .cottage-mobile-date-calendar__month {
+    @apply mb-8;
+  }
+
+  .cottage-mobile-date-calendar__month-title {
+    @apply m-0 mb-4 text-center text-base font-semibold text-forest-950;
+  }
+
+  .cottage-mobile-date-calendar__weekdays {
+    @apply mb-2 grid grid-cols-7 text-center text-xs font-medium text-forest-500;
+  }
+
+  .cottage-mobile-date-calendar__grid {
+    @apply grid grid-cols-7 gap-y-1;
+  }
+
+  .cottage-mobile-date-calendar__pad {
+    @apply h-11;
+  }
+
+  .cottage-mobile-date-calendar__day {
+    @apply relative flex h-11 items-center justify-center border-0 bg-transparent p-0 text-sm font-normal text-forest-950;
+  }
+
+  .cottage-mobile-date-calendar__day--disabled {
+    @apply text-forest-500/40 line-through;
+  }
+
+  .cottage-mobile-date-calendar__day--span::before {
+    content: '';
+    @apply absolute inset-y-1.5 left-0 right-0 -z-[1] bg-sand-200;
+  }
+
+  .cottage-mobile-date-calendar__day--endpoint .cottage-mobile-date-calendar__day-num {
+    @apply flex h-10 w-10 items-center justify-center rounded-full bg-forest-950 text-white;
+  }
+
+  .cottage-mobile-date-calendar__day--span.cottage-mobile-date-calendar__day--endpoint::before {
+    @apply bg-sand-200;
+  }
+
+  .cottage-mobile-date-calendar {
+    @apply flex min-h-0 flex-1 flex-col;
+  }
+
+  .cottage-detail-booking-card__charge-note {
+    @apply m-0 text-center text-sm text-forest-600;
+  }
+
+  .cottage-description-block {
+    @apply mb-8 sm:mb-10;
+  }
+
+  .cottage-description-block__text {
+    @apply m-0 whitespace-pre-line text-base font-normal leading-relaxed text-forest-900;
+  }
+
+  .cottage-description-block__more,
+  .cottage-property-amenities__show-all {
+    @apply inline-flex items-center justify-center rounded-full border-0 px-7 py-3.5 text-base font-semibold text-white transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: var(--hero-brand-moment-bg);
+    background-color: var(--site-cta-burgundy);
+  }
+
+  .cottage-description-block__more:hover,
+  .cottage-property-amenities__show-all:hover {
+    background-color: #52100b;
+  }
+
+  .cottage-description-block__more {
+    @apply mt-4;
+  }
+
+  .cottage-detail-page--airbnb .cottage-description-block__more,
+  .cottage-detail-page--airbnb .cottage-property-amenities__show-all {
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-property-amenities__show-all {
+    @apply mt-6;
+  }
+
+  .cottage-amenities-modal {
+    @apply fixed inset-0 z-[180] flex items-center justify-center p-4 sm:p-6;
+  }
+
+  .cottage-amenities-modal__backdrop {
+    @apply absolute inset-0 border-0 bg-black/45;
+  }
+
+  .cottage-amenities-modal__panel {
+    @apply relative z-[1] flex w-full max-w-3xl flex-col rounded-3xl bg-white shadow-2xl;
+    max-height: 92vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .cottage-amenities-modal__panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cottage-amenities-modal__header {
+    @apply shrink-0 border-b border-sand-200 px-5 pb-4 pt-5 sm:px-6;
+  }
+
+  .cottage-amenities-modal__close {
+    @apply mb-4 flex h-8 w-8 items-center justify-center rounded-full border-0 bg-transparent p-0 text-forest-950 transition hover:bg-sand-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-800/15;
+  }
+
+  .cottage-amenities-modal__title {
+    @apply m-0 text-[1.375rem] font-semibold tracking-tight text-forest-950;
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-amenities-modal__body {
+    @apply overflow-visible px-6 pb-8 pt-3 sm:px-8;
+  }
+
+  .cottage-amenities-modal__section {
+    @apply pt-4;
+  }
+
+  .cottage-amenities-modal__section-title {
+    @apply m-0 mb-1 text-base font-semibold text-forest-950;
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-amenities-modal__list {
+    @apply m-0 list-none p-0;
+  }
+
+  .cottage-amenities-modal__item {
+    @apply flex gap-4 border-b border-sand-200 py-4 last:border-b-0;
+  }
+
+  .cottage-amenities-modal__item-icon {
+    @apply flex h-6 w-6 shrink-0 items-center justify-center self-start text-forest-900;
+  }
+
+  .cottage-amenities-modal__item-icon svg {
+    @apply h-6 w-6;
+  }
+
+  .cottage-amenities-modal__item-text {
+    @apply flex min-w-0 flex-1 flex-col gap-0.5;
+  }
+
+  .cottage-amenities-modal__item-label {
+    @apply text-base font-normal leading-snug text-forest-950;
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-amenities-modal__item-detail {
+    @apply text-sm font-normal leading-snug text-forest-600;
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-amenities-modal__item--unavailable .cottage-amenities-modal__item-icon {
+    @apply text-forest-500;
+  }
+
+  .cottage-amenities-modal__item--unavailable .cottage-amenities-modal__unavailable-name {
+    @apply line-through decoration-forest-500;
+  }
+
+  .cottage-amenities-modal__item--unavailable .cottage-amenities-modal__unavailable-prefix {
+    @apply no-underline;
+    text-decoration: none;
+  }
+
+  .cottage-amenities-modal__item--unavailable .cottage-amenities-modal__item-label {
+    @apply text-forest-700;
+  }
+
+
+  .cottage-detail-page--airbnb .cottage-detail-content__amenities {
+    @apply mb-14 sm:mb-16 md:mb-20;
+  }
+
+  .cottage-detail-reviews {
+    @apply mb-10 sm:mb-12;
+  }
+
+  .cottage-detail-reviews__lead {
+    @apply mb-6 text-base text-forest-600;
+  }
+
+  .cottage-location {
+    @apply mt-2 sm:mt-4;
+  }
+
+  .cottage-location__title {
+    @apply m-0 mb-2 text-[1.375rem] font-semibold tracking-tight text-forest-950;
+  }
+
+  .cottage-location__region {
+    @apply m-0 mb-4 text-base font-semibold text-forest-950;
+  }
+
+  .cottage-location__map-panel {
+    @apply mb-6 grid min-h-[min(52vh,24rem)] overflow-hidden rounded-xl border border-sand-200 bg-sand-50 shadow-sm lg:min-h-[28rem] lg:grid-cols-[1fr_minmax(260px,340px)];
+  }
+
+  .cottage-location__map-stage {
+    @apply relative min-h-[min(52vh,22rem)] bg-sand-200 lg:min-h-[28rem];
+  }
+
+  .cottage-location__map-loading {
+    @apply absolute inset-0 flex items-center justify-center text-sm text-forest-600;
+  }
+
+  .cottage-location__nearby-sidebar {
+    @apply max-h-[min(52vh,22rem)] overflow-y-auto bg-white text-forest-950 lg:max-h-[28rem];
+  }
+
+  .cottage-location__nearby-sidebar.region-explore-sidebar {
+    background-color: #fff;
+    color: theme('colors.forest.950');
+    border-color: theme('colors.sand.200');
+  }
+
+  .cottage-location__nearby-sidebar .region-explore-sidebar__heading {
+    border-color: theme('colors.sand.200');
+    color: theme('colors.forest.950');
+  }
+
+  .cottage-location__nearby-sidebar .region-explore-sidebar__heading span {
+    color: theme('colors.forest.950');
+  }
+
+  .cottage-location__nearby-sidebar .region-explore-sidebar__maps-link {
+    border-color: theme('colors.sand.200');
+    color: theme('colors.forest.950');
+  }
+
+  .cottage-location__nearby-sidebar .region-explore-sidebar__maps-link:hover {
+    color: theme('colors.forest.950');
+  }
+
+  .cottage-location__nearby-sidebar .nearby-place-sidebar-item--cottage,
+  .cottage-location__nearby-sidebar .nearby-place-sidebar-item--cottage a,
+  .cottage-location__nearby-sidebar .nearby-place-sidebar-item--cottage p {
+    color: theme('colors.forest.950');
+  }
+
+  .cottage-location__nearby-sidebar .nearby-place-sidebar-item--cottage a:hover {
+    color: theme('colors.forest.950');
+    opacity: 1;
+  }
+
+  .cottage-location__nearby-sidebar .region-explore-sidebar .nearby-place-sidebar-item--active {
+    background-color: transparent;
+    color: theme('colors.forest.950');
+  }
+
+  .cottage-location__nearby-sidebar li.border-sand-200 {
+    border-color: theme('colors.sand.200');
+  }
+
+  .nearby-place-sidebar-item__logo-wrap {
+    @apply flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-lg border border-sand-200 bg-white p-1.5;
+  }
+
+  .nearby-place-sidebar-item__logo {
+    @apply h-full w-full object-contain;
+  }
+
+  .cottage-detail-page--airbnb .cottage-location__nearby-sidebar .region-explore-sidebar__heading {
+    @apply font-semibold text-forest-950;
+    font-family: var(--cottage-airbnb-font);
+  }
+
+  .cottage-location__map {
+    @apply block h-72 w-full border-0 sm:h-96;
+  }
+
+  .cottage-location__directions-wrap {
+    @apply mb-6 mt-6 flex justify-center;
+  }
+
+  .cottage-location__directions {
+    @apply inline-flex min-w-[17.25rem] items-center justify-center rounded-full border-0 px-14 py-3.5 text-center text-base font-semibold text-white no-underline transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: var(--hero-brand-moment-bg);
+    background-color: var(--site-cta-burgundy);
+  }
+
+  .cottage-location__directions:hover {
+    background-color: #52100b;
+  }
+
+  .cottage-detail-page--airbnb .cottage-location__directions {
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-location__subheading {
+    @apply m-0 mb-2 text-base font-semibold text-forest-950;
+  }
+
+  .cottage-location__blurb {
+    @apply m-0 text-base font-normal leading-relaxed text-forest-900;
+  }
+
+  .cottage-host__title {
+    @apply m-0 mb-6 text-[1.375rem] font-semibold tracking-tight text-forest-950;
+  }
+
+  .cottage-host__card {
+    @apply flex flex-col gap-6 rounded-2xl border border-sand-200 bg-sand-50/40 p-6 sm:flex-row sm:items-start;
+  }
+
+  .cottage-host__avatar {
+    @apply flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-forest-900 text-sm font-semibold text-sand-50;
+  }
+
+  .cottage-host__name {
+    @apply m-0 text-lg font-semibold text-forest-950;
+  }
+
+  .cottage-host__badge {
+    @apply m-0 mt-1 text-sm text-forest-600;
+  }
+
+  .cottage-host__bio {
+    @apply m-0 mt-3 text-base font-normal leading-relaxed text-forest-900;
+  }
+
+  .cottage-host__message {
+    @apply mt-4 inline-flex rounded-lg border border-forest-800 px-5 py-2.5 text-sm font-semibold text-forest-950 no-underline hover:bg-sand-100;
+  }
+
+  .cottage-things-to-know__title {
+    @apply m-0 mb-6 text-[1.375rem] font-semibold tracking-tight text-forest-950 sm:mb-8;
+  }
+
+  .cottage-detail-page--airbnb .cottage-things-to-know__title {
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-things-to-know__grid {
+    @apply grid grid-cols-1 gap-x-16 gap-y-10 border-t border-sand-200 pt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14;
+  }
+
+  .cottage-things-to-know__card {
+    @apply min-w-0 pr-2;
+  }
+
+  .cottage-things-to-know__icon {
+    @apply mb-3 flex h-8 items-start justify-start;
+  }
+
+  .cottage-things-to-know__emoji {
+    @apply text-[1.625rem] leading-none;
+    font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  }
+
+  .cottage-things-to-know__safety-badge {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white;
+    background-color: #e31c5f;
+  }
+
+  .cottage-things-to-know__heading {
+    @apply m-0 mb-2 text-[0.9375rem] font-semibold leading-[1.35] text-forest-950 sm:text-base;
+  }
+
+  .cottage-detail-page--airbnb .cottage-things-to-know__heading,
+  .cottage-detail-page--airbnb .cottage-things-to-know__text,
+  .cottage-detail-page--airbnb .cottage-things-to-know__more {
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-things-to-know__text {
+    @apply m-0 text-sm font-normal leading-[1.43] text-forest-600;
+  }
+
+  .cottage-things-to-know__more {
+    @apply mt-3 inline-block cursor-pointer border-0 bg-transparent p-0 text-left text-sm font-semibold text-forest-950 underline decoration-forest-950 underline-offset-[3px];
+  }
+
+  .cottage-things-to-know__more:hover {
+    @apply text-forest-800;
+  }
+
+  .cottage-amenities-modal__intro {
+    @apply m-0 mb-5 text-base font-normal leading-relaxed text-forest-700;
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-amenities-modal__list--plain {
+    @apply list-disc space-y-3 pl-5;
+  }
+
+  .cottage-amenities-modal__bullet {
+    @apply text-base font-normal leading-relaxed text-forest-900;
+    font-family: var(--cottage-airbnb-font, inherit);
+  }
+
+  .cottage-amenities-modal__footer-link {
+    @apply m-0 mt-6 border-t border-sand-200 pt-5 text-base;
+  }
+
+  .cottage-things-to-know__link {
+    @apply text-forest-900 underline decoration-forest-500;
+  }
+
+  .cottage-amenity-highlights {
+    @apply mb-0 border-0 pb-0;
+  }
+
+  .cottage-detail-hero-grid__mosaic {
+    @apply relative;
+  }
+
+  .cottage-detail-page--airbnb .cottage-faq-section__title {
+    @apply text-[1.375rem] font-semibold tracking-tight text-forest-950;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-hero-grid__title {
+    @apply font-semibold tracking-tight text-forest-950;
+    letter-spacing: -0.02em;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-hero-grid__action {
+    @apply font-semibold text-forest-950;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights__title {
+    @apply text-[1.375rem] font-semibold tracking-tight text-forest-950;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlight__label {
+    @apply font-medium text-forest-900;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlight__icon {
+    @apply text-forest-800;
+  }
+
+  .cottage-detail-page--airbnb .cottage-faq-column {
+    @apply border-sand-200;
+  }
+
+  .cottage-detail-page--airbnb .cottage-faq-item {
+    @apply border-sand-200;
+  }
+
+  .cottage-detail-page--airbnb .cottage-faq-item__trigger {
+    @apply hover:bg-sand-50;
+  }
+
+  .cottage-detail-page--airbnb .cottage-faq-item__question {
+    @apply font-semibold text-forest-950;
+  }
+
+  .cottage-detail-page--airbnb .cottage-faq-item__chevron {
+    @apply text-forest-600;
+  }
+
+  .cottage-detail-page--airbnb .cottage-faq-item__answer {
+    @apply border-sand-200 text-forest-600;
+  }
+
+  .cottage-detail-page--airbnb .site-header-book {
+    @apply border border-sand-200/80 shadow-sm;
+    font-family: inherit;
+    color: var(--site-cta-burgundy);
+    background-color: #fff;
+  }
+
+  .cottage-detail-page--airbnb .site-header-book:hover {
+    color: #52100b;
+    background-color: #fff;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-mobile-booking-bar {
+    @apply border-0 shadow-[0_-4px_20px_rgba(12,20,16,0.2)];
+    background-color: var(--site-cta-burgundy);
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-mobile-booking-bar__price {
+    @apply text-[var(--hero-brand-moment-bg)] decoration-[var(--hero-brand-moment-bg)];
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-mobile-booking-bar__meta {
+    @apply text-white/90;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-mobile-booking-bar__dates-hit {
+    @apply text-[var(--hero-brand-moment-bg)] decoration-[var(--hero-brand-moment-bg)];
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-mobile-booking-bar__reserve {
+    @apply border border-sand-200/80 font-bold shadow-sm;
+    color: var(--site-cta-burgundy);
+    background-color: #fff;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-mobile-booking-bar__reserve:not(:disabled):active {
+    color: #52100b;
+    background-color: #fff;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-mobile-booking-bar__reserve--save {
+    @apply border border-sand-200/80 font-bold shadow-sm;
+    color: var(--site-cta-burgundy);
+    background-color: #fff;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-mobile-booking-bar__reserve--save:not(:disabled):active {
+    color: #52100b;
+    background-color: #fff;
+  }
+
+  .cottage-detail-page:not(.cottage-detail-page--airbnb) .site-header-book {
     font-family: inherit;
   }
 
@@ -1441,39 +2334,31 @@
   }
 
   .cottage-amenity-highlights {
-    @apply mb-6 sm:mb-8;
+    @apply mb-8 border-b border-sand-200 pb-8 sm:mb-10 sm:pb-10;
   }
 
   .cottage-amenity-highlights__title {
-    @apply m-0 mb-4 text-lg font-bold text-forest-950 sm:mb-5 sm:text-xl;
+    @apply m-0 mb-6 text-[1.375rem] font-semibold leading-tight text-forest-950 sm:mb-8 sm:text-[1.5rem];
   }
 
   .cottage-amenity-highlights__grid {
-    @apply m-0 flex list-none flex-wrap gap-3 p-0;
+    @apply m-0 grid list-none grid-cols-1 gap-x-10 gap-y-4 p-0 sm:grid-cols-2 sm:gap-y-5;
   }
 
   .cottage-amenity-highlight {
-    @apply inline-flex max-w-full items-center gap-3 rounded-lg border border-sand-200 bg-white px-4 py-3 shadow-sm;
+    @apply flex min-w-0 items-center gap-4;
   }
 
-  .cottage-amenity-highlight__icon-wrap {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sand-100 text-forest-800;
+  .cottage-amenity-highlight__icon {
+    @apply flex h-6 w-6 shrink-0 items-center justify-center text-forest-800;
   }
 
-  .cottage-amenity-highlight__icon-wrap svg {
-    @apply h-5 w-5;
-  }
-
-  .cottage-amenity-highlight__body {
-    @apply min-w-0 text-left;
+  .cottage-amenity-highlight__icon svg {
+    @apply h-6 w-6;
   }
 
   .cottage-amenity-highlight__label {
-    @apply block text-sm font-semibold leading-snug text-forest-950;
-  }
-
-  .cottage-amenity-highlight__detail {
-    @apply mt-0.5 block text-xs leading-snug text-forest-600;
+    @apply text-base font-normal leading-snug text-forest-900;
   }
 
   .cottage-about {
@@ -1720,25 +2605,164 @@
     @apply mt-2 text-center text-xs tabular-nums text-forest-500;
   }
 
-  .cottage-detail-hero {
-    @apply relative w-full bg-forest-950;
+  .cottage-detail-hero-grid__toolbar {
+    @apply mb-0 flex flex-col gap-3 sm:mb-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6 lg:order-1 lg:mb-3 lg:mt-0;
   }
 
-  .cottage-detail-hero__frame {
-    @apply relative w-full max-w-full overflow-hidden;
-    height: min(72vh, 45rem);
-    min-height: min(38vh, 17.5rem);
+  .cottage-detail-hero-grid__title {
+    @apply m-0 min-w-0 text-[1.625rem] font-semibold leading-tight text-forest-950 sm:text-[1.75rem] md:text-[1.875rem];
   }
 
-  @media (min-width: 640px) {
-    .cottage-detail-hero__frame {
-      min-height: min(48vh, 27.5rem);
+  .cottage-detail-hero-grid__actions {
+    @apply flex shrink-0 items-center gap-3 sm:gap-4;
+  }
+
+  .cottage-detail-hero-grid__actions--desktop {
+    @apply hidden lg:flex;
+  }
+
+  .cottage-detail-hero-grid__mobile-share {
+    @apply absolute right-3 top-3 z-[6] inline-flex h-9 w-9 items-center justify-center rounded-full border-0 p-0 text-forest-950/85 shadow-sm backdrop-blur-sm;
+    background-color: rgb(255 255 255 / 0.58);
+  }
+
+  .cottage-detail-hero-grid__mobile-share:active {
+    background-color: rgb(255 255 255 / 0.78);
+  }
+
+  .cottage-detail-hero-grid__action {
+    @apply inline-flex items-center gap-2 rounded-lg border border-forest-900/15 bg-white px-3 py-2 text-sm font-semibold text-forest-950 no-underline shadow-sm transition hover:bg-sand-50;
+  }
+
+  .cottage-detail-hero-grid__mosaic {
+    @apply grid h-[min(52vw,22rem)] grid-cols-1 grid-rows-2 gap-2 overflow-hidden rounded-xl sm:h-[min(42vw,28rem)] sm:grid-cols-2 sm:grid-rows-2 sm:gap-2;
+  }
+
+  .cottage-detail-hero-grid__mosaic--video-only {
+    @apply grid-rows-1 sm:grid-cols-1;
+  }
+
+  .cottage-detail-hero-grid__mosaic--video-only .cottage-detail-hero-grid__main {
+    @apply col-span-1 row-span-1;
+  }
+
+  .cottage-detail-hero-grid__main {
+    @apply relative col-span-1 row-span-1 min-h-0 overflow-hidden bg-forest-950 sm:col-span-1 sm:row-span-2;
+  }
+
+  .cottage-detail-hero-grid__video {
+    @apply absolute inset-0 h-full w-full object-cover object-center;
+  }
+
+  .cottage-detail-hero-grid__thumbs {
+    @apply col-span-1 row-span-1 grid min-h-0 grid-cols-2 grid-rows-2 gap-2 sm:col-start-2 sm:row-span-2 sm:row-start-1;
+  }
+
+  .cottage-detail-hero-grid__thumb {
+    @apply relative m-0 min-h-0 w-full cursor-pointer overflow-hidden border-0 bg-sand-100 p-0;
+  }
+
+  .cottage-detail-hero-grid__thumb-image {
+    @apply block h-full w-full object-cover object-center transition duration-200;
+  }
+
+  .cottage-detail-hero-grid__thumb:hover .cottage-detail-hero-grid__thumb-image {
+    @apply scale-[1.03];
+  }
+
+  .cottage-detail-hero-grid__media-tile {
+    @apply relative overflow-hidden;
+  }
+
+  .cottage-detail-hero-grid__show-all {
+    @apply pointer-events-none absolute bottom-3 right-3 z-[3] inline-flex items-center gap-2 rounded-md border border-sand-200 bg-white px-3 py-2 text-xs font-semibold text-forest-950 shadow-sm sm:text-sm;
+  }
+
+  .cottage-detail-hero-grid__show-all--btn {
+    @apply pointer-events-auto cursor-pointer border-0;
+  }
+
+  .cottage-detail-hero-grid__mosaic--desktop {
+    @apply hidden lg:order-2 lg:grid;
+  }
+
+  .cottage-detail-hero-grid__mobile-stack {
+    --cottage-hero-sheet-overlap: 2rem;
+    @apply relative order-first w-full max-w-full lg:contents;
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .cottage-detail-hero-grid__mobile-stack {
+      --cottage-hero-sheet-overlap: 2.25rem;
     }
   }
 
-  .cottage-detail-hero__image,
-  .cottage-detail-hero__video {
+  .cottage-detail-hero-grid__mobile-carousel-stage .cottage-detail-hero-grid__mobile-chrome {
+    @apply pointer-events-none absolute inset-0 z-20;
+  }
+
+  .cottage-detail-hero-grid__mobile-carousel-stage .cottage-detail-hero-grid__mobile-counter {
+    @apply pointer-events-none absolute left-3 m-0 rounded-md bg-black/55 px-2 py-1 text-xs font-medium tabular-nums text-white;
+    bottom: calc(var(--cottage-hero-sheet-overlap, 2rem) + 0.75rem);
+  }
+
+  .cottage-detail-hero-grid__mobile-carousel-stage .cottage-detail-hero-grid__show-all--btn {
+    @apply pointer-events-auto absolute right-3 z-20 inline-flex items-center gap-2 rounded-full border-0 bg-white/65 px-3.5 py-2 text-xs font-semibold text-forest-950/90 shadow-sm backdrop-blur-sm;
+    bottom: calc(var(--cottage-hero-sheet-overlap, 2rem) + 0.75rem);
+  }
+
+  .cottage-detail-hero-grid__mobile-carousel-stage .cottage-detail-hero-grid__show-all--btn:active {
+    background-color: rgb(255 255 255 / 0.82);
+  }
+
+  .cottage-detail-hero-grid__mobile-carousel {
+    @apply mb-0 w-full max-w-full lg:hidden;
+  }
+
+  .cottage-detail-hero-grid__mobile-carousel-stage {
+    @apply relative overflow-hidden rounded-none;
+  }
+
+  .cottage-detail-hero-grid__mobile-track {
+    @apply w-full transition-transform duration-300 ease-out;
+  }
+
+  .cottage-detail-hero-grid__mobile-slide {
+    flex: 0 0 100%;
+  }
+
+  .cottage-detail-hero-grid__mobile-frame {
+    @apply relative aspect-[16/10] w-full overflow-hidden bg-forest-950;
+  }
+
+  .cottage-detail-hero-grid__mobile-image {
     @apply absolute inset-0 h-full w-full object-cover object-center;
+  }
+
+  @media (min-width: 1024px) {
+    .cottage-detail-hero-grid__mosaic {
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      height: min(32rem, 56vh);
+    }
+
+    .cottage-detail-hero-grid__main {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+
+    .cottage-detail-hero-grid__thumb .cottage-detail-hero-grid__show-all {
+      @apply hidden;
+    }
+
+    .cottage-detail-hero-grid__thumb:last-child .cottage-detail-hero-grid__show-all {
+      @apply inline-flex;
+    }
+
+    .cottage-detail-hero-grid__thumbs {
+      grid-column: 2 / span 2;
+      grid-row: 1 / span 2;
+    }
   }
 
   .booking-panel {
@@ -2005,6 +3029,31 @@
   .region-explore-sidebar li.nearby-place-sidebar-item--active a.font-display,
   .region-explore-sidebar li.nearby-place-sidebar-item--active p.font-display {
     color: var(--header-book-fg);
+  }
+
+  .cottage-location__nearby-sidebar.region-explore-sidebar,
+  .cottage-location__nearby-sidebar.region-explore-sidebar :where(p, a, span, li) {
+    color: #000000;
+  }
+
+  .cottage-location__nearby-sidebar.region-explore-sidebar .region-explore-sidebar__heading,
+  .cottage-location__nearby-sidebar.region-explore-sidebar .region-explore-sidebar__heading span,
+  .cottage-location__nearby-sidebar.region-explore-sidebar .region-explore-sidebar__maps-link,
+  .cottage-location__nearby-sidebar.region-explore-sidebar a.font-display,
+  .cottage-location__nearby-sidebar.region-explore-sidebar .font-display {
+    color: #000000;
+  }
+
+  .cottage-location__nearby-sidebar.region-explore-sidebar a:hover,
+  .cottage-location__nearby-sidebar.region-explore-sidebar a.font-display:hover,
+  .cottage-location__nearby-sidebar.region-explore-sidebar .region-explore-sidebar__maps-link:hover {
+    color: #000000;
+    opacity: 1;
+  }
+
+  .cottage-location__nearby-sidebar.region-explore-sidebar .nearby-place-sidebar-item--active {
+    background-color: transparent;
+    color: #000000;
   }
 
   .story-body {

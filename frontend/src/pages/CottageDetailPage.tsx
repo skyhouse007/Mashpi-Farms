@@ -2,23 +2,19 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api } from '../api';
 import type { Cottage } from '../types';
-import { CottageAboutProperty } from '../components/CottageAboutProperty';
-import { CottageAmenityBadges } from '../components/CottageAmenityBadges';
+import { CottageDescriptionBlock } from '../components/CottageDescriptionBlock';
 import { CottageDetailAmenities } from '../components/CottageDetailAmenities';
-import { CottageDetailGallery } from '../components/CottageDetailGallery';
-import { CottageDetailHeroSlider } from '../components/CottageDetailHeroSlider';
-import { CottageHouseRules } from '../components/CottageHouseRules';
+import { CottageDetailBookingAside } from '../components/CottageDetailBookingAside';
+import { CottageDetailBookingProvider } from '../components/CottageDetailBookingContext';
+import { CottageDetailMobileBooking } from '../components/CottageDetailMobileBooking';
+import { CottageDetailHeroGrid } from '../components/CottageDetailHeroGrid';
+import { CottageDetailMeta } from '../components/CottageDetailMeta';
+import { CottageListingHighlights } from '../components/CottageListingHighlights';
+import { CottageLocationSection } from '../components/CottageLocationSection';
+import { CottagePropertyAmenities } from '../components/CottagePropertyAmenities';
+import { CottageThingsToKnow } from '../components/CottageThingsToKnow';
 import { FaqAccordion } from '../components/FaqAccordion';
-import {
-  bhkLabel,
-  cottageAreaSqFt,
-  cottageDisplayName,
-  cottageTaxesPerNight,
-  formatCottageAreaSqFt,
-  formatCottagePriceInr,
-  getCottageBySlug,
-  normalizeCottage,
-} from '../data/cottagesFallback';
+import { getCottageBySlug, normalizeCottage } from '../data/cottagesFallback';
 
 export function CottageDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -56,79 +52,46 @@ export function CottageDetailPage() {
     return <div className="cottage-detail-page section-pad text-center">Loading cottage…</div>;
   }
 
-  const areaSqFt = cottageAreaSqFt(cottage);
-
   return (
-    <div className="cottage-detail-page">
-      <CottageDetailHeroSlider cottageSlug={cottage.slug} cottageName={cottage.name} />
+    <CottageDetailBookingProvider cottage={cottage}>
+      <div className="cottage-detail-page cottage-detail-page--airbnb cottage-detail-page--mobile-booking-bar">
+        <CottageDetailHeroGrid cottage={cottage} />
+        <section className="cottage-detail-shell section-pad max-w-7xl mx-auto">
+          <div className="cottage-detail-layout">
+            <div className="cottage-detail-layout__main">
+              <CottageDetailMeta cottage={cottage} className="cottage-detail-meta--layout" />
 
-      <section className="cottage-detail-content section-pad max-w-7xl mx-auto">
-        <header className="cottage-detail-content__header mb-10 sm:mb-12 md:mb-14">
-          <div className="cottage-detail-content__header-row">
-            <div className="cottage-detail-content__header-main">
-              <h1 className="heading-display">{cottageDisplayName(cottage)}</h1>
-              <p className="cottage-detail-content__room-meta">
-                {bhkLabel(cottage.bedrooms)} · {cottage.bedrooms} bedroom{cottage.bedrooms > 1 ? 's' : ''} · Up to{' '}
-                {cottage.maxGuests} guests
-              </p>
-              {cottage.tagline ? (
-                <p className="cottage-detail-content__tagline">{cottage.tagline}</p>
-              ) : null}
-              <p className="cottage-detail-content__scarcity">We have 1 left at this price</p>
-            </div>
-            <div className="cottage-detail-content__offer">
-              <p className="cottage-detail-content__offer-meta">
-                Per night · Up to {cottage.maxGuests} guest{cottage.maxGuests > 1 ? 's' : ''}
-              </p>
-              <p className="cottage-detail-content__offer-price">
-                {formatCottagePriceInr(cottage.pricePerNight)}
-              </p>
-              <p className="cottage-detail-content__offer-taxes">
-                + {formatCottagePriceInr(cottageTaxesPerNight(cottage.pricePerNight))} taxes and fees
-              </p>
-              <Link
-                to={`/reservations?cottage=${encodeURIComponent(cottage.slug)}`}
-                className="cottage-detail-content__availability-cta site-header-book"
-              >
-                See availability
-                <span className="cottage-detail-content__availability-chevron" aria-hidden>
-                  ›
-                </span>
-              </Link>
-            </div>
-          </div>
-        </header>
+              <CottageListingHighlights cottage={cottage} />
 
-        <div className="w-full space-y-12">
-          <div className="cottage-detail-content__intro">
-            <h2 className="reservations-rate-row__heading mb-4 sm:mb-5">Welcome to {cottage.name}</h2>
-            <CottageAmenityBadges amenities={cottage.amenities} />
-            <CottageAboutProperty cottage={cottage} />
-            {areaSqFt != null && (
-              <p className="cottage-detail-content__area">
-                <span className="cottage-detail-content__area-label">Total area:</span>{' '}
-                {formatCottageAreaSqFt(areaSqFt)}
+            <CottageDescriptionBlock cottage={cottage} />
+            <CottagePropertyAmenities />
+            <hr className="cottage-detail-divider" />
+
+            <CottageDetailAmenities cottage={cottage} />
+
+            <section id="faq" className="cottage-detail-reviews scroll-mt-28">
+              <h2 className="cottage-faq-section__title">What guests are saying</h2>
+              <p className="cottage-detail-reviews__lead">
+                Questions from past guests — answers from the Mashpi team.
               </p>
-            )}
-            <CottageDetailGallery cottage={cottage} />
+              <FaqAccordion faqs={cottage.faqs || []} layout="two-column" />
+            </section>
+
+            <CottageLocationSection />
           </div>
 
-          <CottageDetailAmenities cottage={cottage} />
-
-          <div id="faq" className="cottage-detail-content__faq">
-            <h2 className="cottage-faq-section__title">FAQs about {cottage.name}</h2>
-            <FaqAccordion faqs={cottage.faqs || []} layout="two-column" />
-          </div>
-
-          <CottageHouseRules cottage={cottage} />
-
-          <div className="cottage-detail-content__cta">
-            <Link to={`/reservations?cottage=${encodeURIComponent(cottage.slug)}`} className="site-header-book">
-              Book now
-            </Link>
-          </div>
+          <aside
+            className="cottage-detail-layout__aside hidden lg:block lg:sticky lg:top-10 lg:z-30 lg:self-start"
+            aria-label="Booking"
+          >
+            <CottageDetailBookingAside />
+          </aside>
         </div>
+
+        <CottageThingsToKnow cottage={cottage} className="cottage-detail-layout__full" />
       </section>
+      <CottageDetailMobileBooking />
     </div>
+    </CottageDetailBookingProvider>
   );
 }

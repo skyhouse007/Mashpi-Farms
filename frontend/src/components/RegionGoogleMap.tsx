@@ -30,8 +30,8 @@ function MarkerDot({ active, variant }: { active: boolean; variant: 'farm' | 'pl
       style={{
         width: size,
         height: size,
-        backgroundColor: farm ? '#1d3629' : active ? '#c9a962' : '#2563eb',
-        borderColor: farm ? '#c9a962' : active ? '#1d3629' : '#1d4ed8',
+        backgroundColor: farm ? '#1d3629' : active ? '#c9a962' : '#171717',
+        borderColor: farm ? '#c9a962' : active ? '#1d3629' : '#0c1410',
       }}
     />
   );

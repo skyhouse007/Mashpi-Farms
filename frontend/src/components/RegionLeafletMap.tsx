@@ -52,9 +52,9 @@ export function RegionLeafletMap({ places, hoveredId, onHover, onHoverEnd }: Reg
             center={[place.lat, place.lng]}
             radius={active ? 12 : 9}
             pathOptions={{
-              color: active ? '#1d3629' : '#1d4ed8',
+              color: active ? '#1d3629' : '#0c1410',
               weight: active ? 3 : 2,
-              fillColor: active ? '#c9a962' : '#2563eb',
+              fillColor: active ? '#c9a962' : '#171717',
               fillOpacity: 0.95,
             }}
             eventHandlers={{

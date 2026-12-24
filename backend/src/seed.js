@@ -115,7 +115,7 @@ Aranya: your home in the heart of nature.`,
     bedrooms: 1,
     areaSqFt: 1100,
     pricePerNight: 14999,
-    checkInTime: '15:00',
+    checkInTime: '14:00',
     checkOutTime: '11:00',
     featured: true,
     faqs: [

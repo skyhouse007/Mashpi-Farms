@@ -1,4 +1,5 @@
 import type { Cottage } from '../types';
+import { cottagePropertyAmenityPreviewLabels } from './cottagePropertyAmenities';
 
 /** Farm experiences shown in the amenities video slideshow (and guest highlights). */
 export const COTTAGE_AMENITIES = [
@@ -122,6 +123,60 @@ export function cottageTaxesPerNight(pricePerNight: number): number {
 export function cottageDisplayName(cottage: { name: string; nameKannada?: string }) {
   const kn = cottage.nameKannada?.trim() || KANNADA_BY_NAME[cottage.name];
   return kn ? `${cottage.name} (${kn})` : cottage.name;
+}
+
+export const COTTAGE_LOCATION_SUBTITLE = 'Entire cottage';
+
+export {
+  COTTAGE_PROPERTY_AMENITY_SECTIONS,
+  cottagePropertyAmenityPreviewLabels,
+  cottagePropertyAmenityTotalCount,
+  type CottagePropertyAmenityItem,
+  type CottagePropertyAmenitySection,
+} from './cottagePropertyAmenities';
+
+export function cottagePropertyAmenityLabels(): readonly string[] {
+  return cottagePropertyAmenityPreviewLabels();
+}
+
+export type CottageListingHighlight = {
+  id: string;
+  title: string;
+  detail: string;
+};
+
+export function cottageListingHighlights(cottage: {
+  name: string;
+  tagline?: string;
+  bedrooms: number;
+}): CottageListingHighlight[] {
+  const bhk = cottage.bedrooms >= 2 ? 'Two-bedroom' : 'One-bedroom';
+  return [
+    {
+      id: 'top',
+      title: 'Top rated on Mashpi Farms',
+      detail: 'Guests love the calm cottages, farm breakfasts, and estate pool among stays near Bengaluru.',
+    },
+    {
+      id: 'hills',
+      title: 'Near the Nandi Hills foothills',
+      detail: 'Open countryside, village walks, and an easy drive from Bengaluru in about 90 minutes.',
+    },
+    {
+      id: 'cottage',
+      title: `${bhk} cottage with private outdoor space`,
+      detail: cottage.tagline || 'Deck, lawn, or garden for slow mornings and unhurried evenings.',
+    },
+    {
+      id: 'host',
+      title: 'Responsive hosting from Mashpi',
+      detail: 'On-site team for check-in, meals, and farm tours throughout your stay.',
+    },
+  ];
+}
+
+export function cottageLocationBlurb() {
+  return 'Mashpi Farms sits on a regenerative homestead in Kotaladinne, Karnataka — roughly 90 minutes north of Bengaluru and Kempegowda International Airport. Nandi Hills, village markets, and quiet country roads are an easy drive away.';
 }
 
 /** Single flowing block — no blank-line gaps from seed longDescription newlines. */
@@ -277,7 +332,7 @@ Aranya: your home in the heart of nature.`,
     bedrooms: 1,
     areaSqFt: 1100,
     pricePerNight: 14999,
-    checkInTime: '15:00',
+    checkInTime: '14:00',
     checkOutTime: '11:00',
     faqs: [
       {

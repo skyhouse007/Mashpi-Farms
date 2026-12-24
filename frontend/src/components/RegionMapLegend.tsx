@@ -15,7 +15,7 @@ export function NearbyVisitMapLegendDot({ className = '' }: { className?: string
   return (
     <span
       title="Nearby visit on map"
-      className={`w-4 h-4 rounded-full bg-[#2563eb] border-2 border-[#1d4ed8] inline-block shrink-0 shadow-sm ${className}`}
+      className={`inline-block h-4 w-4 shrink-0 rounded-full border-2 border-[#0c1410] bg-[#171717] shadow-sm ${className}`}
       aria-hidden
     />
   );

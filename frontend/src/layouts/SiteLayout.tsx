@@ -40,6 +40,19 @@ export function SiteLayout() {
         }`}
       >
         <div className="site-header__bar">
+          <Link
+            to="/"
+            className="site-header__logo-link"
+            aria-label="Mashpi Farms — home"
+          >
+            <img
+              src={mediaUrl('/mashpi-logo.png?v=3')}
+              alt="Mashpi Farms — Back to the roots"
+              className="site-logo--header-center bg-transparent"
+              decoding="async"
+            />
+          </Link>
+
           <div className="site-header__side site-header__side--start hidden md:flex">
             {clerkAuth && (
               <Show when="signed-in">
@@ -64,18 +77,7 @@ export function SiteLayout() {
             )}
           </div>
 
-          <Link
-            to="/"
-            className="site-header__logo-link"
-            aria-label="Mashpi Farms — home"
-          >
-            <img
-              src={mediaUrl('/mashpi-logo.png?v=3')}
-              alt="Mashpi Farms — Back to the roots"
-              className="site-logo--header-center bg-transparent"
-              decoding="async"
-            />
-          </Link>
+          <div className="site-header__bar-spacer" aria-hidden />
 
           <div className="site-header__side site-header__side--end">
             <Link to="/reservations" className="site-header-book">

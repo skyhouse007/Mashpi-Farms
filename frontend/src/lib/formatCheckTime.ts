@@ -10,3 +10,10 @@ export function formatCheckTime12h(time: string | undefined): string {
   const minutes = Number.isFinite(m) ? `:${String(m).padStart(2, '0')}` : ':00';
   return `${hour12}${minutes} ${period}`;
 }
+
+/** Guest-facing times like Airbnb listing copy (lowercase am/pm). */
+export function formatCheckTimeAirbnb(time: string | undefined): string {
+  const formatted = formatCheckTime12h(time);
+  if (!formatted) return '';
+  return formatted.replace(/ AM$/, ' am').replace(/ PM$/, ' pm');
+}
