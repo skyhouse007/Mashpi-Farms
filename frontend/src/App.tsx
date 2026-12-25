@@ -8,6 +8,7 @@ import { MapsNearbyPage } from './pages/MapsNearbyPage';
 import { CottagesPage } from './pages/CottagesPage';
 import { ReservationsPage } from './pages/ReservationsPage';
 import { CottageDetailPage } from './pages/CottageDetailPage';
+import { RequestToBookPage } from './pages/RequestToBookPage';
 import { ExperienceDetailPage } from './pages/ExperienceDetailPage';
 import { BookingSuccessPage } from './pages/BookingSuccessPage';
 import { BookingCancelPage } from './pages/BookingCancelPage';
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="maps-nearby" element={<MapsNearbyPage />} />
         <Route path="cottages" element={<CottagesPage />} />
         <Route path="reservations" element={<ReservationsPage />} />
+        <Route path="cottages/:slug/book" element={<RequestToBookPage />} />
         <Route path="cottages/:slug" element={<CottageDetailPage />} />
         <Route path="experiences/:slug" element={<ExperienceDetailPage />} />
         <Route path="booking/success" element={<BookingSuccessPage />} />

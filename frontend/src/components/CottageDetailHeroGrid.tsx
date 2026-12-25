@@ -3,7 +3,7 @@ import type { Cottage } from '../types';
 import { cottageDisplayName, cottageGalleryPaths, cottageHeroVideoPath } from '../data/cottagesFallback';
 import { CottageDetailMeta } from './CottageDetailMeta';
 import { CottageDetailHeroMobileCarousel } from './CottageDetailHeroMobileCarousel';
-import { ImageLightbox } from './ImageLightbox';
+import { CottagePhotoTour } from './CottagePhotoTour';
 import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 import { SiteImage } from './SiteMedia';
 
@@ -49,16 +49,19 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
   const displayName = cottageDisplayName(cottage);
   const videoPath = cottageHeroVideoPath(cottage.slug);
 
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [photoTourOpen, setPhotoTourOpen] = useState(false);
+  const [photoTourStartIndex, setPhotoTourStartIndex] = useState(0);
+  const [photoTourOverview, setPhotoTourOverview] = useState(false);
   useEffect(() => {
-    setLightboxOpen(false);
-    setLightboxIndex(0);
+    setPhotoTourOpen(false);
+    setPhotoTourStartIndex(0);
+    setPhotoTourOverview(false);
   }, [cottage.slug]);
 
-  const openLightbox = (index: number) => {
-    setLightboxIndex(index);
-    setLightboxOpen(true);
+  const openPhotoTour = (index: number, startInOverview = false) => {
+    setPhotoTourStartIndex(index);
+    setPhotoTourOverview(startInOverview);
+    setPhotoTourOpen(true);
   };
 
   const onShare = async () => {
@@ -78,10 +81,6 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
     }
   };
 
-  const lightboxSrc = photos[lightboxIndex];
-  const lightboxAlt =
-    lightboxIndex === 0 ? `${cottage.name} at Mashpi Farms` : `${cottage.name} photo ${lightboxIndex + 1}`;
-
   return (
     <section className="cottage-detail-hero-grid section-pad max-w-7xl mx-auto" aria-labelledby="cottage-detail-hero-title">
       <div className="cottage-detail-hero-grid__mobile-stack lg:contents">
@@ -91,7 +90,7 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
           videoPath={videoPath}
           photos={photos}
           onShare={() => void onShare()}
-          onOpenGallery={openLightbox}
+          onOpenGallery={(index) => openPhotoTour(index, true)}
         />
 
         <div className="cottage-detail-hero-grid__toolbar cottage-detail-hero-grid__toolbar--mobile-sheet">
@@ -136,7 +135,7 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
                   key={`${src}-${i}`}
                   type="button"
                   className="cottage-detail-hero-grid__thumb cottage-detail-hero-grid__media-tile"
-                  onClick={() => openLightbox(photoIndex)}
+                  onClick={() => openPhotoTour(photoIndex, isLast)}
                   aria-label={`Show all ${photos.length} photos`}
                 >
                   <SiteImage
@@ -154,22 +153,14 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
         ) : null}
       </div>
 
-      {photos.length > 0 && lightboxSrc ? (
-        <ImageLightbox
-          open={lightboxOpen}
-          src={lightboxSrc}
-          alt={lightboxAlt}
-          onClose={() => setLightboxOpen(false)}
-          onPrev={
-            photos.length > 1
-              ? () => setLightboxIndex((i) => (i <= 0 ? photos.length - 1 : i - 1))
-              : undefined
-          }
-          onNext={
-            photos.length > 1
-              ? () => setLightboxIndex((i) => (i >= photos.length - 1 ? 0 : i + 1))
-              : undefined
-          }
+      {photos.length > 0 ? (
+        <CottagePhotoTour
+          open={photoTourOpen}
+          onClose={() => setPhotoTourOpen(false)}
+          cottage={cottage}
+          startPhotoIndex={photoTourStartIndex}
+          startInOverview={photoTourOverview}
+          onShare={() => void onShare()}
         />
       ) : null}
     </section>

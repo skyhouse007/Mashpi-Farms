@@ -36,8 +36,6 @@ export function CottageDetailMobileBookingSheets() {
     draftNights,
     draftNightCount,
     roomTotal,
-    draftRoomTotal,
-    draftGstTotal,
     displayTotalWithGst,
     cottage,
     reserve,
@@ -99,6 +97,7 @@ export function CottageDetailMobileBookingSheets() {
               }
               right={<span className="tabular-nums">{formatCottagePriceInr(roomTotal)}</span>}
             />
+            <p className="cottage-mobile-booking-sheet__inclusive-note">Inclusive of taxes</p>
             <hr className="cottage-mobile-booking-sheet__divider" />
             <div className="cottage-mobile-booking-sheet__dates-block">
               <div>
@@ -140,18 +139,9 @@ export function CottageDetailMobileBookingSheets() {
                   {overviewNights} night{overviewNights !== 1 ? 's' : ''} × {formatCottagePriceInr(cottage.pricePerNight)}
                 </span>
               }
-              right={<span className="tabular-nums">{formatCottagePriceInr(draftRoomTotal)}</span>}
+              right={<span className="tabular-nums">{formatCottagePriceInr(displayTotalWithGst)}</span>}
             />
-            {draftGstTotal > 0 ? (
-              <SplitRow
-                left={<span>Taxes and fees</span>}
-                right={<span className="tabular-nums">{formatCottagePriceInr(draftGstTotal)}</span>}
-              />
-            ) : null}
-            <SplitRow
-              left={<span className="font-semibold text-forest-950">Total</span>}
-              right={<span className="tabular-nums font-semibold text-forest-950">{formatCottagePriceInr(displayTotalWithGst)}</span>}
-            />
+            <p className="cottage-mobile-booking-sheet__inclusive-note">Inclusive of taxes</p>
             <hr className="cottage-mobile-booking-sheet__divider" />
             <div className="cottage-mobile-booking-sheet__dates-block">
               <div>

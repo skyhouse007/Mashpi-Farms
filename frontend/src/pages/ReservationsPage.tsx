@@ -319,9 +319,12 @@ function ReservationsFlow({
     async (intent: BookIntent) => {
       if (intent.checkIn) setCheckIn(intent.checkIn);
       if (intent.checkOut) setCheckOut(intent.checkOut);
+      if (intent.guests != null && intent.guests > 0) {
+        setRooms([{ adults: intent.guests, children: 0 }]);
+      }
       if (nightsBetween(intent.checkIn, intent.checkOut) < 1) {
         setSearchError('Your saved dates are invalid. Please search again.');
-        return;
+        return false;
       }
       setSearching(true);
       setSearchError('');
@@ -333,9 +336,10 @@ function ReservationsFlow({
         if (!chosen) {
           setSearchError('That room is not available for your dates. Pick another room or change dates.');
           setStep('select');
-          return;
+          return false;
         }
         proceedToGuestStep(intent.slug);
+        return true;
       } finally {
         setSearching(false);
       }
@@ -344,10 +348,10 @@ function ReservationsFlow({
   );
 
   useEffect(() => {
-    if (!guestSignedIn) return;
     const intent = consumeBookIntent();
-    if (intent) void resumeBookIntent(intent);
-  }, [guestSignedIn, resumeBookIntent]);
+    if (!intent) return;
+    void resumeBookIntent(intent);
+  }, [resumeBookIntent]);
 
   const totalAdults = rooms.reduce((n, r) => n + r.adults, 0);
 

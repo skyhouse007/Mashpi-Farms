@@ -1,5 +1,6 @@
 import { isClerkEnabled } from './clerk';
 import { isUsingProductionApiFallback } from './apiBase';
+import { isMashpiProductionHost, PRODUCTION_SITE_ORIGIN } from './siteUrl';
 
 /** One-time console hints when a production build is missing Vite env vars. */
 export function logProductionDeployHints(): void {
@@ -10,8 +11,12 @@ export function logProductionDeployHints(): void {
 
   if (isUsingProductionApiFallback()) {
     console.warn(
-      '[Mashpi] VITE_API_URL points at localhost (or is unset) on a live site — using https://mashpi.onrender.com/api. Set VITE_API_URL=https://mashpi.onrender.com/api on Vercel and redeploy.'
+      `[Mashpi] VITE_API_URL points at localhost (or is unset) on a live site — using https://mashpi.onrender.com/api. Set VITE_API_URL=https://mashpi.onrender.com/api on your host (${PRODUCTION_SITE_ORIGIN}) and redeploy.`
     );
+  }
+
+  if (isMashpiProductionHost(host) && window.location.protocol !== 'https:') {
+    console.warn('[Mashpi] Production site should be served over HTTPS.');
   }
 
   if (!isClerkEnabled()) {
@@ -40,7 +45,7 @@ export function logProductionDeployHints(): void {
   const mapId = import.meta.env.VITE_GOOGLE_MAP_ID?.trim();
   if (!mapsKey || !mapId) {
     console.warn(
-      '[Mashpi] Google Maps env vars missing — region map uses OpenStreetMap. Set VITE_GOOGLE_MAPS_API_KEY and VITE_GOOGLE_MAP_ID, allow this domain in Google Cloud, and rebuild.'
+      `[Mashpi] Google Maps env vars missing — region map uses OpenStreetMap. Set VITE_GOOGLE_MAPS_API_KEY and VITE_GOOGLE_MAP_ID; allow ${PRODUCTION_SITE_ORIGIN}/* and https://mashpifarms.com/* in Google Cloud HTTP referrers, then rebuild.`
     );
   }
 }

@@ -93,15 +93,15 @@ export function useCottageDetailBooking(cottage: Cottage) {
   const draftNightCount = draftNights > 0 ? draftNights : nightCount;
   const displayNightCount = mobileSheet === 'dates' ? draftNightCount : nightCount;
 
+  /** Nightly rate and stay totals are tax-inclusive (no GST added on top at checkout). */
   const roomTotal = cottage.pricePerNight * nightCount;
   const draftRoomTotal = cottage.pricePerNight * (draftNights > 0 ? draftNights : nightCount);
   const gstTotal = cottageTaxesPerNight(cottage.pricePerNight) * nightCount;
   const draftGstTotal = cottageTaxesPerNight(cottage.pricePerNight) * (draftNights > 0 ? draftNights : nightCount);
 
   const compareAt = Math.round(roomTotal * 1.11);
-  const totalWithGst = roomTotal + gstTotal;
-  const displayTotalWithGst =
-    mobileSheet === 'dates' ? draftRoomTotal + draftGstTotal : totalWithGst;
+  const totalWithGst = roomTotal;
+  const displayTotalWithGst = mobileSheet === 'dates' ? draftRoomTotal : roomTotal;
 
   const canReserve = nights >= 1;
   const canSaveDraftDates = draftNights >= 1;
@@ -150,8 +150,8 @@ export function useCottageDetailBooking(cottage: Cottage) {
 
   const reserve = () => {
     if (nights < 1) return;
-    saveBookIntent({ slug: cottage.slug, checkIn, checkOut });
-    navigate(`/reservations?cottage=${encodeURIComponent(cottage.slug)}`);
+    saveBookIntent({ slug: cottage.slug, checkIn, checkOut, guests });
+    navigate(`/cottages/${encodeURIComponent(cottage.slug)}/book`);
   };
 
   return {

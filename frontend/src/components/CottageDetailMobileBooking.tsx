@@ -7,10 +7,10 @@ export function CottageDetailMobileBooking() {
   if (typeof document === 'undefined') return null;
 
   return createPortal(
-    <>
+    <div className="cottage-detail-mobile-booking-portal">
       <CottageDetailMobileBookingSheets />
       <CottageDetailMobileBookingBar />
-    </>,
+    </div>,
     document.body,
   );
 }

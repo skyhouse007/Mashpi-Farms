@@ -9,7 +9,11 @@ import { FooterRootsFlourish } from '../components/FooterRootsFlourish';
 import { isClerkEnabled } from '../config/clerk';
 import { useLegacyGuestSignedIn } from '../hooks/useGuestSignedIn';
 import { mediaUrl } from '../lib/mediaUrl';
+import { absoluteSiteUrl } from '../config/siteUrl';
+
 const clerkAuth = isClerkEnabled();
+
+const CANONICAL_LINK_ID = 'mashpi-canonical-link';
 
 const HEADER_SOLID_AFTER = 80;
 
@@ -18,6 +22,19 @@ export function SiteLayout() {
   const [headerSolid, setHeaderSolid] = useState(() => window.location.pathname !== '/');
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const isRequestToBook = /\/book\/?$/.test(location.pathname);
+
+  useEffect(() => {
+    const href = absoluteSiteUrl(`${location.pathname}${location.search}`);
+    let link = document.getElementById(CANONICAL_LINK_ID) as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link');
+      link.id = CANONICAL_LINK_ID;
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = href;
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     setHeaderSolid(location.pathname !== '/' || window.scrollY > HEADER_SOLID_AFTER);
@@ -87,7 +104,15 @@ export function SiteLayout() {
         </div>
       </header>
 
-      <main className={isHome ? 'site-main site-main--hero-under-header' : 'site-main'}>
+      <main
+        className={[
+          'site-main',
+          isHome ? 'site-main--hero-under-header' : '',
+          isRequestToBook ? 'site-main--request-to-book' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
         <Outlet />
       </main>
 

@@ -2,6 +2,7 @@ export type BookIntent = {
   slug: string;
   checkIn: string;
   checkOut: string;
+  guests?: number;
 };
 
 const KEY = 'mashpi_book_intent';

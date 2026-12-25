@@ -1,4 +1,4 @@
-import type { MouseEvent, PointerEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { useCottageDetailBookingContext } from './CottageDetailBookingContext';
 
 function MobileBookingBarContent() {
@@ -12,7 +12,7 @@ function MobileBookingBarContent() {
     canSaveDraftDates,
     reserve,
     openMobilePriceSheet,
-    openMobileDateSheet,
+    showMobileDateCalendar,
     commitDraftDates,
     formatCottagePriceInr,
   } = useCottageDetailBookingContext();
@@ -29,14 +29,9 @@ function MobileBookingBarContent() {
   };
 
   const onDatesClick = (e: MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
     e.stopPropagation();
-    openMobileDateSheet('overview');
-  };
-
-  const onDatesPointerDown = (e: PointerEvent<HTMLButtonElement>) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    e.stopPropagation();
-    openMobileDateSheet('overview');
+    showMobileDateCalendar();
   };
 
   return (
@@ -58,7 +53,6 @@ function MobileBookingBarContent() {
                 type="button"
                 className="cottage-detail-mobile-booking-bar__dates-hit"
                 onClick={onDatesClick}
-                onPointerDown={onDatesPointerDown}
                 aria-expanded={showingDates}
                 aria-controls="cottage-mobile-dates-sheet"
                 aria-haspopup="dialog"

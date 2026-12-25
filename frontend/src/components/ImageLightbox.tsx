@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { SiteImage } from './SiteMedia';
 
 type Props = {
@@ -44,7 +45,7 @@ export function ImageLightbox({ open, src, alt, onClose, onPrev, onNext }: Props
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div className="image-lightbox" role="dialog" aria-modal="true" aria-label={alt || 'Full size image'}>
       <button type="button" className="image-lightbox__backdrop" onClick={onClose} aria-label="Close full screen view" />
       <button type="button" className="image-lightbox__dismiss" onClick={onClose} aria-label="Close">
@@ -53,6 +54,7 @@ export function ImageLightbox({ open, src, alt, onClose, onPrev, onNext }: Props
       <div className="image-lightbox__content">
         <SiteImage src={src} alt={alt ?? ''} className="image-lightbox__image" />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
