@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Cottage } from '../types';
-import { cottageDisplayName, cottageHeroVideoPath } from '../data/cottagesFallback';
+import { cottageDisplayName, resolveCottageHeroVideo } from '../data/cottagesFallback';
 import { prefetchVideoPaths } from '../lib/videoPrefetch';
 import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 
@@ -90,7 +90,7 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
   useEffect(() => {
     const paths: string[] = [];
     for (let i = index; i <= index + visible && i < cottages.length; i++) {
-      paths.push(cottageHeroVideoPath(cottages[i].slug));
+      paths.push(resolveCottageHeroVideo(cottages[i]));
     }
     prefetchVideoPaths(paths, COTTAGE_PREFETCH_OPTS);
   }, [index, visible, cottages]);
@@ -155,7 +155,7 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
                       className="cottages-showcase-carousel__media block overflow-hidden"
                     >
                       <OptimizedBackgroundVideo
-                        videoPath={cottageHeroVideoPath(cottage.slug)}
+                        videoPath={resolveCottageHeroVideo(cottage)}
                         videoClassName="cottages-showcase-carousel__video transition duration-700 group-hover:scale-[1.02]"
                         ariaLabel={`${cottage.name} at Mashpi Farms`}
                         loadRootMargin="500px 0px"

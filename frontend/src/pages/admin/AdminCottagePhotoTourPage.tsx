@@ -537,7 +537,10 @@ function CurrentListingPanel({
                 }}
               />
             </label>
-            <span className="text-[0.65rem] text-forest-500">ImageKit · mashpi/site/videos · max 80 MB</span>
+            <span className="text-[0.65rem] text-forest-500">
+              ImageKit · mashpi/site/videos · max 80 MB · listing uses <strong className="font-semibold">.mp4</strong>{' '}
+              uploads only (.mov falls back to cover map)
+            </span>
             <button
               type="button"
               className="text-sm font-semibold border border-red-200 text-red-800 bg-white px-3 py-2 disabled:opacity-50"
