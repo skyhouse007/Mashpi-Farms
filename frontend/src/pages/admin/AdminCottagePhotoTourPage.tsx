@@ -21,7 +21,7 @@ import {
 import { SiteImage } from '../../components/SiteMedia';
 
 const MAX_IMAGE_BYTES = 2.5 * 1024 * 1024;
-const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
+const MAX_VIDEO_BYTES = 500 * 1024 * 1024;
 const MAX_VIDEO_MB = Math.round(MAX_VIDEO_BYTES / (1024 * 1024));
 
 function uniquePaths(paths: (string | undefined)[]) {
@@ -286,6 +286,10 @@ export function AdminCottagePhotoTourPage() {
     }
     setVideoUploading(true);
     setError('');
+    const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+    setMessage(
+      `Uploading ${sizeMb} MB and converting to web MP4 (1280p). Large clips can take several minutes—keep this tab open.`,
+    );
     try {
       const uploaded = await api.adminUploadFile(token, file, 'site/videos');
       setHeroVideo(uploaded.url);
@@ -557,7 +561,7 @@ function CurrentListingPanel({
                 canUpload ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
               }`}
             >
-              {videoUploading ? 'Uploading…' : 'Upload video'}
+              {videoUploading ? 'Converting…' : 'Upload video'}
               <input
                 type="file"
                 accept="video/mp4,video/quicktime,video/webm,video/*"

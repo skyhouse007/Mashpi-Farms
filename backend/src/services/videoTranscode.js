@@ -3,7 +3,9 @@ import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const SCALE = "scale='min(1920,iw)':-2:flags=lanczos";
+function scaleFilter(maxWidth) {
+  return `scale='min(${maxWidth},iw)':-2:flags=lanczos`;
+}
 
 function ffmpegBin() {
   return process.env.FFMPEG_PATH || 'ffmpeg';
@@ -29,7 +31,13 @@ function runFfmpeg(args) {
  * Convert uploaded MOV/WebM/etc. to browser-friendly MP4 (H.264, faststart).
  * @returns {{ buffer: Buffer, fileName: string }}
  */
-export async function transcodeUploadToWebMp4(buffer, originalName) {
+/**
+ * @param {{ maxWidth?: number; preset?: string; crf?: number }} [opts]
+ */
+export async function transcodeUploadToWebMp4(buffer, originalName, opts = {}) {
+  const maxWidth = opts.maxWidth ?? 1920;
+  const preset = opts.preset ?? process.env.FFMPEG_PRESET ?? 'fast';
+  const crf = opts.crf ?? 28;
   const base = String(originalName || 'video')
     .replace(/[/\\]/g, '')
     .replace(/\.[^.]+$/i, '');
@@ -46,13 +54,13 @@ export async function transcodeUploadToWebMp4(buffer, originalName) {
       inPath,
       '-an',
       '-vf',
-      SCALE,
+      scaleFilter(maxWidth),
       '-c:v',
       'libx264',
       '-preset',
-      'medium',
+      preset,
       '-crf',
-      '27',
+      String(crf),
       '-movflags',
       '+faststart',
       outPath,
@@ -64,8 +72,11 @@ export async function transcodeUploadToWebMp4(buffer, originalName) {
   }
 }
 
-export function shouldTranscodeVideo(fileName, mimetype) {
+export function shouldTranscodeVideo(fileName, mimetype, sizeBytes = 0) {
   if (!/^video\//.test(mimetype || '')) return false;
   if (/-web\.mp4$/i.test(String(fileName || ''))) return false;
+  if (/\.mp4$/i.test(String(fileName || '')) && sizeBytes > 0 && sizeBytes <= 100 * 1024 * 1024) {
+    return false;
+  }
   return true;
 }

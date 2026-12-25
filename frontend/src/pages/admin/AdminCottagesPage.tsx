@@ -227,6 +227,10 @@ export function AdminCottagesPage() {
         return;
       } catch (adminErr) {
         if (cancelled) return;
+        const adminMessage = adminErr instanceof Error ? adminErr.message : 'Admin API unavailable';
+        const adminNeedsSignIn =
+          /authentication required|invalid or expired token|admin access required/i.test(adminMessage);
+
         try {
           const publicList = await api.getCottages();
           if (publicList.length) {
@@ -234,22 +238,36 @@ export function AdminCottagesPage() {
             setCottageSource('public');
             setSelectedId((id) => id ?? publicList[0]?._id ?? null);
             setLoadHint(
-              'Could not use the admin API. Sign in at /admin. Showing read-only cottage list.'
+              adminNeedsSignIn
+                ? 'Sign in at /admin to manage bookings and uploads. Showing live cottage list (read-only).'
+                : `Admin API error (${adminMessage}). Showing live cottage list (read-only).`,
             );
-            setError(adminErr instanceof Error ? adminErr.message : 'Admin API unavailable');
+            setError(adminNeedsSignIn ? '' : adminMessage);
             return;
           }
-        } catch {
-          /* fall through */
+        } catch (publicErr) {
+          const publicMessage = publicErr instanceof Error ? publicErr.message : '';
+          const apiOffline =
+            /cannot reach the mashpi api/i.test(adminMessage) ||
+            /cannot reach the mashpi api/i.test(publicMessage);
+
+          setCottages(COTTAGES_FALLBACK);
+          setCottageSource('fallback');
+          setSelectedId((id) => id ?? COTTAGES_FALLBACK[0]?._id ?? null);
+          setLoadHint(
+            apiOffline
+              ? 'API offline — showing demo cottages only. Start backend (npm run dev in backend) and frontend (npm run dev), then sign in at /admin.'
+              : 'Could not load cottages from the API. Showing demo data.',
+          );
+          setError(apiOffline ? publicMessage || adminMessage : publicMessage || adminMessage);
+          return;
         }
 
         setCottages(COTTAGES_FALLBACK);
         setCottageSource('fallback');
         setSelectedId((id) => id ?? COTTAGES_FALLBACK[0]?._id ?? null);
-        setLoadHint(
-          'API offline — showing demo cottages only. Start backend (npm run dev) and sign in at /admin.'
-        );
-        setError(adminErr instanceof Error ? adminErr.message : 'Could not load cottages');
+        setLoadHint('No cottages returned from the API. Run npm run seed in the backend folder.');
+        setError(adminMessage);
       } finally {
         if (!cancelled) setLoadingCottages(false);
       }
