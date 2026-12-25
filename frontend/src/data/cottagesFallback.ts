@@ -1,4 +1,5 @@
 import type { Cottage } from '../types';
+import { videoWebPath } from '../lib/mediaUrl';
 import { cottagePropertyAmenityPreviewLabels } from './cottagePropertyAmenities';
 
 /** Farm experiences shown in the amenities video slideshow (and guest highlights). */
@@ -264,10 +265,21 @@ export function cottageHeroVideoPath(slug: string): string {
   return COTTAGE_HERO_VIDEO_BY_SLUG[slug] ?? DEFAULT_COTTAGE_HERO_VIDEO;
 }
 
-/** Home carousel + cottage detail hero — admin `heroVideo` overrides slug default when set. */
+/**
+ * Playback path for cottage hero clips (showcase carousel + detail).
+ * Admin `heroVideo` wins; legacy ImageKit `.mov` URLs map to ffmpeg `-web.mp4` siblings (never raw MOV in `<video>`).
+ */
 export function resolveCottageHeroVideo(cottage: { slug: string; heroVideo?: string }): string {
+  const defaultPath = cottageHeroVideoPath(cottage.slug);
   const custom = cottage.heroVideo?.trim();
-  return custom || cottageHeroVideoPath(cottage.slug);
+  if (!custom) return defaultPath;
+
+  const pathname = custom.split('?')[0] ?? custom;
+  if (/\.mov$/i.test(pathname)) {
+    return videoWebPath(custom) || defaultPath;
+  }
+
+  return custom;
 }
 
 /** Offline / no-API preview data — mirrors backend seed. */

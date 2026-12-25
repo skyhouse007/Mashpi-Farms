@@ -7,6 +7,7 @@ import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { nightsBetween, datesOverlap, generateConfirmationCode } from '../utils/booking.js';
 import { allChecklistDone, buildBill, defaultStay } from '../utils/stayBill.js';
 import { isImageKitConfigured, uploadDataUrl } from '../services/imagekit.js';
+import { normalizeHeroVideoUrl, serializeCottage, serializeCottages } from '../utils/heroVideo.js';
 
 const router = Router();
 router.use(requireAuth, requireAdmin);
@@ -179,7 +180,8 @@ router.patch('/bookings/:id/stay', async (req, res, next) => {
 });
 
 router.get('/cottages', async (_req, res) => {
-  res.json(await Cottage.find().sort({ name: 1 }));
+  const cottages = await Cottage.find().sort({ name: 1 });
+  res.json(serializeCottages(cottages));
 });
 
 router.get('/cottages/:id/bookings', async (req, res) => {
@@ -314,12 +316,16 @@ router.post(
 );
 
 router.put('/cottages/:id', async (req, res) => {
-  const cottage = await Cottage.findByIdAndUpdate(req.params.id, req.body, {
+  const body = { ...req.body };
+  if (typeof body.heroVideo === 'string' && body.heroVideo.trim()) {
+    body.heroVideo = normalizeHeroVideoUrl(body.heroVideo);
+  }
+  const cottage = await Cottage.findByIdAndUpdate(req.params.id, body, {
     new: true,
     runValidators: true,
   });
   if (!cottage) return res.status(404).json({ message: 'Not found' });
-  res.json(cottage);
+  res.json(serializeCottage(cottage));
 });
 
 router.get('/farm', async (_req, res) => {

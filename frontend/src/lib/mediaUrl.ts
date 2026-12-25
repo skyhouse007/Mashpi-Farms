@@ -85,10 +85,21 @@ export function isPrecompressedWebMp4(path: string | undefined | null): boolean 
   return /-web\.mp4$/i.test(path.split('?')[0]);
 }
 
-/** Prefer pre-compressed `*-web.mp4` for a site MOV/MP4 path. */
+function splitUrlPathQuery(url: string): { path: string; query: string } {
+  const [path, ...rest] = url.split('?');
+  return { path: path ?? url, query: rest.length ? `?${rest.join('?')}` : '' };
+}
+
+/** Prefer pre-compressed `*-web.mp4` for a site MOV/MP4 path (including ImageKit URLs). */
 export function videoWebPath(path: string | undefined | null): string {
   if (!path) return '';
-  if (/^https?:\/\//i.test(path)) return path;
+  if (/^https?:\/\//i.test(path)) {
+    const { path: pathname, query } = splitUrlPathQuery(path);
+    if (/\.mov$/i.test(pathname)) {
+      return pathname.replace(/\.mov$/i, '-web.mp4') + query;
+    }
+    return path;
+  }
   if (/\.mp4$/i.test(path)) return path;
   if (/\.mov$/i.test(path)) {
     if (/-web\.mov$/i.test(path)) return path.replace(/\.mov$/i, '.mp4');

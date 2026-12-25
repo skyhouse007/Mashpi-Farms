@@ -18,11 +18,14 @@ export function resolveOptimizedVideoUrl(
 ): string {
   if (!videoPath) return '';
 
+  const webPath = videoWebPath(videoPath);
+
   if (/^https?:\/\//i.test(videoPath) && /ik\.imagekit\.io/i.test(videoPath)) {
+    if (webPath !== videoPath && /\.mp4$/i.test(webPath.split('?')[0] ?? '')) {
+      return imageKitPlaybackVideoUrl(webPath);
+    }
     return imageKitPlaybackVideoUrl(videoPath);
   }
-
-  const webPath = videoWebPath(videoPath);
 
   if (isPrecompressedWebMp4(webPath) || isPrecompressedWebMp4(videoPath)) {
     if (preferImageKitForSiteMedia()) {

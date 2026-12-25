@@ -2,12 +2,13 @@ import { Router } from 'express';
 import Cottage from '../models/Cottage.js';
 import Booking from '../models/Booking.js';
 import { datesOverlap } from '../utils/booking.js';
+import { serializeCottage, serializeCottages } from '../utils/heroVideo.js';
 
 const router = Router();
 
 router.get('/', async (_req, res) => {
   const cottages = await Cottage.find({ isActive: true }).sort({ bedrooms: 1, name: 1 });
-  res.json(cottages);
+  res.json(serializeCottages(cottages));
 });
 
 router.get('/:slug/availability', async (req, res) => {
@@ -48,7 +49,7 @@ router.get('/:slug/availability', async (req, res) => {
 router.get('/:slug', async (req, res) => {
   const cottage = await Cottage.findOne({ slug: req.params.slug, isActive: true });
   if (!cottage) return res.status(404).json({ message: 'Cottage not found' });
-  res.json(cottage);
+  res.json(serializeCottage(cottage));
 });
 
 export default router;

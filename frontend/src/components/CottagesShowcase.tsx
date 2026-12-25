@@ -90,7 +90,7 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
   useEffect(() => {
     const paths: string[] = [];
     for (let i = index; i <= index + visible && i < cottages.length; i++) {
-      paths.push(resolveCottageHeroVideo(cottages[i]));
+      paths.push(resolveCottageHeroVideo(cottages[i]!));
     }
     prefetchVideoPaths(paths, COTTAGE_PREFETCH_OPTS);
   }, [index, visible, cottages]);
@@ -138,6 +138,7 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
               aria-live="polite"
             >
               {cottages.map((cottage, slideIndex) => {
+                const heroVideo = resolveCottageHeroVideo(cottage);
                 const inWindow =
                   slideIndex >= index && slideIndex < index + visible;
                 const nearWindow =
@@ -155,10 +156,12 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
                       className="cottages-showcase-carousel__media block overflow-hidden"
                     >
                       <OptimizedBackgroundVideo
-                        videoPath={resolveCottageHeroVideo(cottage)}
+                        key={heroVideo}
+                        videoPath={heroVideo}
                         videoClassName="cottages-showcase-carousel__video transition duration-700 group-hover:scale-[1.02]"
                         ariaLabel={`${cottage.name} at Mashpi Farms`}
-                        loadRootMargin="500px 0px"
+                        priority={slideIndex === index}
+                        loadRootMargin="600px 0px"
                         pauseWhenOffscreen={false}
                         forceEngage={nearWindow}
                         playWhen={inWindow}

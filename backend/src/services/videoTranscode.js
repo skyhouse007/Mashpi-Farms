@@ -66,5 +66,6 @@ export async function transcodeUploadToWebMp4(buffer, originalName) {
 
 export function shouldTranscodeVideo(fileName, mimetype) {
   if (!/^video\//.test(mimetype || '')) return false;
-  return !/\.mp4$/i.test(String(fileName || ''));
+  if (/-web\.mp4$/i.test(String(fileName || ''))) return false;
+  return true;
 }
