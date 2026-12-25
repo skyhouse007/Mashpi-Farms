@@ -21,7 +21,8 @@ import {
 import { SiteImage } from '../../components/SiteMedia';
 
 const MAX_IMAGE_BYTES = 2.5 * 1024 * 1024;
-const MAX_VIDEO_BYTES = 80 * 1024 * 1024;
+const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
+const MAX_VIDEO_MB = Math.round(MAX_VIDEO_BYTES / (1024 * 1024));
 
 function uniquePaths(paths: (string | undefined)[]) {
   const out: string[] = [];
@@ -205,7 +206,7 @@ export function AdminCottagePhotoTourPage() {
     );
   }
 
-  function addPhotoToCategory(categoryId: string, photo: string) {
+  function addPhotoToCategory(categoryId: string, photo: string, keepPickerOpen = false) {
     setCategories((prev) =>
       prev.map((c) => {
         if (c.id !== categoryId || c.photos.includes(photo)) return c;
@@ -213,6 +214,28 @@ export function AdminCottagePhotoTourPage() {
         return { ...c, photos, coverImage: c.coverImage ?? photo };
       }),
     );
+    if (!keepPickerOpen) setPickerCategoryId(null);
+  }
+
+  function addManyPhotosToCategory(categoryId: string, photos: string[]) {
+    let added = 0;
+    setCategories((prev) =>
+      prev.map((c) => {
+        if (c.id !== categoryId) return c;
+        const next = [...c.photos];
+        for (const photo of photos) {
+          if (!next.includes(photo)) {
+            next.push(photo);
+            added += 1;
+          }
+        }
+        return { ...c, photos: next, coverImage: c.coverImage ?? next[0] };
+      }),
+    );
+    if (added > 0) {
+      setMessage(`Added ${added} photo${added !== 1 ? 's' : ''} to the category. Save photo tour when ready.`);
+      setError('');
+    }
     setPickerCategoryId(null);
   }
 
@@ -254,7 +277,7 @@ export function AdminCottagePhotoTourPage() {
 
   async function onVideoUpload(file: File) {
     if (file.size > MAX_VIDEO_BYTES) {
-      setError('Video must be 80 MB or smaller.');
+      setError(`Video must be ${MAX_VIDEO_MB} MB or smaller.`);
       return;
     }
     if (!canSaveAdmin) {
@@ -403,11 +426,15 @@ export function AdminCottagePhotoTourPage() {
         onRemoveListingPhoto={removeListingPhoto}
         onClearHeroVideo={clearHeroVideo}
         defaultHeroVideo={cottageHeroVideoPath(cottage.slug)}
+        photoCategories={categories}
+        onAddPhotoToCategory={(categoryId, photo) => addPhotoToCategory(categoryId, photo, true)}
       />
 
       <PhotoTourCategoriesEditor
         categories={categories}
+        listingPhotos={cottageGalleryPaths({ heroImage: cottage.heroImage, gallery })}
         imagePool={imagePool}
+        onAddManyPhotos={addManyPhotosToCategory}
         onAddCategory={addCategory}
         onUpdateCategory={updateCategory}
         onRemoveCategory={removeCategory}
@@ -462,6 +489,8 @@ function CurrentListingPanel({
   onRemoveListingPhoto,
   onClearHeroVideo,
   defaultHeroVideo,
+  photoCategories,
+  onAddPhotoToCategory,
 }: {
   cottage: Cottage;
   gallery: string[];
@@ -478,6 +507,8 @@ function CurrentListingPanel({
   onRemoveListingPhoto: (path: string) => void;
   onClearHeroVideo: () => void;
   defaultHeroVideo: string;
+  photoCategories: CottagePhotoTourCategory[];
+  onAddPhotoToCategory: (categoryId: string, photo: string) => void;
 }) {
   const videoPreviewSrc =
     imageKitPlaybackVideoUrl(heroVideo || defaultHeroVideo) || heroVideo || defaultHeroVideo;
@@ -540,7 +571,7 @@ function CurrentListingPanel({
               />
             </label>
             <span className="text-[0.65rem] text-forest-500">
-              MOV/MP4 · converted to web MP4 on upload · ImageKit · max 80 MB
+              MOV/MP4 · converted to web MP4 on upload · ImageKit · max {MAX_VIDEO_MB} MB
             </span>
             <button
               type="button"
@@ -584,6 +615,8 @@ function CurrentListingPanel({
                   label={`${i < 4 ? `Mosaic ${i + 1} · ` : ''}${photoFileName(src)}`}
                   onRemove={() => onRemoveListingPhoto(src)}
                   square
+                  categoryOptions={photoCategories.map((c) => ({ id: c.id, title: c.title }))}
+                  onAddToCategory={(categoryId) => onAddPhotoToCategory(categoryId, src)}
                 />
               </li>
             ))}
@@ -652,11 +685,15 @@ function GalleryPhotoTile({
   label,
   onRemove,
   square,
+  categoryOptions,
+  onAddToCategory,
 }: {
   src: string;
   label: string;
   onRemove: () => void;
   square?: boolean;
+  categoryOptions?: { id: string; title: string }[];
+  onAddToCategory?: (categoryId: string) => void;
 }) {
   return (
     <div className="group relative">
@@ -672,6 +709,25 @@ function GalleryPhotoTile({
       >
         Remove
       </button>
+      {categoryOptions?.length && onAddToCategory ? (
+        <select
+          className="mt-1 w-full text-[0.65rem] border border-sand-200 bg-white rounded px-1 py-0.5"
+          aria-label={`Add ${label} to photo tour category`}
+          defaultValue=""
+          onChange={(e) => {
+            const id = e.target.value;
+            if (id) onAddToCategory(id);
+            e.target.value = '';
+          }}
+        >
+          <option value="">Add to category…</option>
+          {categoryOptions.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.title}
+            </option>
+          ))}
+        </select>
+      ) : null}
       <p className="text-[0.6rem] text-forest-500 m-0 mt-0.5 truncate" title={src}>
         {label}
       </p>
@@ -681,7 +737,9 @@ function GalleryPhotoTile({
 
 function PhotoTourCategoriesEditor({
   categories,
+  listingPhotos,
   imagePool,
+  onAddManyPhotos,
   onAddCategory,
   onUpdateCategory,
   onRemoveCategory,
@@ -698,7 +756,9 @@ function PhotoTourCategoriesEditor({
   draftGuestSections,
 }: {
   categories: CottagePhotoTourCategory[];
+  listingPhotos: string[];
   imagePool: string[];
+  onAddManyPhotos: (categoryId: string, photos: string[]) => void;
   onAddCategory: () => void;
   onUpdateCategory: (id: string, patch: Partial<CottagePhotoTourCategory>) => void;
   onRemoveCategory: (id: string) => void;
@@ -875,6 +935,15 @@ function PhotoTourCategoriesEditor({
               >
                 Add from gallery
               </button>
+              {listingPhotos.length > 0 ? (
+                <button
+                  type="button"
+                  className="text-sm font-semibold border border-forest-200 bg-forest-50 px-3 py-2 text-forest-900"
+                  onClick={() => onAddManyPhotos(cat.id, listingPhotos)}
+                >
+                  Add all {listingPhotos.length} listing photos
+                </button>
+              ) : null}
               <label className="text-sm font-semibold border border-sand-200 bg-white px-3 py-2 cursor-pointer">
                 {uploading ? 'Uploading…' : 'Upload image'}
                 <input
@@ -908,6 +977,15 @@ function PhotoTourCategoriesEditor({
                 Close
               </button>
             </div>
+            {listingPhotos.length > 0 && pickerCategoryId ? (
+              <button
+                type="button"
+                className="mb-3 w-full text-sm font-semibold border border-forest-200 bg-forest-50 px-3 py-2 text-forest-900"
+                onClick={() => onAddManyPhotos(pickerCategoryId, listingPhotos)}
+              >
+                Add all {listingPhotos.length} listing photos to this category
+              </button>
+            ) : null}
             {imagePool.length === 0 ? (
               <p className="text-sm text-forest-600">Upload an image to a category first, or set a hero image on the cottage.</p>
             ) : (

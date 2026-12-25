@@ -6,7 +6,7 @@
     "node": ">=20 <25"
   },
   "scripts": {
-    "dev": "node --watch src/index.js",
+    "dev": "node --watch-path=src --watch src/index.js",
     "start": "node src/index.js",
     "seed": "node src/seed.js",
     "sync-nearby": "node src/syncNearbyPlaces.js",

@@ -21,6 +21,8 @@ type Props = {
     photoTourCategories?: import('../types').CottagePhotoTourCategory[];
   };
   startPhotoIndex?: number;
+  /** Open directly to this photo-tour category (living room, bedroom, etc.). */
+  startSectionId?: string;
   /** When true, always show the category overview (e.g. “Show all photos”). */
   startInOverview?: boolean;
   onShare: () => void;
@@ -138,6 +140,7 @@ export function CottagePhotoTour({
   onClose,
   cottage,
   startPhotoIndex = 0,
+  startSectionId,
   startInOverview = false,
   onShare,
 }: Props) {
@@ -167,9 +170,17 @@ export function CottagePhotoTour({
       return;
     }
 
+    if (startSectionId) {
+      const byId = sections.find((s) => s.id === startSectionId);
+      if (byId) {
+        setActiveSection(byId);
+        return;
+      }
+    }
+
     const section = photoTourSectionForPhotoIndex(sections, photos, startPhotoIndex);
     setActiveSection(section ?? null);
-  }, [open, cottage.slug, startInOverview, startPhotoIndex, sections, photos]);
+  }, [open, cottage.slug, startInOverview, startSectionId, startPhotoIndex, sections, photos]);
 
   useEffect(() => {
     if (!open) return;

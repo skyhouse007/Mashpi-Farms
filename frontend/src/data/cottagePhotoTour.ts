@@ -125,3 +125,46 @@ export function photoTourSectionForPhotoIndex(
   if (!path) return undefined;
   return sections.find((section) => section.photoPaths.includes(path));
 }
+
+export type CottageHeroMosaicTile = {
+  src: string;
+  photoIndex: number;
+  sectionId?: string;
+  sectionTitle?: string;
+};
+
+/** Desktop hero mosaic: category covers first (up to 4), then gallery photos for any empty slots. */
+export function cottageHeroMosaicTiles(
+  slug: string,
+  galleryPhotos: string[],
+  adminCategories?: CottagePhotoTourCategory[] | null,
+): CottageHeroMosaicTile[] {
+  if (!galleryPhotos.length) return [];
+
+  const sections = cottagePhotoTourSections(slug, galleryPhotos, adminCategories);
+  const tiles: CottageHeroMosaicTile[] = [];
+  const used = new Set<string>();
+
+  for (const section of sections) {
+    if (tiles.length >= 4) break;
+    const cover = section.coverImage ?? section.photoPaths[0];
+    if (!cover || used.has(cover)) continue;
+    const photoIndex = galleryPhotos.indexOf(cover);
+    tiles.push({
+      src: cover,
+      photoIndex: photoIndex >= 0 ? photoIndex : 0,
+      sectionId: section.id,
+      sectionTitle: section.title,
+    });
+    used.add(cover);
+  }
+
+  for (const path of galleryPhotos) {
+    if (tiles.length >= 4) break;
+    if (used.has(path)) continue;
+    tiles.push({ src: path, photoIndex: galleryPhotos.indexOf(path) });
+    used.add(path);
+  }
+
+  return tiles;
+}

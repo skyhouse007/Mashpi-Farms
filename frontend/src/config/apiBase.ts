@@ -21,16 +21,17 @@ function onLocalDevSite(): boolean {
 export function getApiBaseUrl(): string {
   const fromEnv = import.meta.env.VITE_API_URL?.trim()?.replace(/\/$/, '');
 
+  // Local Vite dev: same-origin `/api` proxy avoids CORS and flaky direct :5000 calls.
+  if (onLocalDevSite() && (!fromEnv || isLoopbackApiUrl(fromEnv))) {
+    return '/api';
+  }
+
   if (fromEnv && !(import.meta.env.PROD && !onLocalDevSite() && isLoopbackApiUrl(fromEnv))) {
     return fromEnv;
   }
 
   if (import.meta.env.PROD && !onLocalDevSite()) {
     return PRODUCTION_API;
-  }
-
-  if (onLocalDevSite() && (!fromEnv || isLoopbackApiUrl(fromEnv))) {
-    return '/api';
   }
 
   return fromEnv || '/api';

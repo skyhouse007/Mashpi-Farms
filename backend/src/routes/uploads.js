@@ -7,7 +7,7 @@ import { shouldTranscodeVideo, transcodeUploadToWebMp4 } from '../services/video
 const router = Router();
 
 const MAX_IMAGE_OR_PDF_BYTES = 5 * 1024 * 1024;
-const MAX_VIDEO_BYTES = 80 * 1024 * 1024;
+const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -37,7 +37,7 @@ router.post('/', (req, res, next) => {
       let message = err.message || 'Upload failed';
       if (err.code === 'LIMIT_FILE_SIZE') {
         message = /^video\//.test(req.file?.mimetype ?? '')
-          ? 'Video is too large (max 80 MB)'
+          ? `Video is too large (max ${MAX_VIDEO_BYTES / (1024 * 1024)} MB)`
           : 'File is too large (max 5 MB)';
       }
       return res.status(400).json({ message });

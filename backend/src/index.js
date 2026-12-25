@@ -93,6 +93,21 @@ app.use((err, _req, res, _next) => {
   res.status(status).json({ message: err.message || 'Internal server error' });
 });
 
+/** @type {import('http').Server | undefined} */
+let httpServer;
+
+async function shutdown(signal) {
+  if (signal) console.log(`${signal}: shutting down…`);
+  await new Promise((resolve) => {
+    if (!httpServer) {
+      resolve();
+      return;
+    }
+    httpServer.close(() => resolve());
+  });
+  await mongoose.connection.close(false).catch(() => {});
+}
+
 async function start() {
   const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/mashpifarms';
   if (process.env.RENDER && !process.env.MONGODB_URI) {
@@ -103,7 +118,26 @@ async function start() {
   }
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
   console.log('MongoDB connected');
-  app.listen(PORT, () => console.log(`API listening on ${PORT}`));
+  httpServer = app.listen(PORT, () => console.log(`API listening on ${PORT}`));
+  httpServer.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`Port ${PORT} is already in use. Stop the other process or set PORT.`);
+    } else {
+      console.error(err);
+    }
+    process.exit(1);
+  });
+}
+
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.once(signal, () => {
+    shutdown(signal)
+      .then(() => process.exit(0))
+      .catch((e) => {
+        console.error(e);
+        process.exit(1);
+      });
+  });
 }
 
 start().catch((e) => {

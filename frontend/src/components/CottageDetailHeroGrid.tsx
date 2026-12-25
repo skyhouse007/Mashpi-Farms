@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Cottage } from '../types';
+import { cottageHeroMosaicTiles } from '../data/cottagePhotoTour';
 import { cottageDisplayName, cottageGalleryPaths, resolveCottageHeroVideo } from '../data/cottagesFallback';
 import { CottageDetailMeta } from './CottageDetailMeta';
 import { CottageDetailHeroMobileCarousel } from './CottageDetailHeroMobileCarousel';
@@ -8,13 +9,11 @@ import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 import { SiteImage } from './SiteMedia';
 
 type Props = {
-  cottage: Pick<Cottage, 'slug' | 'name' | 'nameKannada' | 'heroImage' | 'heroVideo' | 'gallery' | 'maxGuests' | 'bedrooms'>;
+  cottage: Pick<
+    Cottage,
+    'slug' | 'name' | 'nameKannada' | 'heroImage' | 'heroVideo' | 'gallery' | 'maxGuests' | 'bedrooms' | 'photoTourCategories'
+  >;
 };
-
-function mosaicThumbnails(photos: string[]): string[] {
-  if (!photos.length) return [];
-  return Array.from({ length: Math.min(4, photos.length) }, (_, i) => photos[i]!);
-}
 
 function ShareIcon() {
   return (
@@ -44,23 +43,43 @@ function ShowAllPhotosBadge({ photoCount }: { photoCount: number }) {
 
 export function CottageDetailHeroGrid({ cottage }: Props) {
   const photos = cottageGalleryPaths(cottage);
-  const thumbs = mosaicThumbnails(photos);
+  const thumbs = useMemo(
+    () => cottageHeroMosaicTiles(cottage.slug, photos, cottage.photoTourCategories),
+    [cottage.slug, photos, cottage.photoTourCategories],
+  );
   const hasMosaic = thumbs.length > 0;
   const displayName = cottageDisplayName(cottage);
   const videoPath = resolveCottageHeroVideo(cottage);
 
   const [photoTourOpen, setPhotoTourOpen] = useState(false);
   const [photoTourStartIndex, setPhotoTourStartIndex] = useState(0);
+  const [photoTourStartSectionId, setPhotoTourStartSectionId] = useState<string | undefined>();
   const [photoTourOverview, setPhotoTourOverview] = useState(false);
   useEffect(() => {
     setPhotoTourOpen(false);
     setPhotoTourStartIndex(0);
+    setPhotoTourStartSectionId(undefined);
     setPhotoTourOverview(false);
   }, [cottage.slug]);
 
-  const openPhotoTour = (index: number, startInOverview = false) => {
-    setPhotoTourStartIndex(index);
-    setPhotoTourOverview(startInOverview);
+  const openPhotoTourOverview = () => {
+    setPhotoTourStartIndex(0);
+    setPhotoTourStartSectionId(undefined);
+    setPhotoTourOverview(true);
+    setPhotoTourOpen(true);
+  };
+
+  const openPhotoTourFromMosaic = (tileIndex: number) => {
+    const tile = thumbs[tileIndex];
+    if (!tile) return;
+    const isLast = tileIndex === thumbs.length - 1;
+    if (isLast) {
+      openPhotoTourOverview();
+      return;
+    }
+    setPhotoTourStartIndex(tile.photoIndex);
+    setPhotoTourStartSectionId(tile.sectionId);
+    setPhotoTourOverview(false);
     setPhotoTourOpen(true);
   };
 
@@ -90,7 +109,7 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
           videoPath={videoPath}
           photos={photos}
           onShare={() => void onShare()}
-          onOpenGallery={(index) => openPhotoTour(index, true)}
+          onOpenGallery={() => openPhotoTourOverview()}
         />
 
         <div className="cottage-detail-hero-grid__toolbar cottage-detail-hero-grid__toolbar--mobile-sheet">
@@ -127,19 +146,25 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
 
         {hasMosaic ? (
           <div className="cottage-detail-hero-grid__thumbs" aria-label={`${cottage.name} photos`}>
-            {thumbs.map((src, i) => {
-              const photoIndex = i;
+            {thumbs.map((tile, i) => {
               const isLast = i === thumbs.length - 1;
+              const label = tile.sectionTitle
+                ? isLast
+                  ? `Show all ${photos.length} photos — photo tour overview`
+                  : `Open ${tile.sectionTitle} in photo tour`
+                : isLast
+                  ? `Show all ${photos.length} photos`
+                  : `Open photo ${tile.photoIndex + 1} in gallery`;
               return (
                 <button
-                  key={`${src}-${i}`}
+                  key={`${tile.src}-${i}`}
                   type="button"
                   className="cottage-detail-hero-grid__thumb cottage-detail-hero-grid__media-tile"
-                  onClick={() => openPhotoTour(photoIndex, isLast)}
-                  aria-label={`Show all ${photos.length} photos`}
+                  onClick={() => openPhotoTourFromMosaic(i)}
+                  aria-label={label}
                 >
                   <SiteImage
-                    src={src}
+                    src={tile.src}
                     alt=""
                     className="cottage-detail-hero-grid__thumb-image"
                     loading={i < 2 ? 'eager' : 'lazy'}
@@ -159,6 +184,7 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
           onClose={() => setPhotoTourOpen(false)}
           cottage={cottage}
           startPhotoIndex={photoTourStartIndex}
+          startSectionId={photoTourStartSectionId}
           startInOverview={photoTourOverview}
           onShare={() => void onShare()}
         />
