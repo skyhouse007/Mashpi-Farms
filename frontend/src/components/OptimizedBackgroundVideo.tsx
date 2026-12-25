@@ -6,6 +6,7 @@ import { safeVideoPlay } from '../lib/videoPlay';
 import { resolveVideoPlaybackSources } from '../lib/videoResolveUrl';
 import {
   imageKitFullSizeMp4Fallback,
+  imageKitTranscodedWebMp4Sibling,
   isPrecompressedWebMp4,
   preferImageKitForSiteMedia,
   videoDeliveryUrl,
@@ -41,7 +42,7 @@ type Props = {
   onNaturalHeight?: (height: number) => void;
 } & Pick<VideoHTMLAttributes<HTMLVideoElement>, 'onLoadedData'>;
 
-type SrcStage = 'cdnWeb' | 'cdnTranscode' | 'localWeb' | 'cdnOrig' | 'localOrig';
+type SrcStage = 'cdnWeb' | 'cdnTranscode' | 'ikWebSibling' | 'localWeb' | 'cdnOrig' | 'localOrig';
 
 export function OptimizedBackgroundVideo({
   videoPath,
@@ -115,15 +116,20 @@ export function OptimizedBackgroundVideo({
     maxWidth: effWidth,
     quality: effQuality,
   });
+  const ikWebSiblingRaw =
+    imageKitTranscodedWebMp4Sibling(videoPath) || imageKitTranscodedWebMp4Sibling(delivery.primary);
+  const ikWebSibling =
+    ikWebSiblingRaw && ikWebSiblingRaw !== delivery.primary ? ikWebSiblingRaw : '';
   const cdnOrigFallback =
     imageKitFullSizeMp4Fallback(delivery.primary) ||
-    imageKitFullSizeMp4Fallback(webPath) ||
+    imageKitFullSizeMp4Fallback(ikWebSibling) ||
     videoDeliveryUrl(videoPath) ||
     delivery.fallback;
 
   const paths: Record<SrcStage, string> = {
     cdnWeb: delivery.primary,
     cdnTranscode: videoMediaUrl(videoPath, { maxWidth: effWidth, quality: effQuality }),
+    ikWebSibling: ikWebSibling || delivery.primary,
     localWeb: webPath,
     cdnOrig: cdnOrigFallback,
     localOrig: videoPath,
@@ -213,11 +219,15 @@ export function OptimizedBackgroundVideo({
   const advanceStage = () => {
     setStage((current) => {
       const precompressed = isPrecompressedWebMp4(videoPath) || isPrecompressedWebMp4(webPath);
-      const order: SrcStage[] = precompressed
+      let order: SrcStage[] = precompressed
         ? preferImageKitForSiteMedia()
           ? ['cdnWeb', 'localWeb', 'cdnOrig', 'localOrig']
           : ['localWeb', 'cdnWeb', 'cdnOrig', 'localOrig']
         : ['cdnWeb', 'cdnTranscode', 'localWeb', 'cdnOrig', 'localOrig'];
+      if (ikWebSibling) {
+        const at = order.indexOf('localWeb');
+        if (at >= 0) order = [...order.slice(0, at), 'ikWebSibling', ...order.slice(at)];
+      }
       const i = order.indexOf(current);
       return i < order.length - 1 ? order[i + 1] : current;
     });

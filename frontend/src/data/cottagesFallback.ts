@@ -1,5 +1,5 @@
 import type { Cottage } from '../types';
-import { videoWebPath } from '../lib/mediaUrl';
+import { imageKitPlaybackVideoUrl, videoWebPath } from '../lib/mediaUrl';
 import { cottagePropertyAmenityPreviewLabels } from './cottagePropertyAmenities';
 
 /** Farm experiences shown in the amenities video slideshow (and guest highlights). */
@@ -265,12 +265,25 @@ export function cottageHeroVideoPath(slug: string): string {
   return COTTAGE_HERO_VIDEO_BY_SLUG[slug] ?? DEFAULT_COTTAGE_HERO_VIDEO;
 }
 
-/** Hero clip path — custom admin URL or slug default, normalized to `*-web.mp4` for playback. */
+/** Hero video — DB/upload URL when set; otherwise slug default (local paths map to `*-web.mp4`). */
 export function resolveCottageHeroVideo(cottage: { slug: string; heroVideo?: string }): string {
   const defaultPath = videoWebPath(cottageHeroVideoPath(cottage.slug)) || cottageHeroVideoPath(cottage.slug);
   const custom = cottage.heroVideo?.trim();
   if (!custom) return defaultPath;
-  return videoWebPath(custom) || defaultPath;
+  if (/^https?:\/\//i.test(custom) && /ik\.imagekit\.io/i.test(custom)) {
+    const base = custom.split('?')[0] ?? custom;
+    if (/-web\.mp4$/i.test(base)) {
+      const stem = base.replace(/-web\.mp4$/i, '');
+      return (
+        imageKitPlaybackVideoUrl(`${stem}.MP4`) ||
+        imageKitPlaybackVideoUrl(`${stem}.mp4`) ||
+        imageKitPlaybackVideoUrl(`${stem}.mov`) ||
+        imageKitPlaybackVideoUrl(base)
+      );
+    }
+    return imageKitPlaybackVideoUrl(custom);
+  }
+  return videoWebPath(custom) || custom || defaultPath;
 }
 
 /** Offline / no-API preview data — mirrors backend seed. */

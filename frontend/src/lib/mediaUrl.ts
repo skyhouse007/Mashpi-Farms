@@ -107,11 +107,30 @@ function pathnameToWebMp4(pathname: string): string {
   return pathname;
 }
 
-/** Prefer pre-compressed `*-web.mp4` for a site MOV/MP4 path (including ImageKit URLs). */
+/**
+ * Local `/videos/…` paths → `*-web.mp4` convention under `public/`.
+ * ImageKit URLs are returned as-is except `*-web.mov` → `*-web.mp4` (never invent `*-web.mp4` on CDN).
+ */
 export function videoWebPath(path: string | undefined | null): string {
   if (!path) return '';
   const { path: pathname, query } = splitUrlPathQuery(path);
+  if (/^https?:\/\//i.test(path)) {
+    if (/-web\.mov$/i.test(pathname)) {
+      return pathname.replace(/\.mov$/i, '.mp4') + query;
+    }
+    return path;
+  }
   return pathnameToWebMp4(pathname) + query;
+}
+
+/** Optional ffmpeg sibling on ImageKit — use only as a fallback after the stored URL fails. */
+export function imageKitTranscodedWebMp4Sibling(url: string): string {
+  if (!url || !/ik\.imagekit\.io/i.test(url)) return '';
+  const base = url.split('?')[0] ?? '';
+  if (/-web\.mp4$/i.test(base)) return '';
+  if (/\.mov$/i.test(base)) return imageKitPlaybackVideoUrl(base.replace(/\.mov$/i, '-web.mp4'));
+  if (/\.mp4$/i.test(base)) return imageKitPlaybackVideoUrl(base.replace(/\.mp4$/i, '-web.mp4'));
+  return '';
 }
 
 /** Browser-friendly MP4 from ImageKit with size/quality caps when transcoding is available. */
