@@ -1,13 +1,24 @@
-/** API clients should never receive raw ImageKit `.mov` hero URLs (browsers prefer `-web.mp4`). */
+function pathnameToWebMp4(pathname) {
+  if (/-web\.mp4$/i.test(pathname)) return pathname;
+  if (/-web\.mov$/i.test(pathname)) return pathname.replace(/\.mov$/i, '.mp4');
+  if (/\.mov$/i.test(pathname)) return pathname.replace(/\.mov$/i, '-web.mp4');
+  if (/\.mp4$/i.test(pathname)) return pathname.replace(/\.mp4$/i, '-web.mp4');
+  return pathname;
+}
+
+/** API clients should play ffmpeg `*-web.mp4` on ImageKit (faststart H.264), not raw MOV or full-size MP4. */
 export function normalizeHeroVideoUrl(url) {
   if (!url || typeof url !== 'string') return url;
   const trimmed = url.trim();
   if (!trimmed) return trimmed;
-  const base = trimmed.split('?')[0];
-  if (/\.mov$/i.test(base)) {
-    return `${base.replace(/\.mov$/i, '-web.mp4')}?tr=orig`;
+  const [base, ...rest] = trimmed.split('?');
+  const query = rest.length ? `?${rest.join('?')}` : '';
+  const next = pathnameToWebMp4(base);
+  if (next === base && !query) return trimmed;
+  if (/ik\.imagekit\.io/i.test(base) || /\.(mov|mp4)$/i.test(base)) {
+    return `${next}?tr=orig`;
   }
-  return trimmed;
+  return next + query;
 }
 
 export function serializeCottage(cottage) {

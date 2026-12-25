@@ -5,6 +5,7 @@ import { acquireVideoSlot, releaseVideoSlot } from '../lib/videoPlaybackCoordina
 import { safeVideoPlay } from '../lib/videoPlay';
 import { resolveVideoPlaybackSources } from '../lib/videoResolveUrl';
 import {
+  imageKitFullSizeMp4Fallback,
   isPrecompressedWebMp4,
   preferImageKitForSiteMedia,
   videoDeliveryUrl,
@@ -114,11 +115,17 @@ export function OptimizedBackgroundVideo({
     maxWidth: effWidth,
     quality: effQuality,
   });
+  const cdnOrigFallback =
+    imageKitFullSizeMp4Fallback(delivery.primary) ||
+    imageKitFullSizeMp4Fallback(webPath) ||
+    videoDeliveryUrl(videoPath) ||
+    delivery.fallback;
+
   const paths: Record<SrcStage, string> = {
     cdnWeb: delivery.primary,
     cdnTranscode: videoMediaUrl(videoPath, { maxWidth: effWidth, quality: effQuality }),
     localWeb: webPath,
-    cdnOrig: videoDeliveryUrl(videoPath) || delivery.fallback,
+    cdnOrig: cdnOrigFallback,
     localOrig: videoPath,
   };
 

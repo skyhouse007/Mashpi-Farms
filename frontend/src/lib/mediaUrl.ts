@@ -43,6 +43,15 @@ export function imageKitPlaybackVideoUrl(path: string | undefined | null): strin
   return imageKitSiteVideoUrl(path);
 }
 
+/** If `*-web.mp4` is missing on ImageKit, fall back to the original upload (`.mp4` / `.MP4`). */
+export function imageKitFullSizeMp4Fallback(webMp4Url: string): string {
+  if (!webMp4Url || !/ik\.imagekit\.io/i.test(webMp4Url)) return '';
+  const base = webMp4Url.split('?')[0] ?? '';
+  if (!/-web\.mp4$/i.test(base)) return '';
+  const stem = base.replace(/-web\.mp4$/i, '');
+  return imageKitPlaybackVideoUrl(`${stem}.mp4`) || imageKitPlaybackVideoUrl(`${stem}.MP4`);
+}
+
 /** Production builds omit gitignored `/videos/*.mp4`; ImageKit is required on the live site. */
 export function preferImageKitForSiteMedia(): boolean {
   const endpoint = (import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT as string | undefined)?.trim();
@@ -90,22 +99,19 @@ function splitUrlPathQuery(url: string): { path: string; query: string } {
   return { path: path ?? url, query: rest.length ? `?${rest.join('?')}` : '' };
 }
 
+function pathnameToWebMp4(pathname: string): string {
+  if (/-web\.mp4$/i.test(pathname)) return pathname;
+  if (/-web\.mov$/i.test(pathname)) return pathname.replace(/\.mov$/i, '.mp4');
+  if (/\.mov$/i.test(pathname)) return pathname.replace(/\.mov$/i, '-web.mp4');
+  if (/\.mp4$/i.test(pathname)) return pathname.replace(/\.mp4$/i, '-web.mp4');
+  return pathname;
+}
+
 /** Prefer pre-compressed `*-web.mp4` for a site MOV/MP4 path (including ImageKit URLs). */
 export function videoWebPath(path: string | undefined | null): string {
   if (!path) return '';
-  if (/^https?:\/\//i.test(path)) {
-    const { path: pathname, query } = splitUrlPathQuery(path);
-    if (/\.mov$/i.test(pathname)) {
-      return pathname.replace(/\.mov$/i, '-web.mp4') + query;
-    }
-    return path;
-  }
-  if (/\.mp4$/i.test(path)) return path;
-  if (/\.mov$/i.test(path)) {
-    if (/-web\.mov$/i.test(path)) return path.replace(/\.mov$/i, '.mp4');
-    return path.replace(/\.mov$/i, '-web.mp4');
-  }
-  return path;
+  const { path: pathname, query } = splitUrlPathQuery(path);
+  return pathnameToWebMp4(pathname) + query;
 }
 
 /** Browser-friendly MP4 from ImageKit with size/quality caps when transcoding is available. */

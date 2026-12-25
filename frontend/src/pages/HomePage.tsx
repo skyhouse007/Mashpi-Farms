@@ -4,6 +4,7 @@ import { api } from '../api';
 import type { Cottage } from '../types';
 import { COTTAGES_FALLBACK } from '../data/cottagesFallback';
 import { HeroSlideshow } from '../components/HeroSlideshow';
+import { HeroBrandMomentSection } from '../components/HeroBrandMomentSection';
 import { HomePhotosSection } from '../components/HomePhotosSection';
 import { LuxuryOfRestSection } from '../components/LuxuryOfRestSection';
 import { HomePhilosophySection } from '../components/HomePhilosophySection';
@@ -62,6 +63,8 @@ export function HomePage() {
       <HeroSlideshow>
         <div className="absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
       </HeroSlideshow>
+
+      <HeroBrandMomentSection />
 
       <HomePhotosSection />
 

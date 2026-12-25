@@ -453,18 +453,6 @@
     min-height: clamp(28rem, 52vh, 36rem);
   }
 
-  .hero-brand-moment__scatter {
-    @apply pointer-events-none absolute inset-0 z-[1] px-2 py-3 sm:px-4 sm:py-4;
-  }
-
-  .hero-brand-moment__scatter-icon {
-    @apply absolute block aspect-square object-contain select-none;
-    width: clamp(3.5rem, 15vmin, 5.5rem);
-    height: clamp(3.5rem, 15vmin, 5.5rem);
-    background-color: var(--hero-brand-moment-bg);
-    opacity: 0.42;
-  }
-
   .hero-brand-moment__content {
     @apply relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center;
   }

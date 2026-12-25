@@ -21,7 +21,8 @@ export function resolveOptimizedVideoUrl(
   const webPath = videoWebPath(videoPath);
 
   if (/^https?:\/\//i.test(videoPath) && /ik\.imagekit\.io/i.test(videoPath)) {
-    if (webPath !== videoPath && /\.mp4$/i.test(webPath.split('?')[0] ?? '')) {
+    const webBase = webPath.split('?')[0] ?? '';
+    if (isPrecompressedWebMp4(webBase) || (webPath !== videoPath && /\.mp4$/i.test(webBase))) {
       return imageKitPlaybackVideoUrl(webPath);
     }
     return imageKitPlaybackVideoUrl(videoPath);

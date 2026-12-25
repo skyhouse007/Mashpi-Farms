@@ -265,21 +265,12 @@ export function cottageHeroVideoPath(slug: string): string {
   return COTTAGE_HERO_VIDEO_BY_SLUG[slug] ?? DEFAULT_COTTAGE_HERO_VIDEO;
 }
 
-/**
- * Playback path for cottage hero clips (showcase carousel + detail).
- * Admin `heroVideo` wins; legacy ImageKit `.mov` URLs map to ffmpeg `-web.mp4` siblings (never raw MOV in `<video>`).
- */
+/** Hero clip path — custom admin URL or slug default, normalized to `*-web.mp4` for playback. */
 export function resolveCottageHeroVideo(cottage: { slug: string; heroVideo?: string }): string {
-  const defaultPath = cottageHeroVideoPath(cottage.slug);
+  const defaultPath = videoWebPath(cottageHeroVideoPath(cottage.slug)) || cottageHeroVideoPath(cottage.slug);
   const custom = cottage.heroVideo?.trim();
   if (!custom) return defaultPath;
-
-  const pathname = custom.split('?')[0] ?? custom;
-  if (/\.mov$/i.test(pathname)) {
-    return videoWebPath(custom) || defaultPath;
-  }
-
-  return custom;
+  return videoWebPath(custom) || defaultPath;
 }
 
 /** Offline / no-API preview data — mirrors backend seed. */

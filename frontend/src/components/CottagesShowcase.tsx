@@ -88,6 +88,13 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
   }, [maxIndex, autoKey]);
 
   useEffect(() => {
+    prefetchVideoPaths(
+      cottages.map((c) => resolveCottageHeroVideo(c)),
+      COTTAGE_PREFETCH_OPTS,
+    );
+  }, [cottages]);
+
+  useEffect(() => {
     const paths: string[] = [];
     for (let i = index; i <= index + visible && i < cottages.length; i++) {
       paths.push(resolveCottageHeroVideo(cottages[i]!));
