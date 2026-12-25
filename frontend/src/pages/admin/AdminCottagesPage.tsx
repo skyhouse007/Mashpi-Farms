@@ -507,7 +507,7 @@ export function AdminCottagesPage() {
                       </p>
                     </div>
                   </button>
-                  <div className="px-4 pb-4">
+                  <div className="px-4 pb-4 flex flex-wrap gap-4">
               <button
                 type="button"
                       className="text-xs uppercase tracking-wide text-forest-800 border-b border-gold-400"
@@ -515,6 +515,14 @@ export function AdminCottagesPage() {
               >
                 Edit basics
               </button>
+              {cottageSource === 'admin' && (
+                <Link
+                  to={`/admin/cottages/${c._id}/photo-tour`}
+                  className="text-xs uppercase tracking-wide text-forest-800 border-b border-gold-400"
+                >
+                  Photo tour
+                </Link>
+              )}
             </div>
           </article>
               );
@@ -527,6 +535,16 @@ export function AdminCottagesPage() {
           <div className="space-y-4 min-w-0">
             <header>
               <h2 className="font-display text-2xl text-forest-950">{cottageDisplayName(selected)}</h2>
+              {canManageBookings && (
+                <p className="mt-2">
+                  <Link
+                    to={`/admin/cottages/${selected._id}/photo-tour`}
+                    className="text-sm font-semibold text-forest-800 underline underline-offset-2"
+                  >
+                    Manage photo tour categories
+                  </Link>
+                </p>
+              )}
               <p className="text-sm text-forest-600 mt-1">
                 Showing confirmed and pending stays through{' '}
                 {new Date(bookingsRange.to).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}.

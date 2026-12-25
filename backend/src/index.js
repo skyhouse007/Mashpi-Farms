@@ -26,6 +26,15 @@ function isAllowedCorsOrigin(origin) {
   const normalized = origin.replace(/\/$/, '');
   if (allowedOrigins.includes(normalized)) return true;
 
+  if (process.env.NODE_ENV !== 'production') {
+    try {
+      const { hostname } = new URL(normalized);
+      if (hostname === 'localhost' || hostname === '127.0.0.1') return true;
+    } catch {
+      /* ignore */
+    }
+  }
+
   try {
     const { hostname, protocol } = new URL(normalized);
     for (const entry of allowedOrigins) {

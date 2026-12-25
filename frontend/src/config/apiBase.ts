@@ -29,7 +29,11 @@ export function getApiBaseUrl(): string {
     return PRODUCTION_API;
   }
 
-  return fromEnv || 'http://localhost:5000/api';
+  if (onLocalDevSite() && (!fromEnv || isLoopbackApiUrl(fromEnv))) {
+    return '/api';
+  }
+
+  return fromEnv || '/api';
 }
 
 export function isUsingProductionApiFallback(): boolean {

@@ -193,7 +193,7 @@ export const api = {
   adminUploadFile: async (
     token: string | null,
     file: File,
-    folder: 'guest-ids' | 'cottages' | 'gallery' | 'farm'
+    folder: 'guest-ids' | 'cottages' | 'gallery' | 'farm' | 'site/videos'
   ) => {
     const API = getApiBaseUrl();
     const form = new FormData();

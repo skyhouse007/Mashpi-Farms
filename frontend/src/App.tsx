@@ -22,6 +22,7 @@ import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 import { AdminBookingsPage } from './pages/admin/AdminBookingsPage';
 import { AdminBookingManagePage } from './pages/admin/AdminBookingManagePage';
 import { AdminCottagesPage } from './pages/admin/AdminCottagesPage';
+import { AdminCottagePhotoTourPage } from './pages/admin/AdminCottagePhotoTourPage';
 import { RequireAdmin } from './components/RequireAdmin';
 import { AdminLoginRoute } from './components/AdminLoginRoute';
 import { Navigate } from 'react-router-dom';
@@ -73,6 +74,7 @@ export default function App() {
           <Route path="bookings" element={<AdminBookingsPage />} />
           <Route path="bookings/:bookingId" element={<AdminBookingManagePage />} />
           <Route path="cottages" element={<AdminCottagesPage />} />
+          <Route path="cottages/:cottageId/photo-tour" element={<AdminCottagePhotoTourPage />} />
         </Route>
       </Route>
       </Routes>

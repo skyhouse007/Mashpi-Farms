@@ -259,9 +259,14 @@ const COTTAGE_HERO_VIDEO_BY_SLUG: Record<string, string> = {
   'canopy-villa': '/videos/cottage-01-web.mov',
 };
 
-/** Hero video on cottage detail + home showcase carousel. */
+/** Default hero video on cottage detail + home showcase carousel. */
 export function cottageHeroVideoPath(slug: string): string {
   return COTTAGE_HERO_VIDEO_BY_SLUG[slug] ?? DEFAULT_COTTAGE_HERO_VIDEO;
+}
+
+export function resolveCottageHeroVideo(cottage: { slug: string; heroVideo?: string }): string {
+  const custom = cottage.heroVideo?.trim();
+  return custom || cottageHeroVideoPath(cottage.slug);
 }
 
 /** Offline / no-API preview data — mirrors backend seed. */

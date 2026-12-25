@@ -1,7 +1,10 @@
+import type { CottagePhotoTourCategory } from '../types';
+
 export type CottagePhotoTourSection = {
   id: string;
   title: string;
   photoPaths: string[];
+  coverImage?: string;
 };
 
 type SectionDef = {
@@ -65,7 +68,34 @@ function resolveSections(defs: SectionDef[], galleryPhotos: string[]): CottagePh
   return sections;
 }
 
-export function cottagePhotoTourSections(slug: string, galleryPhotos: string[]): CottagePhotoTourSection[] {
+function sectionsFromAdminCategories(categories: CottagePhotoTourCategory[]): CottagePhotoTourSection[] {
+  return categories
+    .slice()
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .map((cat) => {
+      const photoPaths = (cat.photos ?? []).filter(Boolean);
+      const coverImage =
+        cat.coverImage && photoPaths.includes(cat.coverImage) ? cat.coverImage : photoPaths[0];
+      return {
+        id: cat.id,
+        title: cat.title,
+        photoPaths,
+        coverImage,
+      };
+    })
+    .filter((s) => s.photoPaths.length > 0);
+}
+
+export function cottagePhotoTourSections(
+  slug: string,
+  galleryPhotos: string[],
+  adminCategories?: CottagePhotoTourCategory[] | null,
+): CottagePhotoTourSection[] {
+  if (adminCategories?.length) {
+    const fromAdmin = sectionsFromAdminCategories(adminCategories);
+    if (fromAdmin.length) return fromAdmin;
+  }
+
   if (!galleryPhotos.length) return [];
 
   const defs = TOUR_SECTIONS_BY_SLUG[slug];
@@ -74,6 +104,16 @@ export function cottagePhotoTourSections(slug: string, galleryPhotos: string[]):
   }
 
   return resolveSections(defs, galleryPhotos);
+}
+
+export function photoTourSectionsToCategories(sections: CottagePhotoTourSection[]): CottagePhotoTourCategory[] {
+  return sections.map((section, order) => ({
+    id: section.id,
+    title: section.title,
+    photos: [...section.photoPaths],
+    coverImage: section.coverImage ?? section.photoPaths[0],
+    order,
+  }));
 }
 
 export function photoTourSectionForPhotoIndex(

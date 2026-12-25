@@ -12,7 +12,14 @@ import { SiteImage } from './SiteMedia';
 type Props = {
   open: boolean;
   onClose: () => void;
-  cottage: { slug: string; name: string; nameKannada?: string; heroImage?: string; gallery?: string[] };
+  cottage: {
+    slug: string;
+    name: string;
+    nameKannada?: string;
+    heroImage?: string;
+    gallery?: string[];
+    photoTourCategories?: import('../types').CottagePhotoTourCategory[];
+  };
   startPhotoIndex?: number;
   /** When true, always show the category overview (e.g. “Show all photos”). */
   startInOverview?: boolean;
@@ -136,7 +143,10 @@ export function CottagePhotoTour({
 }: Props) {
   const titleId = useId();
   const photos = cottageGalleryPaths(cottage);
-  const sections = useMemo(() => cottagePhotoTourSections(cottage.slug, photos), [cottage.slug, photos]);
+  const sections = useMemo(
+    () => cottagePhotoTourSections(cottage.slug, photos, cottage.photoTourCategories),
+    [cottage.slug, photos, cottage.photoTourCategories],
+  );
   const displayName = cottageDisplayName(cottage);
 
   const [activeSection, setActiveSection] = useState<CottagePhotoTourSection | null>(null);
@@ -236,7 +246,7 @@ export function CottagePhotoTour({
               </h1>
               <nav className="cottage-photo-tour__categories" aria-label="Photo categories">
                 {sections.map((section) => {
-                  const cover = section.photoPaths[0];
+                  const cover = section.coverImage ?? section.photoPaths[0];
                   if (!cover) return null;
                   return (
                     <button

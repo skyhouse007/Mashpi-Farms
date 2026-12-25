@@ -5,6 +5,15 @@ export interface Faq {
   order?: number;
 }
 
+/** Admin-managed photo tour category (Airbnb-style). */
+export interface CottagePhotoTourCategory {
+  id: string;
+  title: string;
+  coverImage?: string;
+  photos: string[];
+  order?: number;
+}
+
 export interface Cottage {
   _id: string;
   slug: string;
@@ -15,7 +24,10 @@ export interface Cottage {
   description?: string;
   longDescription?: string;
   heroImage?: string;
+  /** Optional override for cottage detail hero grid video. */
+  heroVideo?: string;
   gallery?: string[];
+  photoTourCategories?: CottagePhotoTourCategory[];
   amenities?: string[];
   maxGuests: number;
   bedrooms: number;

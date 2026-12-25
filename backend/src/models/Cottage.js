@@ -9,6 +9,17 @@ const faqSchema = new mongoose.Schema(
   { _id: true }
 );
 
+const photoTourCategorySchema = new mongoose.Schema(
+  {
+    id: { type: String, required: true },
+    title: { type: String, required: true },
+    coverImage: String,
+    photos: { type: [String], default: [] },
+    order: { type: Number, default: 0 },
+  },
+  { _id: false }
+);
+
 const cottageSchema = new mongoose.Schema(
   {
     slug: { type: String, required: true, unique: true },
@@ -18,7 +29,9 @@ const cottageSchema = new mongoose.Schema(
     description: String,
     longDescription: String,
     heroImage: String,
+    heroVideo: String,
     gallery: [String],
+    photoTourCategories: [photoTourCategorySchema],
     amenities: [String],
     maxGuests: { type: Number, default: 2 },
     bedrooms: { type: Number, default: 1 },

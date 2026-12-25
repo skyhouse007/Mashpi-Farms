@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Cottage } from '../types';
-import { cottageDisplayName, cottageGalleryPaths, cottageHeroVideoPath } from '../data/cottagesFallback';
+import { cottageDisplayName, cottageGalleryPaths, resolveCottageHeroVideo } from '../data/cottagesFallback';
 import { CottageDetailMeta } from './CottageDetailMeta';
 import { CottageDetailHeroMobileCarousel } from './CottageDetailHeroMobileCarousel';
 import { CottagePhotoTour } from './CottagePhotoTour';
@@ -8,7 +8,7 @@ import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 import { SiteImage } from './SiteMedia';
 
 type Props = {
-  cottage: Pick<Cottage, 'slug' | 'name' | 'nameKannada' | 'heroImage' | 'gallery' | 'maxGuests' | 'bedrooms'>;
+  cottage: Pick<Cottage, 'slug' | 'name' | 'nameKannada' | 'heroImage' | 'heroVideo' | 'gallery' | 'maxGuests' | 'bedrooms'>;
 };
 
 function mosaicThumbnails(photos: string[]): string[] {
@@ -47,7 +47,7 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
   const thumbs = mosaicThumbnails(photos);
   const hasMosaic = thumbs.length > 0;
   const displayName = cottageDisplayName(cottage);
-  const videoPath = cottageHeroVideoPath(cottage.slug);
+  const videoPath = resolveCottageHeroVideo(cottage);
 
   const [photoTourOpen, setPhotoTourOpen] = useState(false);
   const [photoTourStartIndex, setPhotoTourStartIndex] = useState(0);
