@@ -226,6 +226,32 @@ export function AdminCottagePhotoTourPage() {
     );
   }
 
+  function removeListingPhoto(path: string) {
+    if (!cottage) return;
+    const current = cottageGalleryPaths({ heroImage: cottage.heroImage, gallery });
+    if (current.length <= 1) {
+      setError('Keep at least one photo on the listing.');
+      return;
+    }
+    const next = current.filter((p) => p !== path);
+    setCategories((prev) =>
+      prev.map((c) => {
+        const photos = c.photos.filter((p) => p !== path);
+        const coverImage = c.coverImage === path ? photos[0] : c.coverImage;
+        return { ...c, photos, coverImage };
+      }),
+    );
+    setGallery(next);
+    setCottage({ ...cottage, heroImage: next[0], gallery: next });
+    setMessage('Photo removed from listing (not saved until you click Save photo tour).');
+    setError('');
+  }
+
+  function clearHeroVideo() {
+    setHeroVideo('');
+    setMessage('Hero video reset to cottage default. Save photo tour to apply.');
+  }
+
   async function onVideoUpload(file: File) {
     if (file.size > MAX_VIDEO_BYTES) {
       setError('Video must be 80 MB or smaller.');
@@ -372,6 +398,9 @@ export function AdminCottagePhotoTourPage() {
         onVideoUpload={onVideoUpload}
         videoUploading={videoUploading}
         canUpload={canSaveAdmin}
+        onRemoveListingPhoto={removeListingPhoto}
+        onClearHeroVideo={clearHeroVideo}
+        defaultHeroVideo={cottageHeroVideoPath(cottage.slug)}
       />
 
       <PhotoTourCategoriesEditor
@@ -428,6 +457,9 @@ function CurrentListingPanel({
   onVideoUpload,
   videoUploading,
   canUpload,
+  onRemoveListingPhoto,
+  onClearHeroVideo,
+  defaultHeroVideo,
 }: {
   cottage: Cottage;
   gallery: string[];
@@ -441,8 +473,12 @@ function CurrentListingPanel({
   onVideoUpload: (file: File) => void;
   videoUploading: boolean;
   canUpload: boolean;
+  onRemoveListingPhoto: (path: string) => void;
+  onClearHeroVideo: () => void;
+  defaultHeroVideo: string;
 }) {
-  const videoPreviewSrc = imageKitSiteVideoUrl(heroVideo) || heroVideo;
+  const videoPreviewSrc =
+    imageKitSiteVideoUrl(heroVideo || defaultHeroVideo) || heroVideo || defaultHeroVideo;
   const listingPhotos = cottageGalleryPaths({ heroImage: cottage.heroImage, gallery });
   const mosaicThumbs = listingPhotos.slice(0, 4);
 
@@ -502,21 +538,31 @@ function CurrentListingPanel({
               />
             </label>
             <span className="text-[0.65rem] text-forest-500">ImageKit · mashpi/site/videos · max 80 MB</span>
+            <button
+              type="button"
+              className="text-sm font-semibold border border-red-200 text-red-800 bg-white px-3 py-2 disabled:opacity-50"
+              disabled={!heroVideo.trim()}
+              onClick={onClearHeroVideo}
+            >
+              Remove custom video
+            </button>
           </div>
           <p className="text-[0.65rem] text-forest-500 m-0">
             Live on listing: {resolveCottageHeroVideo({ slug: cottage.slug, heroVideo })}
+            {!heroVideo.trim() ? ` (default: ${defaultHeroVideo})` : null}
           </p>
         </div>
 
         <div className="min-w-0 space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-forest-600 m-0">Mosaic thumbnails (first 4)</p>
           <ul className="grid grid-cols-2 gap-2">
-            {mosaicThumbs.map((src) => (
+            {mosaicThumbs.map((src, i) => (
               <li key={src} className="min-w-0">
-                <SiteImage src={src} alt="" className="w-full aspect-[4/3] object-cover rounded border border-sand-200" />
-                <p className="text-[0.6rem] text-forest-500 m-0 mt-0.5 truncate" title={src}>
-                  {photoFileName(src)}
-                </p>
+                <GalleryPhotoTile
+                  src={src}
+                  label={`Mosaic ${i + 1} · ${photoFileName(src)}`}
+                  onRemove={() => onRemoveListingPhoto(src)}
+                />
               </li>
             ))}
           </ul>
@@ -529,11 +575,12 @@ function CurrentListingPanel({
           <ul className="grid grid-cols-3 sm:grid-cols-5 gap-2">
             {listingPhotos.map((src, i) => (
               <li key={`${src}-${i}`} className="min-w-0">
-                <SiteImage src={src} alt="" className="w-full aspect-square object-cover rounded border border-sand-200" />
-                <p className="text-[0.6rem] text-forest-500 m-0 mt-0.5 truncate" title={src}>
-                  {i < 4 ? `Mosaic ${i + 1} · ` : ''}
-                  {photoFileName(src)}
-                </p>
+                <GalleryPhotoTile
+                  src={src}
+                  label={`${i < 4 ? `Mosaic ${i + 1} · ` : ''}${photoFileName(src)}`}
+                  onRemove={() => onRemoveListingPhoto(src)}
+                  square
+                />
               </li>
             ))}
           </ul>
@@ -593,6 +640,38 @@ function CurrentListingPanel({
         )}
       </div>
     </section>
+  );
+}
+
+function GalleryPhotoTile({
+  src,
+  label,
+  onRemove,
+  square,
+}: {
+  src: string;
+  label: string;
+  onRemove: () => void;
+  square?: boolean;
+}) {
+  return (
+    <div className="group relative">
+      <SiteImage
+        src={src}
+        alt=""
+        className={`w-full object-cover rounded border border-sand-200 ${square ? 'aspect-square' : 'aspect-[4/3]'}`}
+      />
+      <button
+        type="button"
+        className="absolute top-1 right-1 rounded bg-black/70 px-1.5 py-0.5 text-[0.65rem] font-semibold text-white opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
+        onClick={onRemove}
+      >
+        Remove
+      </button>
+      <p className="text-[0.6rem] text-forest-500 m-0 mt-0.5 truncate" title={src}>
+        {label}
+      </p>
+    </div>
   );
 }
 

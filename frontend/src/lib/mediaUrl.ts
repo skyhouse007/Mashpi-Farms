@@ -19,6 +19,10 @@ function isVideoAssetPath(pathOrUrl: string): boolean {
   return /\.(mov|mp4|webm)$/i.test(pathOrUrl.split('?')[0] ?? '');
 }
 
+function isImageKitHttpUrl(pathOrUrl: string): boolean {
+  return /^https?:\/\//i.test(pathOrUrl) && /ik\.imagekit\.io/i.test(pathOrUrl);
+}
+
 /**
  * ImageKit video delivery for this account requires a transformation param; bare `.mp4` URLs return 403.
  * `tr=orig` serves the uploaded file bytes (verified on mashpi/site hero + videos).
@@ -91,6 +95,10 @@ export function videoMediaUrl(
   options?: VideoTransformOptions,
 ): string {
   if (!path) return '';
+  if (isImageKitHttpUrl(path) && isVideoAssetPath(path)) {
+    return imageKitSiteVideoUrl(path);
+  }
+
   const cdn = mediaUrl(path);
   if (!/^https?:\/\//i.test(cdn)) return cdn;
 
@@ -113,6 +121,9 @@ export function videoMediaUrl(
 /** Direct original file from ImageKit (largest — last resort). */
 export function videoDeliveryUrl(path: string | undefined | null): string {
   if (!path) return '';
+  if (isImageKitHttpUrl(path) && isVideoAssetPath(path)) {
+    return imageKitSiteVideoUrl(path);
+  }
   if (/^https?:\/\//i.test(path)) return path;
   const cdn = mediaUrl(path);
   if (!/^https?:\/\//i.test(cdn)) return path;

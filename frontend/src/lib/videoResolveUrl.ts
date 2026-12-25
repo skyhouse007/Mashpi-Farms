@@ -17,6 +17,11 @@ export function resolveOptimizedVideoUrl(
 ): string {
   if (!videoPath) return '';
 
+  if (/^https?:\/\//i.test(videoPath) && /ik\.imagekit\.io/i.test(videoPath)) {
+    const direct = imageKitSiteVideoUrl(videoPath);
+    if (direct) return direct;
+  }
+
   const webPath = videoWebPath(videoPath);
 
   if (isPrecompressedWebMp4(webPath) || isPrecompressedWebMp4(videoPath)) {
