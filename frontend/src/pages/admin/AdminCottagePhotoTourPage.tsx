@@ -12,7 +12,7 @@ import {
   cottageHeroVideoPath,
 } from '../../data/cottagesFallback';
 import { SiteVideo } from '../../components/SiteMedia';
-import { imageKitSiteVideoUrl } from '../../lib/mediaUrl';
+import { imageKitPlaybackVideoUrl } from '../../lib/mediaUrl';
 import {
   cottagePhotoTourSections,
   photoTourSectionsToCategories,
@@ -266,7 +266,9 @@ export function AdminCottagePhotoTourPage() {
     try {
       const uploaded = await api.adminUploadFile(token, file, 'site/videos');
       setHeroVideo(uploaded.url);
-      setMessage('Hero video uploaded to ImageKit — click Save photo tour to publish on the listing.');
+      setMessage(
+        'Hero video uploaded (saved as MP4 on ImageKit). Click Save photo tour to publish on the listing.',
+      );
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Video upload failed');
     } finally {
@@ -478,7 +480,7 @@ function CurrentListingPanel({
   defaultHeroVideo: string;
 }) {
   const videoPreviewSrc =
-    imageKitSiteVideoUrl(heroVideo || defaultHeroVideo) || heroVideo || defaultHeroVideo;
+    imageKitPlaybackVideoUrl(heroVideo || defaultHeroVideo) || heroVideo || defaultHeroVideo;
   const listingPhotos = cottageGalleryPaths({ heroImage: cottage.heroImage, gallery });
   const mosaicThumbs = listingPhotos.slice(0, 4);
 
@@ -538,8 +540,7 @@ function CurrentListingPanel({
               />
             </label>
             <span className="text-[0.65rem] text-forest-500">
-              ImageKit · mashpi/site/videos · max 80 MB · listing uses <strong className="font-semibold">.mp4</strong>{' '}
-              uploads only (.mov falls back to cover map)
+              MOV/MP4 · converted to web MP4 on upload · ImageKit · max 80 MB
             </span>
             <button
               type="button"

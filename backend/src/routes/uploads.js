@@ -2,6 +2,7 @@ import { Router } from 'express';
 import multer from 'multer';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { isImageKitConfigured, uploadBuffer } from '../services/imagekit.js';
+import { shouldTranscodeVideo, transcodeUploadToWebMp4 } from '../services/videoTranscode.js';
 
 const router = Router();
 
@@ -46,9 +47,26 @@ router.post('/', (req, res, next) => {
         return res.status(400).json({ message: 'No file uploaded' });
       }
       const folder = req.body.folder || 'cottages';
+      let buffer = req.file.buffer;
+      let fileName = req.file.originalname;
+
+      if (shouldTranscodeVideo(fileName, req.file.mimetype)) {
+        try {
+          const converted = await transcodeUploadToWebMp4(buffer, fileName);
+          buffer = converted.buffer;
+          fileName = converted.fileName;
+        } catch (e) {
+          console.error('Video transcode failed:', e);
+          return res.status(400).json({
+            message:
+              'Could not convert video to MP4. Install ffmpeg on the server (or set FFMPEG_PATH), or upload an H.264 .mp4 file.',
+          });
+        }
+      }
+
       const result = await uploadBuffer({
-        buffer: req.file.buffer,
-        fileName: req.file.originalname,
+        buffer,
+        fileName,
         folder,
       });
       res.status(201).json(result);

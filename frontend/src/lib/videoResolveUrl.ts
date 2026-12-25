@@ -1,5 +1,6 @@
 import { type VideoTransformOverrides, resolveVideoTransform } from './videoAdaptive';
 import {
+  imageKitPlaybackVideoUrl,
   imageKitSiteVideoUrl,
   isPrecompressedWebMp4,
   preferImageKitForSiteMedia,
@@ -18,8 +19,7 @@ export function resolveOptimizedVideoUrl(
   if (!videoPath) return '';
 
   if (/^https?:\/\//i.test(videoPath) && /ik\.imagekit\.io/i.test(videoPath)) {
-    const direct = imageKitSiteVideoUrl(videoPath);
-    if (direct) return direct;
+    return imageKitPlaybackVideoUrl(videoPath);
   }
 
   const webPath = videoWebPath(videoPath);

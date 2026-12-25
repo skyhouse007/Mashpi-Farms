@@ -35,6 +35,14 @@ export function imageKitSiteVideoUrl(path: string | undefined | null): string {
   return `${base}?tr=orig`;
 }
 
+/**
+ * ImageKit URL for playback. This account only allows `tr=orig` on video (transforms return 403).
+ * Upload non-MP4 clips through admin so the API can ffmpeg → MP4 before ImageKit.
+ */
+export function imageKitPlaybackVideoUrl(path: string | undefined | null): string {
+  return imageKitSiteVideoUrl(path);
+}
+
 /** Production builds omit gitignored `/videos/*.mp4`; ImageKit is required on the live site. */
 export function preferImageKitForSiteMedia(): boolean {
   const endpoint = (import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT as string | undefined)?.trim();
@@ -96,7 +104,7 @@ export function videoMediaUrl(
 ): string {
   if (!path) return '';
   if (isImageKitHttpUrl(path) && isVideoAssetPath(path)) {
-    return imageKitSiteVideoUrl(path);
+    return imageKitPlaybackVideoUrl(path);
   }
 
   const cdn = mediaUrl(path);

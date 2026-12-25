@@ -264,21 +264,10 @@ export function cottageHeroVideoPath(slug: string): string {
   return COTTAGE_HERO_VIDEO_BY_SLUG[slug] ?? DEFAULT_COTTAGE_HERO_VIDEO;
 }
 
-/**
- * Cover video for home carousel + cottage detail hero.
- * Slug defaults (e.g. cottage-01-web) always apply unless admin sets a browser-friendly custom clip.
- */
+/** Home carousel + cottage detail hero — admin `heroVideo` overrides slug default when set. */
 export function resolveCottageHeroVideo(cottage: { slug: string; heroVideo?: string }): string {
-  const cover = cottageHeroVideoPath(cottage.slug);
   const custom = cottage.heroVideo?.trim();
-  if (!custom) return cover;
-
-  if (!/^https?:\/\//i.test(custom)) return custom;
-
-  const base = custom.split('?')[0] ?? custom;
-  if (/\.mp4$/i.test(base) || /-web\.mp4$/i.test(base)) return custom;
-
-  return cover;
+  return custom || cottageHeroVideoPath(cottage.slug);
 }
 
 /** Offline / no-API preview data — mirrors backend seed. */
