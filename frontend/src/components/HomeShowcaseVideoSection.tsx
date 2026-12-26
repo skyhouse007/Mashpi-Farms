@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   HOME_SHOWCASE_SECTION_LEAD,
   HOME_SHOWCASE_SECTION_TITLE,
@@ -88,9 +87,6 @@ export function HomeShowcaseVideoSection() {
             {HOME_SHOWCASE_SECTION_TITLE}
           </h2>
           <p className="home-showcase-video__lead m-0">{HOME_SHOWCASE_SECTION_LEAD}</p>
-          <Link to="/farm" className="home-showcase-video__explore-all">
-            Explore all
-          </Link>
         </div>
 
         <div ref={carouselWrapRef} className="home-showcase-video__carousel-wrap">

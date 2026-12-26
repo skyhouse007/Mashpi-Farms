@@ -1,6 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { Link } from 'react-router-dom';
 import {
   HOME_EXPERIENCES_SLIDES,
   HOME_EXPERIENCES_SLIDER_TITLE,
@@ -264,9 +263,6 @@ export function HomeExperiencesSliderSection() {
                   {slide.title}
                 </h2>
                 <p className="experiences-slider__description">{slide.description}</p>
-                <Link to={slide.link} className="experiences-slider__details">
-                  View details
-                </Link>
               </motion.div>
             </AnimatePresence>
           </div>
