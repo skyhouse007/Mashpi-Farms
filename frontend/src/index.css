@@ -666,10 +666,6 @@
       color: var(--experiences-slider-body);
     }
 
-    .experiences-slider__nav-wrap--stage {
-      display: none;
-    }
-
     .experiences-slider__nav-wrap--copy {
       @apply mt-3 flex justify-start pt-0;
     }
@@ -2409,8 +2405,40 @@
     @apply mt-0;
   }
 
-  .cottage-detail-page--airbnb .cottage-things-to-know__grid {
-    @apply grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-0;
+  .cottage-detail-page--airbnb .cottage-things-to-know__carousel {
+    @apply min-w-0;
+  }
+
+  @media (max-width: 1023px) {
+    .cottage-detail-page--airbnb .cottage-things-to-know__carousel--active {
+      @apply overflow-hidden;
+    }
+
+    .cottage-detail-page--airbnb .cottage-things-to-know__carousel--active .cottage-things-to-know__grid {
+      @apply block w-full border-t border-sand-200 pt-8;
+    }
+
+    .cottage-detail-page--airbnb .cottage-things-to-know__track {
+      @apply flex w-full motion-reduce:transition-none;
+      transition: transform 0.45s ease-out;
+    }
+
+    .cottage-detail-page--airbnb .cottage-things-to-know__carousel--active .cottage-things-to-know__card {
+      @apply min-h-[5.75rem] shrink-0 pr-4;
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cottage-detail-page--airbnb .cottage-things-to-know__track {
+      @apply contents;
+    }
+
+    .cottage-detail-page--airbnb .cottage-things-to-know__grid {
+      @apply grid grid-cols-4 gap-x-8 gap-y-0 border-t border-sand-200 pt-10;
+    }
   }
 
   .cottage-detail-layout__main > .cottage-detail-meta {
@@ -3608,6 +3636,42 @@
     }
   }
 
+  @media (max-width: 1023px) {
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__inner {
+      @apply px-0;
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__stage {
+      @apply mx-0 w-full max-w-none px-0;
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__backdrop {
+      @apply relative mx-auto;
+      width: min(100%, calc(100vw - 4rem));
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__backdrop-image {
+      @apply aspect-[4/3] w-full;
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__card {
+      @apply mx-auto w-full max-w-[min(100%,21.5rem)] px-5 py-7 sm:max-w-[24rem] sm:px-6;
+      margin-top: -40px;
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__grid {
+      @apply grid grid-cols-1 gap-x-0 gap-y-3 p-0;
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlight {
+      @apply flex-row items-center gap-4;
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlight__label {
+      @apply text-base leading-snug;
+    }
+  }
+
   @media (min-width: 1024px) {
     .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__stage {
       @apply px-10;
@@ -4148,11 +4212,12 @@
   }
 
   .cottage-detail-hero-grid__thumbs {
-    @apply grid min-h-0 min-w-0 flex-1 grid-cols-2 grid-rows-2 gap-2 sm:grid-cols-4 sm:grid-rows-1;
+    @apply grid min-h-0 min-w-0 flex-1 grid-cols-2 grid-rows-1 gap-2 sm:grid-cols-4;
   }
 
   .cottage-detail-hero-grid__thumb {
     @apply relative m-0 min-h-0 w-full cursor-pointer overflow-hidden border-0 bg-sand-100 p-0;
+    aspect-ratio: 4 / 3;
   }
 
   .cottage-detail-hero-grid__thumb-image {
@@ -4173,10 +4238,6 @@
 
   .cottage-detail-hero-grid__show-all--btn {
     @apply pointer-events-auto cursor-pointer border-0;
-  }
-
-  .cottage-detail-hero-grid__mosaic--desktop {
-    @apply hidden lg:order-2 lg:grid;
   }
 
   .cottage-detail-hero-grid__mobile-stack {
@@ -4230,6 +4291,27 @@
 
   .cottage-detail-hero-grid__mobile-image {
     @apply absolute inset-0 h-full w-full object-cover object-center;
+  }
+
+  @media (max-width: 1023px) {
+    .cottage-detail-page--airbnb .cottage-detail-hero-grid__main {
+      aspect-ratio: 16 / 9;
+      max-height: min(26rem, 52vh);
+      width: 100%;
+    }
+
+    .cottage-detail-page--airbnb .cottage-detail-hero-grid__thumbs-strip {
+      @apply gap-1.5 px-2 sm:gap-2 sm:px-0;
+    }
+
+    .cottage-detail-page--airbnb .cottage-detail-hero-grid__thumb-nav {
+      @apply h-9 w-9 shrink-0 border-sand-200/90 bg-white/95;
+    }
+
+    .cottage-detail-page--airbnb .cottage-detail-hero-grid__thumbs {
+      min-height: 0;
+      max-height: none;
+    }
   }
 
   @media (min-width: 1024px) {

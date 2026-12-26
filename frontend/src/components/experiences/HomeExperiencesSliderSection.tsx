@@ -272,7 +272,7 @@ export function HomeExperiencesSliderSection() {
           </div>
 
           {count > 1 ? (
-            <div className="experiences-slider__nav-wrap experiences-slider__nav-wrap--copy">
+            <div className="experiences-slider__nav-wrap experiences-slider__nav-wrap--copy md:hidden">
               <ExperienceSliderNav
                 onPrev={goPrev}
                 onNext={goNext}
@@ -341,7 +341,7 @@ export function HomeExperiencesSliderSection() {
         </div>
 
         {count > 1 ? (
-          <div className="experiences-slider__nav-wrap experiences-slider__nav-wrap--stage">
+          <div className="experiences-slider__nav-wrap hidden md:flex">
             <ExperienceSliderNav
               onPrev={goPrev}
               onNext={goNext}

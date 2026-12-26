@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
+import { useInView } from '../hooks/useInView';
 import type { Cottage } from '../types';
 import { formatCheckTimeAirbnb } from '../lib/formatCheckTime';
 import { CottageThingsToKnowModals, type ThingsToKnowModalId } from './CottageThingsToKnowModals';
@@ -34,8 +35,36 @@ function ThingsSafetyIcon() {
   );
 }
 
+const THINGS_SLIDE_MS = 3000;
+
+function useThingsCarouselEnabled() {
+  const [enabled, setEnabled] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(max-width: 1023px)').matches;
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const update = () => setEnabled(mq.matches);
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  return enabled;
+}
+
 export function CottageThingsToKnow({ cottage, className = '' }: Props) {
   const [openModal, setOpenModal] = useState<ThingsToKnowModalId | null>(null);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const carouselEnabled = useThingsCarouselEnabled();
+  const { ref: sectionInViewRef, inView } = useInView<HTMLElement>({
+    threshold: 0.1,
+    once: false,
+  });
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const slidePausedRef = useRef(false);
+  const openModalRef = useRef(openModal);
+  openModalRef.current = openModal;
   const checkOut = formatCheckTimeAirbnb(cottage.checkOutTime || '11:00');
   const checkIn = formatCheckTimeAirbnb(cottage.checkInTime || '14:00');
 
@@ -71,27 +100,88 @@ export function CottageThingsToKnow({ cottage, className = '' }: Props) {
     },
   ];
 
+  const slideCount = items.length;
+
+  const advanceSlide = useCallback(() => {
+    setSlideIndex((i) => (i + 1) % slideCount);
+  }, [slideCount]);
+
+  useEffect(() => {
+    setSlideIndex(0);
+  }, [cottage.slug]);
+
+  useEffect(() => {
+    if (!carouselEnabled || slideCount <= 1) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const root = carouselRef.current;
+    const pause = () => {
+      slidePausedRef.current = true;
+    };
+    const resume = () => {
+      slidePausedRef.current = false;
+    };
+    root?.addEventListener('pointerenter', pause);
+    root?.addEventListener('pointerleave', resume);
+
+    const timer = window.setInterval(() => {
+      if (!inView || slidePausedRef.current || openModalRef.current) return;
+      advanceSlide();
+    }, THINGS_SLIDE_MS);
+
+    return () => {
+      window.clearInterval(timer);
+      root?.removeEventListener('pointerenter', pause);
+      root?.removeEventListener('pointerleave', resume);
+    };
+  }, [advanceSlide, carouselEnabled, inView, slideCount]);
+
   return (
     <section
+      ref={sectionInViewRef}
       className={`cottage-things-to-know${className ? ` ${className}` : ''}`}
       aria-labelledby="cottage-things-heading"
     >
       <h2 id="cottage-things-heading" className="cottage-things-to-know__title">
         Things to know
       </h2>
-      <div className="cottage-things-to-know__grid">
-        {items.map((item) => (
-          <div key={item.id} className="cottage-things-to-know__card">
-            <div className="cottage-things-to-know__icon">{item.icon}</div>
-            <h3 className="cottage-things-to-know__heading">{item.heading}</h3>
-            <p className="cottage-things-to-know__text">{item.text}</p>
-            {item.modal ? (
-              <button type="button" className="cottage-things-to-know__more" onClick={() => setOpenModal(item.modal)}>
-                Show more
-              </button>
-            ) : null}
+      <div
+        ref={carouselRef}
+        className={`cottage-things-to-know__carousel${carouselEnabled ? ' cottage-things-to-know__carousel--active' : ''}`}
+        role="region"
+        aria-roledescription={carouselEnabled ? 'carousel' : undefined}
+        aria-label="Things to know"
+      >
+        <div
+          className="cottage-things-to-know__grid"
+          aria-live={carouselEnabled ? 'polite' : undefined}
+        >
+          <div
+            className="cottage-things-to-know__track"
+            style={
+              carouselEnabled
+                ? { transform: `translate3d(-${slideIndex * 100}%, 0, 0)` }
+                : undefined
+            }
+          >
+          {items.map((item, i) => (
+            <div
+              key={item.id}
+              className="cottage-things-to-know__card"
+              aria-hidden={carouselEnabled ? i !== slideIndex : undefined}
+            >
+              <div className="cottage-things-to-know__icon">{item.icon}</div>
+              <h3 className="cottage-things-to-know__heading">{item.heading}</h3>
+              <p className="cottage-things-to-know__text">{item.text}</p>
+              {item.modal ? (
+                <button type="button" className="cottage-things-to-know__more" onClick={() => setOpenModal(item.modal)}>
+                  Show more
+                </button>
+              ) : null}
+            </div>
+          ))}
           </div>
-        ))}
+        </div>
       </div>
 
       <CottageThingsToKnowModals openId={openModal} onClose={() => setOpenModal(null)} cottage={cottage} />

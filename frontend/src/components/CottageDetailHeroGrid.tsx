@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Cottage } from '../types';
 import { cottagePhotoTourSections, photoTourSectionForPhotoIndex } from '../data/cottagePhotoTour';
 import { cottageDisplayName, cottageGalleryPaths, resolveCottageHeroVideo } from '../data/cottagesFallback';
-import { CottageDetailHeroMobileCarousel } from './CottageDetailHeroMobileCarousel';
 import { CottageDetailHeroVideoOverlay } from './CottageDetailHeroVideoOverlay';
 import { CottagePhotoTour } from './CottagePhotoTour';
 import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
@@ -24,7 +23,19 @@ type Props = {
   >;
 };
 
-const DESKTOP_THUMB_VISIBLE = 4;
+function useThumbVisibleCount() {
+  const [visible, setVisible] = useState(4);
+
+  useEffect(() => {
+    const narrow = window.matchMedia('(max-width: 639px)');
+    const update = () => setVisible(narrow.matches ? 2 : 4);
+    update();
+    narrow.addEventListener('change', update);
+    return () => narrow.removeEventListener('change', update);
+  }, []);
+
+  return visible;
+}
 
 function ThumbCarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -49,17 +60,18 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
   const [photoTourStartSectionId, setPhotoTourStartSectionId] = useState<string | undefined>();
   const [photoTourOverview, setPhotoTourOverview] = useState(false);
   const [thumbStart, setThumbStart] = useState(0);
+  const thumbVisibleCount = useThumbVisibleCount();
   const tourSections = useMemo(
     () => cottagePhotoTourSections(cottage.slug, photos, cottage.photoTourCategories),
     [cottage.slug, photos, cottage.photoTourCategories],
   );
   const visibleThumbs = useMemo(
-    () => photos.slice(thumbStart, thumbStart + DESKTOP_THUMB_VISIBLE),
-    [photos, thumbStart],
+    () => photos.slice(thumbStart, thumbStart + thumbVisibleCount),
+    [photos, thumbStart, thumbVisibleCount],
   );
-  const showThumbNav = photos.length > DESKTOP_THUMB_VISIBLE;
+  const showThumbNav = photos.length > thumbVisibleCount;
   const canThumbPrev = thumbStart > 0;
-  const canThumbNext = thumbStart + DESKTOP_THUMB_VISIBLE < photos.length;
+  const canThumbNext = thumbStart + thumbVisibleCount < photos.length;
 
   useEffect(() => {
     setPhotoTourOpen(false);
@@ -68,6 +80,12 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
     setPhotoTourOverview(false);
     setThumbStart(0);
   }, [cottage.slug]);
+
+  useEffect(() => {
+    setThumbStart((start) =>
+      Math.min(start, Math.max(0, photos.length - thumbVisibleCount)),
+    );
+  }, [photos.length, thumbVisibleCount]);
 
   const openPhotoTourOverview = () => {
     setPhotoTourStartIndex(0);
@@ -106,21 +124,9 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
       className="cottage-detail-hero-grid section-pad"
       aria-label={`Photos and video of ${displayName}`}
     >
-      <div className="cottage-detail-hero-grid__mobile-stack lg:contents">
-        <CottageDetailHeroMobileCarousel
-          cottageName={cottage.name}
-          cottageSlug={cottage.slug}
-          videoPath={videoPath}
-          videoTitle={displayName}
-          photos={photos}
-          onShare={() => void onShare()}
-          onOpenGallery={() => openPhotoTourOverview()}
-        />
-      </div>
-
       <div
         id="photos"
-        className={`cottage-detail-hero-grid__mosaic cottage-detail-hero-grid__mosaic--desktop scroll-mt-28${hasMosaic ? '' : ' cottage-detail-hero-grid__mosaic--video-only'}`}
+        className={`cottage-detail-hero-grid__mosaic scroll-mt-28${hasMosaic ? '' : ' cottage-detail-hero-grid__mosaic--video-only'}`}
       >
         <div className="cottage-detail-hero-grid__main cottage-detail-hero-grid__media-tile">
           <OptimizedBackgroundVideo
@@ -180,7 +186,7 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
                 className="cottage-detail-hero-grid__thumb-nav"
                 onClick={() =>
                   setThumbStart((start) =>
-                    Math.min(Math.max(0, photos.length - DESKTOP_THUMB_VISIBLE), start + 1),
+                    Math.min(Math.max(0, photos.length - thumbVisibleCount), start + 1),
                   )
                 }
                 disabled={!canThumbNext}

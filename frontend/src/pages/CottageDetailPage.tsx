@@ -9,6 +9,8 @@ import { CottageDetailMobileBooking } from '../components/CottageDetailMobileBoo
 import { CottageDetailHeroGrid } from '../components/CottageDetailHeroGrid';
 import { CottagePropertyAmenities } from '../components/CottagePropertyAmenities';
 import { CottageThingsToKnow } from '../components/CottageThingsToKnow';
+import { HomePhotosSection } from '../components/HomePhotosSection';
+import { HowToReachSection } from '../components/HowToReachSection';
 import { getCottageBySlug, normalizeCottage } from '../data/cottagesFallback';
 
 export function CottageDetailPage() {
@@ -70,9 +72,13 @@ export function CottageDetailPage() {
           </div>
 
         <CottageThingsToKnow cottage={cottage} className="cottage-detail-layout__full" />
-      </section>
-      <CottageDetailMobileBooking />
-    </div>
+        </section>
+
+        <HomePhotosSection />
+        <HowToReachSection />
+
+        <CottageDetailMobileBooking />
+      </div>
     </CottageDetailBookingProvider>
   );
 }
