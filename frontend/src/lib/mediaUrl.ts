@@ -79,6 +79,23 @@ export function mediaUrl(path: string | undefined | null): string {
   return `${endpoint}/mashpi/site/${key}${query}`;
 }
 
+const SPOTLIGHT_IMAGE_TRANSFORM = 'tr=w-720,h-900,c-at_max';
+
+/** Smaller ImageKit variant for experience spotlight tiles (faster carousel swaps). */
+export function spotlightImageUrl(path: string | undefined | null): string {
+  const url = mediaUrl(path);
+  if (!url || !/ik\.imagekit\.io/i.test(url)) return url;
+  const base = url.split('?')[0];
+  return `${base}?${SPOTLIGHT_IMAGE_TRANSFORM}`;
+}
+
+export function preloadImageUrl(url: string): void {
+  if (!url || typeof window === 'undefined') return;
+  const img = new window.Image();
+  img.decoding = 'async';
+  img.src = url;
+}
+
 export type VideoTransformOptions = {
   maxWidth?: number;
   quality?: number;

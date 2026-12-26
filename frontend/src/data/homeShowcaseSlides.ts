@@ -1,3 +1,8 @@
+export const HOME_SHOWCASE_SECTION_TITLE = 'Curated Experiences & Offerings';
+
+export const HOME_SHOWCASE_SECTION_LEAD =
+  'From intimate vows and milestone birthdays to editorial shoots and lawn gatherings—Mashpi pairs working farmland, cottage stays, and quiet hospitality with scenic open country, an hour from Bengaluru.';
+
 export type HomeShowcaseSlideConfig = {
   video: string;
   experienceSlug: string;

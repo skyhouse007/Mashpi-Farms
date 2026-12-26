@@ -7,6 +7,7 @@ type Props = {
   stackPreload: boolean;
   playWhen: boolean;
   onNaturalHeight?: (height: number) => void;
+  layout?: 'fill' | 'natural';
 };
 
 export function LuxuryRestVideo({
@@ -16,11 +17,16 @@ export function LuxuryRestVideo({
   stackPreload,
   playWhen,
   onNaturalHeight,
+  layout = 'natural',
 }: Props) {
   return (
     <OptimizedBackgroundVideo
       videoPath={videoPath}
-      videoClassName="luxury-rest__video"
+      videoClassName={
+        layout === 'fill'
+          ? 'absolute inset-0 h-full w-full object-cover object-center'
+          : 'luxury-rest__video'
+      }
       ariaLabel={ariaLabel}
       priority={false}
       loadRootMargin="800px 0px"
@@ -31,7 +37,7 @@ export function LuxuryRestVideo({
       usePlaybackSlot={false}
       maxWidth={960}
       quality={42}
-      layout="natural"
+      layout={layout}
       onNaturalHeight={onNaturalHeight}
     />
   );

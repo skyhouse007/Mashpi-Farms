@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { CottageDetailHeroVideoOverlay } from './CottageDetailHeroVideoOverlay';
 import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 import { SiteImage } from './SiteMedia';
 
@@ -6,6 +7,7 @@ type Props = {
   cottageName: string;
   cottageSlug: string;
   videoPath: string;
+  videoTitle: string;
   photos: string[];
   onShare: () => void;
   onOpenGallery: (photoIndex: number) => void;
@@ -31,6 +33,7 @@ export function CottageDetailHeroMobileCarousel({
   cottageName,
   cottageSlug,
   videoPath,
+  videoTitle,
   photos,
   onShare,
   onOpenGallery,
@@ -99,6 +102,7 @@ export function CottageDetailHeroMobileCarousel({
                 maxWidth={1920}
                 quality={48}
               />
+              <CottageDetailHeroVideoOverlay title={videoTitle} />
             </div>
           </li>
           {photos.map((src, photoIndex) => {

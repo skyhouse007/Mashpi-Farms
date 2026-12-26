@@ -4,20 +4,13 @@ import { api } from '../api';
 import type { Cottage } from '../types';
 import { COTTAGES_FALLBACK } from '../data/cottagesFallback';
 import { HeroSlideshow } from '../components/HeroSlideshow';
-import { HeroBrandMomentSection } from '../components/HeroBrandMomentSection';
+import { HomeHeroFarmIntroSection } from '../components/HomeHeroFarmIntroSection';
 import { HomePhotosSection } from '../components/HomePhotosSection';
-import { LuxuryOfRestSection } from '../components/LuxuryOfRestSection';
-import { HomePhilosophySection } from '../components/HomePhilosophySection';
-import { LocationAboutSection } from '../components/LocationAboutSection';
+import { HomeExperiencesSliderSection } from '../components/experiences/HomeExperiencesSliderSection';
 import { CottagesShowcase } from '../components/CottagesShowcase';
 import { HomeShowcaseVideoSection } from '../components/HomeShowcaseVideoSection';
+import { HowToReachSection } from '../components/HowToReachSection';
 import { TimeForTheSoulSection } from '../components/TimeForTheSoulSection';
-import { ReturnToWhatIsRealSection } from '../components/ReturnToWhatIsRealSection';
-import { SoilToPlateSection } from '../components/SoilToPlateSection';
-import { ThreeWaysToStaySection } from '../components/ThreeWaysToStaySection';
-import { MotherNatureSection } from '../components/MotherNatureSection';
-import { TogetherAtMashpiSection } from '../components/TogetherAtMashpiSection';
-import { HomeQueryPanel } from '../components/HomeQueryPanel';
 import { scrollToHomeSection } from '../utils/homeSections';
 
 function uniqueCottagesBySlug(list: Cottage[]): Cottage[] {
@@ -32,8 +25,6 @@ function uniqueCottagesBySlug(list: Cottage[]): Cottage[] {
 export function HomePage() {
   const location = useLocation();
   const [cottages, setCottages] = useState<Cottage[]>([]);
-  const [storyExpanded, setStoryExpanded] = useState(false);
-
   useEffect(() => {
     const scrollTo = (location.state as { scrollTo?: string } | null)?.scrollTo;
     if (!scrollTo) return;
@@ -58,47 +49,21 @@ export function HomePage() {
 
   return (
     <>
-      <HomeQueryPanel />
-
       <HeroSlideshow>
         <div className="absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
       </HeroSlideshow>
 
-      <HeroBrandMomentSection />
+      <HomeHeroFarmIntroSection />
 
       <HomePhotosSection />
 
-      <HomePhilosophySection />
-
-      <ReturnToWhatIsRealSection
-        showReadMore={!storyExpanded}
-        onReadMore={() => setStoryExpanded(true)}
-      />
-
-      <LuxuryOfRestSection />
-
-      {storyExpanded && (
-        <>
-          <SoilToPlateSection />
-          <TogetherAtMashpiSection />
-          <MotherNatureSection />
-          <ThreeWaysToStaySection />
-          <LocationAboutSection />
-          <div className="section-pad !pt-0 bg-sand-50 border-t border-sand-200 text-center">
-            <button
-              type="button"
-              onClick={() => setStoryExpanded(false)}
-              className="text-xs uppercase tracking-widest text-forest-600 hover:text-forest-900 border-b border-sand-300 pb-0.5"
-            >
-              Read less
-            </button>
-          </div>
-        </>
-      )}
+      <HomeExperiencesSliderSection />
 
       <CottagesShowcase cottages={displayCottages} />
 
       <HomeShowcaseVideoSection />
+
+      <HowToReachSection />
 
       <TimeForTheSoulSection />
     </>

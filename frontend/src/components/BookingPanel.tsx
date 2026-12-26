@@ -84,7 +84,7 @@ export function BookingPanel({ cottage }: { cottage: Cottage }) {
 
   if (requestSubmitted) {
     return (
-      <div className="booking-panel p-4 sm:p-5 md:p-6 lg:sticky lg:top-[calc(var(--site-header-h)+1rem)]">
+      <div className="booking-panel p-4 sm:p-5 md:p-6 lg:sticky lg:top-[calc(var(--site-header-stack-h)+1rem)]">
         <p className="reservations-guest-checkout__requested-eyebrow">Thank you</p>
         <h2 className="reservations-guest-checkout__requested-title text-2xl sm:text-3xl">
           Your booking is requested!
@@ -110,7 +110,7 @@ export function BookingPanel({ cottage }: { cottage: Cottage }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="booking-panel p-4 sm:p-5 md:p-6 lg:sticky lg:top-[calc(var(--site-header-h)+1rem)]"
+      className="booking-panel p-4 sm:p-5 md:p-6 lg:sticky lg:top-[calc(var(--site-header-stack-h)+1rem)]"
     >
       <p className="reservations-field__label mb-3">Reserve</p>
       <div className="mb-6 pb-6 border-b border-sand-200">

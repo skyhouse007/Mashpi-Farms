@@ -34,6 +34,18 @@ function ClearDateButton({ label, onClick }: { label: string; onClick: () => voi
   );
 }
 
+function PriceTagIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="cottage-detail-booking-card__fees-icon shrink-0">
+      <path
+        fill="currentColor"
+        d="M7.5 3.75a2.25 2.25 0 00-2.25 2.25v3.52c0 .53.21 1.04.59 1.41l7.07 7.07a2.25 2.25 0 003.18 0l2.34-2.34a2.25 2.25 0 000-3.18l-7.07-7.07a2 2 0 00-1.41-.59H9.75A2.25 2.25 0 007.5 9V5.25z"
+      />
+      <circle cx="9.75" cy="7.5" r="1.1" fill="#fff" opacity="0.92" />
+    </svg>
+  );
+}
+
 type Props = {
   className?: string;
 };
@@ -115,13 +127,19 @@ export function CottageDetailBookingCard({ className = '' }: Props) {
   return (
     <div className={`cottage-detail-booking-card${className ? ` ${className}` : ''}`}>
       <p className="cottage-detail-booking-card__price-line">
-        {compareAt > roomTotal && (
-          <span className="cottage-detail-booking-card__price-was">{formatCottagePriceInr(compareAt)}</span>
-        )}
-        <span className="cottage-detail-booking-card__price">{formatCottagePriceInr(roomTotal)}</span>
-        <span className="cottage-detail-booking-card__price-meta">
-          {' '}
-          for {nightCount} night{nightCount !== 1 ? 's' : ''} · incl. taxes
+        <span className="cottage-detail-booking-card__price-main">
+          {compareAt > roomTotal && (
+            <span className="cottage-detail-booking-card__price-was">{formatCottagePriceInr(compareAt)}</span>
+          )}
+          <span className="cottage-detail-booking-card__price">{formatCottagePriceInr(roomTotal)}</span>
+          <span className="cottage-detail-booking-card__price-meta">
+            {' '}
+            for {nightCount} night{nightCount !== 1 ? 's' : ''}
+          </span>
+        </span>
+        <span className="cottage-detail-booking-card__fees-included">
+          <PriceTagIcon />
+          Prices include all fees
         </span>
       </p>
 

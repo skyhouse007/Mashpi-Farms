@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { LUXURY_REST_SLIDES } from '../data/luxuryRestSlides';
+import { LUXURY_REST_SLIDES, luxuryRestCopyTheme } from '../data/luxuryRestSlides';
 import { useInView } from '../hooks/useInView';
 import { prefetchVideoPath, prefetchVideoPaths } from '../lib/videoPrefetch';
 import { LuxuryRestVideo } from './LuxuryRestVideo';
@@ -116,7 +116,7 @@ export function LuxuryOfRestSection() {
   return (
     <div ref={stackRef} className="luxury-rest-stack">
       {LUXURY_REST_SLIDES.map((slide, index) => {
-        const copyTheme = (['book', 'welcome', 'book', 'welcome', 'book'] as const)[index] ?? 'welcome';
+        const copyTheme = luxuryRestCopyTheme(index);
 
         return (
           <LuxuryRestBlock

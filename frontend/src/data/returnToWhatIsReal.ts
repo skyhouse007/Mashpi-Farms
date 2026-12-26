@@ -1,3 +1,6 @@
+export const HOME_HERO_FARM_INTRO_HEADING =
+  'Discover a Luxury Farm Stay in Gauribidanur, Chikkaballapura';
+
 export const RETURN_PHILOSOPHY_LEAD =
   'Healing does not always need doing. Sometimes it needs space, clean food, birdsong and time.';
 

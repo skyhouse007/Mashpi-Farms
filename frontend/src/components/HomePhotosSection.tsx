@@ -1,8 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
-import { HOME_PHOTOS } from '../data/homePhotos';
+import { useCallback, useRef } from 'react';
+import {
+  HOME_GALLERY_TITLE,
+  HOME_PHOTO_TILE_HEIGHTS,
+  HOME_PHOTO_TILE_WIDTH,
+  HOME_PHOTOS,
+} from '../data/homePhotos';
 import { SiteImage } from './SiteMedia';
 
-const SLIDE_MS = 5500;
+const SCROLL_STEP = 320;
 
 function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -26,107 +31,82 @@ function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
 }
 
 export function HomePhotosSection() {
+  const stripRef = useRef<HTMLDivElement>(null);
   const count = HOME_PHOTOS.length;
-  const [index, setIndex] = useState(0);
-  const [autoKey, setAutoKey] = useState(0);
-
-  const goNext = useCallback(() => {
-    setIndex((i) => (i + 1) % count);
-    setAutoKey((k) => k + 1);
-  }, [count]);
-
-  const goPrev = useCallback(() => {
-    setIndex((i) => (i - 1 + count) % count);
-    setAutoKey((k) => k + 1);
-  }, [count]);
-
-  useEffect(() => {
-    if (count <= 1) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
-    const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % count);
-    }, SLIDE_MS);
-
-    return () => window.clearInterval(id);
-  }, [count, autoKey]);
-
   const showNav = count > 1;
 
+  const scrollStrip = useCallback((direction: 'left' | 'right') => {
+    const el = stripRef.current;
+    if (!el) return;
+    const delta = direction === 'left' ? -SCROLL_STEP : SCROLL_STEP;
+    el.scrollBy({ left: delta, behavior: 'smooth' });
+  }, []);
+
   return (
-    <section className="home-photos" aria-label="Property gallery">
+    <section
+      id="property-gallery"
+      className="home-photos home-scroll-target"
+      aria-labelledby="property-gallery-heading"
+    >
+      <h2 id="property-gallery-heading" className="home-photos__title font-display">
+        {HOME_GALLERY_TITLE}
+      </h2>
+
       <div className="home-photos__carousel-wrap">
         <div className="home-photos__carousel-stage">
-          <div
-            className="home-photos__carousel w-full overflow-hidden"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Property photos"
-          >
-            <ul
-              className="home-photos__track flex motion-reduce:transition-none"
-              style={{ transform: `translateX(-${index * 100}%)` }}
-              aria-live="polite"
-            >
-              {HOME_PHOTOS.map((photo, i) => (
-                <li
-                  key={photo.src}
-                  className="home-photos__slide"
-                  aria-roledescription="slide"
-                  aria-label={`${i + 1} of ${count}`}
-                  aria-hidden={i !== index}
-                >
-                  <figure className="home-photos__item">
-                    <SiteImage
-                      src={photo.src}
-                      alt={photo.alt}
-                      className="home-photos__image"
-                      loading={i === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      {...(i === 0 ? ({ fetchpriority: 'high' } as const) : {})}
-                    />
-                  </figure>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {showNav ? (
             <>
               <button
                 type="button"
-                className="home-photos__nav home-photos__nav--overlay home-photos__nav--prev"
-                onClick={goPrev}
-                aria-label="Previous photo"
+                className="home-photos__nav home-photos__nav--strip home-photos__nav--prev"
+                onClick={() => scrollStrip('left')}
+                aria-label="Scroll gallery left"
               >
                 <CarouselChevron direction="left" />
               </button>
               <button
                 type="button"
-                className="home-photos__nav home-photos__nav--overlay home-photos__nav--next"
-                onClick={goNext}
-                aria-label="Next photo"
+                className="home-photos__nav home-photos__nav--strip home-photos__nav--next"
+                onClick={() => scrollStrip('right')}
+                aria-label="Scroll gallery right"
               >
                 <CarouselChevron direction="right" />
               </button>
-              <div className="home-photos__dots home-photos__dots--overlay" role="tablist" aria-label="Choose photo">
-                {HOME_PHOTOS.map((photo, i) => (
-                  <button
-                    key={photo.src}
-                    type="button"
-                    className={`home-photos__dot${i === index ? ' home-photos__dot--active' : ''}`}
-                    onClick={() => {
-                      setIndex(i);
-                      setAutoKey((k) => k + 1);
-                    }}
-                    aria-label={`Show photo ${i + 1} of ${count}`}
-                    aria-current={i === index ? 'true' : undefined}
-                  />
-                ))}
-              </div>
             </>
           ) : null}
+
+          <div
+            ref={stripRef}
+            className="home-photos__strip-scroll"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Property photos"
+          >
+            <ul className="home-photos__strip">
+              {HOME_PHOTOS.map((photo, i) => {
+                const height =
+                  HOME_PHOTO_TILE_HEIGHTS[i % HOME_PHOTO_TILE_HEIGHTS.length] ?? HOME_PHOTO_TILE_HEIGHTS[0];
+                return (
+                  <li
+                    key={photo.src}
+                    className="home-photos__tile"
+                    style={{ width: HOME_PHOTO_TILE_WIDTH, height }}
+                  >
+                    <figure className="home-photos__item">
+                      <SiteImage
+                        src={photo.src}
+                        alt={photo.alt}
+                        className="home-photos__image"
+                        loading={i < 4 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        {...(i === 0 ? ({ fetchpriority: 'high' } as const) : {})}
+                      />
+                    </figure>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

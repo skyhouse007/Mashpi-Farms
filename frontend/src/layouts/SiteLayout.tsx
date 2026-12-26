@@ -10,6 +10,13 @@ import { isClerkEnabled } from '../config/clerk';
 import { useLegacyGuestSignedIn } from '../hooks/useGuestSignedIn';
 import { mediaUrl } from '../lib/mediaUrl';
 import { absoluteSiteUrl } from '../config/siteUrl';
+import { SiteAnnouncementBar } from '../components/SiteAnnouncementBar';
+import { SiteHeaderNav } from '../components/SiteHeaderNav';
+import {
+  SiteHeaderMobileMenuButton,
+  SiteHeaderMobileMenuPanel,
+} from '../components/SiteHeaderMobileMenu';
+import { SITE_ANNOUNCEMENT } from '../data/siteAnnouncement';
 
 const clerkAuth = isClerkEnabled();
 
@@ -20,6 +27,7 @@ const HEADER_SOLID_AFTER = 80;
 export function SiteLayout() {
   const legacySignedIn = useLegacyGuestSignedIn();
   const [headerSolid, setHeaderSolid] = useState(() => window.location.pathname !== '/');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
   const isRequestToBook = /\/book\/?$/.test(location.pathname);
@@ -54,21 +62,13 @@ export function SiteLayout() {
       <header
         className={`site-header transition-[background-color,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-none ${
           headerSolid ? 'site-header--solid' : 'site-header--overlay'
-        }`}
+        }${SITE_ANNOUNCEMENT.enabled ? ' site-header--with-announcement' : ''}`}
       >
+        <SiteAnnouncementBar />
         <div className="site-header__bar">
-          <Link
-            to="/"
-            className="site-header__logo-link"
-            aria-label="Mashpi Farms — home"
-          >
-            <img
-              src={mediaUrl('/mashpi-logo.png?v=3')}
-              alt="Mashpi Farms — Back to the roots"
-              className="site-logo--header-center bg-transparent"
-              decoding="async"
-            />
-          </Link>
+          <div className="site-header__menu-toggle z-20 flex shrink-0 items-center self-stretch pl-4 sm:pl-6 lg:hidden">
+            <SiteHeaderMobileMenuButton open={mobileMenuOpen} onOpenChange={setMobileMenuOpen} />
+          </div>
 
           <div className="site-header__side site-header__side--start hidden md:flex">
             {clerkAuth && (
@@ -94,14 +94,32 @@ export function SiteLayout() {
             )}
           </div>
 
-          <div className="site-header__bar-spacer" aria-hidden />
+          <SiteHeaderNav
+            logo={
+              <Link
+                to="/"
+                className="site-header__logo-link"
+                aria-label="Mashpi Farms — home"
+              >
+                <img
+                  src={mediaUrl('/mashpi-logo.png?v=3')}
+                  alt="Mashpi Farms — Back to the roots"
+                  className="site-logo--header-center bg-transparent"
+                  decoding="async"
+                />
+              </Link>
+            }
+          />
 
           <div className="site-header__side site-header__side--end">
-            <Link to="/reservations" className="site-header-book">
+            <span className="w-11 shrink-0 lg:hidden" aria-hidden />
+            <Link to="/reservations" className="site-header-book hidden lg:inline-flex">
               Book now
             </Link>
           </div>
         </div>
+
+        <SiteHeaderMobileMenuPanel open={mobileMenuOpen} onOpenChange={setMobileMenuOpen} />
       </header>
 
       <main

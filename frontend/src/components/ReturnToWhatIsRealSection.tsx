@@ -1,4 +1,4 @@
-import { RETURN_FARM_HIGHLIGHT } from '../data/returnToWhatIsReal';
+import { RETURN_INTRO_PARAGRAPHS } from '../data/returnToWhatIsReal';
 
 type Props = {
   showReadMore: boolean;
@@ -13,7 +13,11 @@ export function ReturnToWhatIsRealSection({ showReadMore, onReadMore }: Props) {
       aria-label="Mashpi Farms story"
     >
       <div className="max-w-4xl mx-auto px-2">
-        <p className="story-farm-highlight">{RETURN_FARM_HIGHLIGHT}</p>
+        {RETURN_INTRO_PARAGRAPHS.map((paragraph) => (
+          <p key={paragraph} className="story-farm-highlight">
+            {paragraph}
+          </p>
+        ))}
         {showReadMore && (
           <button
             type="button"

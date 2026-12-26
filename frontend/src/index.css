@@ -40,6 +40,8 @@
     --story-section-bg: #5e4b53;
     --story-section-text: #f3ede6;
     --site-header-h: 5rem;
+    --site-announcement-h: 0px;
+    --site-header-stack-h: var(--site-header-h);
   }
 
   @media (min-width: 640px) {
@@ -52,6 +54,11 @@
     :root {
       --site-header-h: 7.5rem;
     }
+  }
+
+  :root:has(.site-header--with-announcement) {
+    --site-announcement-h: 2.375rem;
+    --site-header-stack-h: calc(var(--site-header-h) + var(--site-announcement-h));
   }
 
   h1,
@@ -106,56 +113,178 @@
     @apply relative z-40 w-full;
   }
 
+  .site-announcement-bar {
+    @apply w-full border-b border-[#52100b]/40 text-center text-sm font-medium leading-snug sm:text-[0.9375rem];
+    background-color: var(--site-cta-burgundy);
+    color: var(--hero-brand-moment-bg);
+    min-height: var(--site-announcement-h);
+    padding: 0.5rem 1rem;
+  }
+
+  .site-announcement-bar__inner {
+    @apply m-0 mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-0 sm:gap-x-3;
+  }
+
+  .site-announcement-bar__link {
+    @apply inline-flex shrink-0 items-center font-display text-sm font-bold normal-case tracking-normal underline decoration-[var(--hero-brand-moment-bg)] underline-offset-[3px] transition-colors sm:text-base;
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .site-announcement-bar__link:hover {
+    color: #fff8e0;
+  }
+
   .site-header--overlay,
   .site-header--solid {
     @apply border-b border-sand-200/55 shadow-sm;
     background-color: var(--hero-brand-moment-bg);
   }
 
+  .site-header--with-announcement.site-header--overlay,
+  .site-header--with-announcement.site-header--solid {
+    @apply border-b-0 shadow-none;
+  }
+
+  .site-header--with-announcement .site-header__bar {
+    @apply border-b border-sand-200/55 shadow-sm;
+  }
+
   .site-header__bar {
-    @apply flex w-full min-w-0 items-center overflow-hidden;
+    @apply relative flex w-full min-w-0 items-center overflow-visible lg:overflow-hidden;
     height: var(--site-header-h);
     min-height: var(--site-header-h);
     max-height: var(--site-header-h);
-    background-color: var(--hero-brand-moment-bg);
+    background-color: #fff;
   }
 
   .site-header__bar-spacer {
-    @apply min-h-0 min-w-0 flex-1 self-stretch;
-    background-color: var(--hero-brand-moment-bg);
+    @apply hidden;
+  }
+
+  .site-header__center {
+    --site-header-logo-half: 2.625rem;
+    --site-header-nav-gap: 1.25rem;
+    @apply pointer-events-none absolute inset-x-0 top-0 z-30 h-full;
+  }
+
+  @media (min-width: 640px) {
+    .site-header__center {
+      --site-header-logo-half: 3rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .site-header__center {
+      --site-header-logo-half: 3.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__center {
+      --site-header-nav-gap: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .site-header__center {
+      --site-header-nav-gap: 2.75rem;
+    }
+  }
+
+  .site-header-nav {
+    @apply pointer-events-none absolute inset-0;
+  }
+
+  .site-header-nav__group {
+    @apply pointer-events-auto absolute top-1/2 hidden -translate-y-1/2 items-center gap-x-5 lg:flex lg:gap-x-7 xl:gap-x-8;
+  }
+
+  .site-header-nav__group--start {
+    right: calc(50% + var(--site-header-logo-half) + var(--site-header-nav-gap));
+    @apply justify-end;
+  }
+
+  .site-header-nav__group--end {
+    left: calc(50% + var(--site-header-logo-half) + var(--site-header-nav-gap));
+    @apply justify-start;
+  }
+
+  .site-header-nav__link {
+    @apply font-display text-lg font-semibold normal-case tracking-normal text-forest-800 underline-offset-[3px] transition-colors hover:text-forest-950 hover:underline whitespace-nowrap sm:text-xl lg:text-2xl;
   }
 
   .site-header__logo-link {
-    @apply relative z-10 flex min-h-0 shrink-0 items-center justify-start pl-4 pr-2 sm:pl-6 md:pl-10;
+    @apply pointer-events-auto absolute left-1/2 top-0 z-40 flex min-h-0 -translate-x-1/2 items-center justify-center px-1 sm:px-2;
     height: var(--site-header-h);
     max-height: var(--site-header-h);
-    background-color: var(--hero-brand-moment-bg);
+    background-color: transparent;
+  }
+
+  .site-header-mobile-menu__toggle {
+    @apply flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-sm border-0 bg-transparent p-2 text-forest-900 transition-colors hover:bg-sand-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: #fff;
+  }
+
+  .site-header-mobile-menu__bar {
+    @apply block h-0.5 w-6 rounded-full bg-forest-900;
+  }
+
+  .site-header-mobile-menu__backdrop {
+    @apply fixed inset-0 z-[60] border-0 bg-black/30 lg:hidden;
+  }
+
+  .site-header-mobile-menu__panel {
+    @apply fixed bottom-0 left-0 right-0 z-[70] max-h-[min(85vh,28rem)] overflow-y-auto rounded-t-2xl border-t border-sand-200 bg-white px-4 pt-5 shadow-[0_-10px_40px_rgba(12,20,16,0.15)] motion-reduce:transition-none lg:hidden;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+    animation: site-header-mobile-menu-rise 240ms ease-out;
+  }
+
+  .site-header-mobile-menu__nav {
+    @apply flex flex-col gap-1;
+  }
+
+  .site-header-mobile-menu__link {
+    @apply font-display text-lg font-semibold text-forest-800 underline-offset-[3px] transition-colors hover:bg-sand-50 hover:text-forest-950 hover:underline rounded-sm px-3 py-3;
+  }
+
+  .site-header-mobile-menu__book {
+    @apply mt-4 w-full justify-center;
+  }
+
+  @keyframes site-header-mobile-menu-rise {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .site-header__side {
     @apply relative z-20 flex min-h-0 shrink-0 items-center self-stretch;
     height: var(--site-header-h);
     max-height: var(--site-header-h);
+    background-color: transparent;
   }
 
   .site-header__side--start {
-    @apply gap-3 pl-3 md:pl-4;
-    background-color: var(--hero-brand-moment-bg);
+    @apply gap-3 pl-4 sm:pl-6 md:pl-8 lg:pl-10;
   }
 
   .site-header__side--end {
-    @apply justify-end pr-4 sm:pr-6 md:pr-8 lg:pr-10;
-    background-color: var(--hero-brand-moment-bg);
+    @apply ml-auto pr-4 sm:pr-6 md:pr-8 lg:pr-10;
   }
 
   .site-logo--header-center {
-    @apply block h-full w-auto max-w-[min(58vw,11.5rem)] object-contain object-left sm:max-w-[12rem] md:max-w-[13.5rem];
+    @apply block h-full w-auto max-w-[min(58vw,11.5rem)] object-contain object-center sm:max-w-[12rem] md:max-w-[13.5rem];
     max-height: var(--site-header-h);
   }
 
   .site-header-book {
-    @apply inline-flex shrink-0 items-center justify-center rounded-full border-0 px-7 sm:px-9 md:px-11 py-2.5 sm:py-3 font-display text-base sm:text-lg md:text-xl font-bold normal-case tracking-normal whitespace-nowrap shadow-none transition-[background-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
-    --tw-ring-offset-color: var(--hero-brand-moment-bg);
+    @apply inline-flex shrink-0 items-center justify-center rounded-none border-0 px-7 sm:px-9 md:px-11 py-2.5 sm:py-3 font-display text-base sm:text-lg md:text-xl font-bold normal-case tracking-normal whitespace-nowrap shadow-none transition-[background-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: #fff;
     height: auto;
     max-height: none;
     color: var(--hero-brand-moment-bg);
@@ -411,10 +540,13 @@
   }
 
   .site-header--overlay .site-header__side--start,
+  .site-header--solid .site-header__side--start {
+    background-color: #fff;
+  }
+
   .site-header--overlay .site-header__side--end,
-  .site-header--solid .site-header__side--start,
   .site-header--solid .site-header__side--end {
-    background-color: var(--hero-brand-moment-bg);
+    background-color: #fff;
   }
 
   @media (max-width: 767px) {
@@ -446,23 +578,240 @@
     color: color-mix(in srgb, var(--header-book-fg) 72%, transparent);
   }
 
-  .hero-brand-moment {
-    @apply relative overflow-hidden flex items-center justify-center;
-    background-color: var(--hero-brand-moment-bg);
-    padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem;
-    min-height: clamp(28rem, 52vh, 36rem);
+  .home-hero-farm-intro {
+    @apply border-b border-sand-200 bg-sand-50 text-center;
   }
 
-  .hero-brand-moment__content {
-    @apply relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center;
+  .home-hero-farm-intro__inner {
+    @apply px-2;
   }
 
-  .hero-brand-moment__logo {
-    @apply h-auto w-auto max-h-52 max-w-[min(92vw,26rem)] object-contain sm:max-h-60 sm:max-w-[30rem] md:max-h-72 md:max-w-[34rem] lg:max-h-[22rem] lg:max-w-[42rem] xl:max-h-[26rem] xl:max-w-[46rem];
+  .home-hero-farm-intro__heading {
+    @apply m-0 mb-6 max-w-3xl mx-auto text-3xl font-normal leading-snug text-forest-900 sm:mb-8 sm:text-4xl md:text-[2.5rem];
+  }
+
+  .home-hero-farm-intro__text {
+    @apply m-0 mx-auto max-w-3xl font-light text-lg leading-relaxed text-forest-800 sm:text-xl md:text-2xl;
+  }
+
+  .experiences-slider {
+    --experiences-slider-bg: var(--hero-brand-moment-bg);
+    --experiences-slider-accent: #52100b;
+    --experiences-slider-body: #222222;
+    @apply w-full;
+    background-color: var(--experiences-slider-bg);
+    color: var(--experiences-slider-body);
+    font-family: Lato, ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .experiences-slider__inner {
+    @apply mx-auto grid max-w-[80rem] gap-4 px-6 py-8 sm:gap-5 sm:px-8 sm:py-10 md:gap-6 md:py-12 lg:py-14;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .experiences-slider__inner {
+      grid-template-columns: minmax(0, 34%) minmax(0, 66%);
+      column-gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+  }
+
+  .experiences-slider__copy {
+    @apply flex min-h-0 flex-col justify-start self-stretch text-left;
+    max-width: 22rem;
+  }
+
+  @media (min-width: 768px) {
+    .experiences-slider__copy {
+      max-width: none;
+      @apply min-h-0 pr-2 pl-16 translate-y-1 sm:pl-20 sm:translate-y-2 md:pl-24 md:translate-y-3 lg:pl-28 lg:translate-y-4 xl:pl-32;
+      grid-row: 1;
+    }
+
+    .experiences-slider__cards-col {
+      grid-row: 1;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .experiences-slider__cards-col {
+      order: 1;
+    }
+
+    .experiences-slider__copy {
+      order: 2;
+      @apply mx-auto w-full max-w-2xl items-center self-center text-center;
+    }
+
+    .experiences-slider__copy-frame {
+      @apply mx-auto max-w-[17.75rem];
+    }
+
+    .experiences-slider__details {
+      @apply self-center;
+    }
+
+  }
+
+  .experiences-slider__section-title {
+    @apply font-display m-0 mb-4 max-w-3xl text-4xl font-normal leading-snug text-forest-900 sm:mb-5 sm:text-5xl md:mb-6 md:text-[2.75rem] lg:text-5xl;
+  }
+
+  .experiences-slider__copy-frame {
+    @apply relative w-full max-w-[17.75rem] sm:max-w-[18.5rem] md:max-w-none md:flex-1;
+    min-height: 21.5rem;
+  }
+
+
+  .experiences-slider__copy-body {
+    @apply absolute inset-0 flex w-full max-w-3xl flex-col px-5 py-5 sm:px-6 sm:py-6 md:px-7 md:py-7;
+    background-color: var(--site-cta-burgundy);
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .experiences-slider__slide-title {
+    @apply font-display m-0 mb-3 min-h-[2.75rem] shrink-0 text-2xl font-normal leading-snug sm:min-h-[3rem] sm:text-[1.875rem] md:mb-3 md:min-h-[3.25rem] md:text-3xl;
+    color: var(--hero-brand-moment-bg);
+  }
+
+  .experiences-slider__description {
+    @apply m-0 min-h-[7.5rem] flex-1 max-w-3xl font-light text-lg leading-relaxed sm:min-h-[8rem] sm:text-xl md:min-h-[8.5rem];
+    color: color-mix(in srgb, var(--hero-brand-moment-bg) 92%, transparent);
+  }
+
+  .experiences-slider__details {
+    @apply mt-auto inline-flex shrink-0 items-center justify-center self-start border px-6 py-2.5 font-display text-sm font-bold normal-case tracking-normal underline decoration-[var(--hero-brand-moment-bg)] underline-offset-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 sm:text-base;
+    --tw-ring-offset-color: var(--site-cta-burgundy);
+    border-color: color-mix(in srgb, var(--hero-brand-moment-bg) 45%, transparent);
+    color: var(--hero-brand-moment-bg);
+    background-color: transparent;
+  }
+
+  .experiences-slider__details:hover {
+    border-color: var(--hero-brand-moment-bg);
+    color: #fff8e0;
+  }
+
+  .experiences-slider__cards-col {
+    @apply relative flex w-full min-h-0 min-w-0 flex-col self-start;
+  }
+
+  .experiences-slider__stage {
+    @apply relative w-full;
+    aspect-ratio: 16 / 10;
+    max-width: none;
+  }
+
+  .experiences-slider__card {
+    @apply absolute left-0 top-0 overflow-hidden rounded-none;
+    aspect-ratio: 5 / 3;
+    will-change: transform, opacity;
+  }
+
+  .experiences-slider__card--front {
+    z-index: 30;
+  }
+
+  .experiences-slider__card--back {
+    z-index: 20;
+    filter: brightness(0.85);
+  }
+
+  .experiences-slider__card--hidden {
+    z-index: 0;
+    filter: brightness(0.85);
+    pointer-events: none;
+  }
+
+  .experiences-slider__card-inner {
+    @apply relative h-full w-full bg-[var(--experiences-slider-bg)];
+  }
+
+  .experiences-slider__thumbnail,
+  .experiences-slider__thumbnail--frame {
+    @apply absolute inset-0 z-[2] block h-full w-full object-cover object-center;
+  }
+
+  .experiences-slider__video {
+    @apply relative z-[1] block h-full w-full object-cover object-center;
+  }
+
+  .experiences-slider__card--front .experiences-slider__video {
+    @apply z-[1];
+  }
+
+  .experiences-slider__card--back .experiences-slider__video {
+    @apply pointer-events-none opacity-0;
+  }
+
+  .experiences-slider__nav {
+    @apply flex items-center gap-4;
+  }
+
+  .experiences-slider__nav-wrap {
+    @apply flex h-10 w-full shrink-0 items-center pt-3 sm:pt-3.5;
+    padding-left: 52%;
+    transform: translateX(-3.125rem);
+  }
+
+  @media (max-width: 767px) {
+    .experiences-slider__nav-wrap {
+      padding-left: 51%;
+    }
+  }
+
+  .experiences-slider__nav--copy {
+    @apply relative z-[1] h-10 w-[6.25rem] shrink-0 justify-between gap-5;
+  }
+
+  .experiences-slider__nav-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--experiences-slider-accent)] bg-transparent p-0 text-[var(--experiences-slider-accent)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: var(--experiences-slider-bg);
+  }
+
+  .experiences-slider__nav-btn:hover:not(:disabled) {
+    background-color: rgb(82 16 11 / 8%);
+  }
+
+  .experiences-slider__nav-btn:disabled {
+    @apply cursor-not-allowed opacity-45;
+  }
+
+  .experiences-slider__nav-icon {
+    @apply h-4 w-4;
+  }
+
+  .experiences-slider:focus {
+    outline: none;
+  }
+
+  .experiences-slider:focus-visible {
+    @apply outline-none ring-2 ring-gold-400 ring-offset-2;
+    --tw-ring-offset-color: var(--experiences-slider-bg);
+  }
+
+  @media (max-width: 767px) {
+    .experiences-slider__section-title {
+      @apply mb-5 text-3xl;
+    }
+
+    .experiences-slider__stage {
+      @apply mx-auto;
+      max-width: min(100%, 24rem);
+      aspect-ratio: 5 / 4;
+    }
   }
 
   .home-photos {
-    @apply w-full border-t border-sand-200 bg-white;
+    --home-photos-bg: var(--hero-brand-moment-bg);
+    --home-photos-tile-width: 300px;
+    @apply w-full border-t-0 py-10 sm:py-12 md:py-14;
+    background-color: var(--home-photos-bg);
+  }
+
+  .home-photos__title {
+    @apply m-0 mb-8 text-center text-3xl font-normal text-forest-800 sm:mb-10 sm:text-4xl md:text-[2.5rem];
   }
 
   .home-photos + .home-philosophy-section {
@@ -470,20 +819,41 @@
   }
 
   .home-photos__carousel-wrap {
-    @apply w-full pb-0;
+    @apply w-full;
   }
 
   .home-photos__carousel-stage {
-    @apply relative w-full max-w-[100vw];
+    @apply relative mx-auto w-full max-w-[100rem] px-10 sm:px-12 md:px-14;
   }
 
-  .home-photos__carousel-stage::after {
-    content: '';
-    @apply pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-24 bg-gradient-to-t from-black/40 to-transparent;
+  .home-photos__strip-scroll {
+    @apply overflow-x-auto overflow-y-visible scroll-smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
-  .home-photos__carousel {
-    @apply w-full;
+  .home-photos__strip-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-photos__strip {
+    @apply m-0 flex list-none items-end justify-center gap-3 p-0 sm:gap-4;
+    width: max-content;
+    min-width: 100%;
+    min-height: 33.5rem;
+  }
+
+  .home-photos__tile {
+    @apply shrink-0;
+    width: var(--home-photos-tile-width);
+  }
+
+  .home-photos__item {
+    @apply relative m-0 h-full w-full overflow-hidden bg-forest-900;
+  }
+
+  .home-photos__image {
+    @apply block h-full w-full object-cover object-center;
   }
 
   .home-photos__nav--overlay {
@@ -491,12 +861,17 @@
     --tw-ring-offset-color: transparent;
   }
 
+  .home-photos__nav--strip {
+    @apply absolute top-1/2 z-10 hidden -translate-y-1/2 shadow-md sm:inline-flex;
+    --tw-ring-offset-color: var(--home-photos-bg);
+  }
+
   .home-photos__nav--prev {
-    @apply left-3 sm:left-4 md:left-6;
+    @apply left-0 sm:left-1;
   }
 
   .home-photos__nav--next {
-    @apply right-3 sm:right-4 md:right-6;
+    @apply right-0 sm:right-1;
   }
 
   .home-photos__track {
@@ -505,14 +880,6 @@
 
   .home-photos__slide {
     flex: 0 0 100%;
-  }
-
-  .home-photos__item {
-    @apply relative m-0 aspect-video overflow-hidden bg-forest-950;
-  }
-
-  .home-photos__image {
-    @apply absolute inset-0 h-full w-full object-cover;
   }
 
   .home-photos__nav {
@@ -695,7 +1062,7 @@
   }
 
   .home-scroll-target {
-    scroll-margin-top: 1rem;
+    scroll-margin-top: var(--site-header-stack-h);
   }
 
   .site-logo {
@@ -842,55 +1209,69 @@
   }
 
   .home-showcase-video {
-    @apply w-full bg-white pb-10 sm:pb-12 md:pb-16;
+    --home-showcase-copy-bg: #c9cead;
+    --home-showcase-slide-step: calc(88% + 0.75rem);
+    @apply w-full;
+    background-color: var(--home-showcase-copy-bg);
   }
 
-  .home-showcase-video__intro {
-    @apply px-4 py-8 sm:px-6 sm:py-10 md:py-12;
+  .home-showcase-video__inner {
+    @apply mx-auto grid w-full max-w-[80rem] gap-0;
+    grid-template-columns: 1fr;
   }
 
-  .home-showcase-video__intro--book {
-    @apply bg-white;
-    color: var(--site-cta-burgundy);
+  @media (min-width: 768px) {
+    .home-showcase-video {
+      --home-showcase-slide-step: calc(56% + 1.25rem);
+    }
+
+    .home-showcase-video__inner {
+      grid-template-columns: minmax(0, 38%) minmax(0, 62%);
+      align-items: stretch;
+      min-height: clamp(22rem, 36vw, 28rem);
+    }
   }
 
-  .home-showcase-video__intro--book .home-showcase-video__section-title {
-    color: var(--site-cta-burgundy);
-  }
-
-  .home-showcase-video__spotlight {
-    @apply px-4 pb-2 pt-8 sm:px-6 sm:pt-10;
-  }
-
-  .home-showcase-video__inline-form-card {
-    @apply rounded-sm border border-sand-200;
+  .home-showcase-video__copy {
+    @apply flex flex-col items-start justify-center px-6 py-10 text-left sm:px-8 sm:py-12 md:px-10 md:py-14 lg:px-12;
+    background-color: var(--home-showcase-copy-bg);
+    color: #2a3b1f;
   }
 
   .home-showcase-video__section-title {
-    @apply font-display text-3xl font-bold normal-case leading-snug sm:text-4xl md:text-[2.5rem] lg:text-5xl;
-    color: var(--site-cta-burgundy);
+    @apply font-display mb-5 text-3xl font-normal leading-snug sm:mb-6 sm:text-4xl md:mb-7 md:text-[2.35rem] lg:text-[2.5rem];
+    color: #2f4520;
   }
 
-  .home-showcase-video__spotlight-title {
-    @apply font-display text-2xl font-bold normal-case leading-snug sm:text-3xl;
-    color: var(--site-cta-burgundy);
+  .home-showcase-video__lead {
+    @apply mb-8 max-w-md font-light text-base leading-relaxed sm:mb-9 sm:text-lg md:text-xl;
+    color: color-mix(in srgb, #2a3b1f 88%, #000);
   }
 
-  .home-showcase-video__spotlight-copy {
-    @apply text-base sm:text-lg md:text-xl font-light leading-relaxed text-forest-600;
+  .home-showcase-video__explore-all {
+    @apply inline-flex items-center justify-center border border-forest-900 bg-transparent px-6 py-2.5 font-sans text-sm font-medium tracking-wide text-forest-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: var(--home-showcase-copy-bg);
   }
 
-  a.farm-experiences-carousel__cta:hover,
-  a.farm-experiences-carousel__cta:focus-visible {
-    background-color: #52100b;
+  .home-showcase-video__explore-all:hover {
+    @apply bg-forest-900 text-sand-50;
   }
 
   .home-showcase-video__carousel-wrap {
-    @apply mt-6 w-full sm:mt-8 md:mt-10;
+    @apply relative min-h-0 w-full min-w-0 self-stretch py-8 sm:py-10 md:py-0;
+    background-color: var(--home-showcase-copy-bg);
+  }
+
+  @media (min-width: 768px) {
+    .home-showcase-video__carousel-wrap {
+      @apply flex flex-col justify-center pe-0 ps-4 lg:ps-6;
+      width: calc(100% + max(0px, (100vw - 80rem) / 2));
+      max-width: none;
+    }
   }
 
   .home-showcase-video__carousel-stage {
-    @apply relative w-full max-w-[100vw];
+    @apply relative w-full;
   }
 
   .home-showcase-video__carousel {
@@ -898,21 +1279,32 @@
   }
 
   .home-showcase-video__track {
-    transition: transform 0.5s ease-out;
+    transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   .home-showcase-video__slide {
-    flex: 0 0 100%;
+    flex: 0 0 88%;
+    padding-right: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .home-showcase-video__slide {
+      flex: 0 0 56%;
+      padding-right: 1.25rem;
+    }
   }
 
   .home-showcase-video__frame {
-    @apply relative m-0 w-full overflow-hidden bg-forest-950;
-    height: clamp(10rem, 26vw, 18rem);
+    @apply relative m-0 h-full min-h-[16rem] w-full overflow-hidden bg-forest-950 sm:min-h-[18rem] md:min-h-[22rem] md:max-h-[28rem];
+    aspect-ratio: 16 / 11;
   }
 
   @media (min-width: 768px) {
     .home-showcase-video__frame {
-      height: clamp(11rem, 22vw, 20rem);
+      min-height: 100%;
+      max-height: none;
+      height: clamp(20rem, 32vw, 26rem);
+      aspect-ratio: auto;
     }
   }
 
@@ -923,6 +1315,194 @@
   .home-showcase-video__video,
   .home-showcase-video__frame .home-showcase-video__video {
     @apply object-cover object-center;
+  }
+
+  .home-showcase-video__card-caption {
+    @apply absolute inset-x-0 bottom-0 z-[2] px-5 py-6 text-left sm:px-6 sm:py-7;
+    background: linear-gradient(
+      180deg,
+      rgb(0 0 0 / 0%) 0%,
+      rgb(0 0 0 / 35%) 42%,
+      rgb(0 0 0 / 78%) 100%
+    );
+    color: #fff;
+  }
+
+  .home-showcase-video__card-title {
+    @apply font-sans text-2xl font-bold leading-snug text-white sm:text-[1.75rem];
+  }
+
+  .home-showcase-video__card-teaser {
+    @apply mt-2 line-clamp-3 font-sans text-sm font-normal leading-relaxed text-white sm:text-base;
+  }
+
+  .home-showcase-video__nav--prev {
+    @apply left-2 sm:left-3;
+  }
+
+  .home-showcase-video__nav--next {
+    @apply right-2 sm:right-3;
+  }
+
+  @media (min-width: 768px) {
+    .home-showcase-video__nav--prev {
+      @apply left-4;
+    }
+
+    .home-showcase-video__nav--next {
+      @apply right-[max(1rem,calc((100vw-80rem)/2+0.5rem))];
+    }
+  }
+
+  a.farm-experiences-carousel__cta:hover,
+  a.farm-experiences-carousel__cta:focus-visible {
+    background-color: #52100b;
+  }
+
+  .how-to-reach-section {
+    --how-to-reach-bg: #52100b;
+    --how-to-reach-route: #c4a35a;
+    --how-to-reach-node-core: #f4e6e2;
+    --how-to-reach-node-accent: #2e0704;
+    --how-to-reach-label-muted: #d9b8b0;
+    --how-to-reach-row-label: #e6cfc9;
+    --how-to-reach-line: #8a4a43;
+    background-color: var(--how-to-reach-bg);
+    color: #fff;
+  }
+
+  .how-to-reach-section__inner {
+    @apply grid grid-cols-1 items-start gap-8 md:gap-10 lg:grid-cols-2 lg:gap-6 xl:gap-10;
+  }
+
+  .how-to-reach-section__map-col {
+    @apply relative w-full min-w-0;
+  }
+
+  .how-to-reach-section__route-svg {
+    @apply block h-auto w-full max-w-none;
+  }
+
+  .how-to-reach-section__route-paths {
+    stroke: var(--how-to-reach-route);
+    stroke-width: 1.6;
+  }
+
+  .how-to-reach-section__route-node-halo {
+    fill: #fff;
+    opacity: 0.18;
+  }
+
+  .how-to-reach-section__route-node-halo--lg {
+    opacity: 0.2;
+  }
+
+  .how-to-reach-section__route-node-core {
+    fill: var(--how-to-reach-node-core);
+  }
+
+  .how-to-reach-section__route-node-core--lg {
+    fill: var(--how-to-reach-node-accent);
+  }
+
+  .how-to-reach-section__route-dest-outer {
+    fill: var(--how-to-reach-node-accent);
+    opacity: 0.55;
+  }
+
+  .how-to-reach-section__route-dest-inner {
+    fill: var(--how-to-reach-node-accent);
+  }
+
+  .how-to-reach-section__route-logo {
+    filter: brightness(0) invert(1);
+  }
+
+  .how-to-reach-section__route-destination-name {
+    font-family: Lato, ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    fill: #fff;
+  }
+
+  .how-to-reach-section__route-label {
+    @apply font-sans;
+    font-family: Lato, ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .how-to-reach-section__route-label--major {
+    font-size: 16px;
+    font-weight: 700;
+    fill: #fff;
+  }
+
+  .how-to-reach-section__route-label--minor {
+    font-size: 14px;
+    fill: var(--how-to-reach-label-muted);
+  }
+
+  .how-to-reach-section__maps-cta {
+    @apply absolute left-1/2 flex w-[min(14.375rem,72vw)] -translate-x-1/2 items-center justify-center border border-white px-4 py-3 text-center font-sans text-[0.9375rem] tracking-wide text-white no-underline transition-colors;
+    top: 89%;
+    letter-spacing: 0.5px;
+    box-sizing: border-box;
+    min-height: 3.5rem;
+  }
+
+  .how-to-reach-section__maps-cta:hover,
+  .how-to-reach-section__maps-cta:focus-visible {
+    color: #e8d9a8;
+    border-color: #e8d9a8;
+  }
+
+  .how-to-reach-section__info-col {
+    @apply w-full min-w-0 pt-2 lg:pt-[4.375rem] lg:pr-6 xl:pr-16 2xl:pr-24;
+  }
+
+  .how-to-reach-section__heading {
+    @apply m-0 mb-6 text-[2rem] font-normal leading-tight text-white sm:mb-8 sm:text-[2.25rem] md:text-[2.5rem];
+  }
+
+  .how-to-reach-section__heading-sub {
+    @apply font-display font-normal text-white;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .how-to-reach-section__row {
+    @apply flex flex-col gap-4 border-b py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8 sm:py-[1.375rem] md:gap-10;
+    border-color: var(--how-to-reach-line);
+  }
+
+  .how-to-reach-section__row--last {
+    border-bottom: 0;
+  }
+
+  .how-to-reach-section__row-heading {
+    @apply m-0 flex h-9 shrink-0 items-center gap-3 font-sans text-[0.9375rem] font-normal;
+    color: var(--how-to-reach-row-label);
+  }
+
+  .how-to-reach-section__row-icon {
+    @apply h-5 w-5 shrink-0;
+  }
+
+  .how-to-reach-section__row-data {
+    @apply w-full min-w-0 text-lg sm:w-auto;
+  }
+
+  .how-to-reach-section__row-line {
+    @apply flex min-h-9 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-end sm:gap-3.5;
+  }
+
+  .how-to-reach-section__row-place {
+    @apply sm:text-right;
+  }
+
+  .how-to-reach-section__row-duration {
+    @apply shrink-0 text-right font-sans text-sm;
+    color: var(--how-to-reach-label-muted);
+    width: 5.75rem;
   }
 
   .cottages-showcase-section {
@@ -1538,7 +2118,7 @@
   }
 
   .cottage-detail-page--airbnb .cottage-detail-hero-grid.section-pad {
-    @apply mx-0 flex max-w-none flex-col px-0 pb-2 pt-0 sm:mx-auto sm:max-w-7xl sm:px-6 sm:pb-3 sm:pt-8 md:px-12 md:pt-10 lg:px-20 lg:pt-8;
+    @apply mx-0 flex w-full max-w-none flex-col px-0 py-0 pb-2 sm:pb-3;
   }
 
   .cottage-detail-hero-grid__toolbar--mobile-sheet {
@@ -1549,21 +2129,27 @@
     @apply min-w-0 flex-1;
   }
 
-  .cottage-detail-meta--hero-sheet {
-    @apply mt-3 lg:hidden;
-  }
-
-  .cottage-detail-meta--layout {
-    @apply hidden lg:block;
-  }
-
   @media (max-width: 1023px) {
     .cottage-detail-page--airbnb .cottage-detail-hero-grid__toolbar--mobile-sheet .cottage-detail-hero-grid__title {
       @apply text-center text-[1.375rem] leading-snug;
     }
+  }
 
-    .cottage-detail-meta__hero-line {
-      @apply m-0 mt-3 text-center text-sm font-normal leading-snug text-forest-600;
+  .cottage-detail-hero-grid__title-meta {
+    @apply font-normal text-forest-600;
+    font-size: 0.55em;
+    letter-spacing: 0;
+  }
+
+  @media (min-width: 640px) {
+    .cottage-detail-hero-grid__title-meta {
+      font-size: 0.5em;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cottage-detail-hero-grid__title-meta {
+      @apply text-lg text-forest-600;
     }
   }
 
@@ -1571,20 +2157,63 @@
     @apply pb-12 pt-2 sm:pb-16 sm:pt-4 md:pb-20 md:pt-5 lg:pt-3;
   }
 
+  .cottage-detail-shell__heading {
+    @apply mb-5 sm:mb-6;
+  }
+
+  @media (max-width: 1023px) {
+    .cottage-detail-page--airbnb .cottage-detail-shell__heading .cottage-detail-hero-grid__title {
+      @apply text-center text-[1.375rem] leading-snug;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cottage-detail-page--airbnb .cottage-detail-shell__heading .cottage-detail-hero-grid__title {
+      @apply text-[1.75rem] leading-snug;
+    }
+  }
+
   .cottage-detail-layout {
-    @apply grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start lg:gap-x-20;
+    @apply grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-stretch lg:gap-x-20 lg:gap-y-8;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-layout {
+    @apply lg:grid-cols-1 lg:gap-x-0;
   }
 
   .cottage-detail-layout__main {
     @apply min-w-0;
   }
 
+  @media (min-width: 1024px) {
+    .cottage-detail-layout__title-col {
+      @apply flex min-h-[18rem] flex-col items-center justify-center self-stretch text-center;
+    }
+
+    .cottage-detail-page--airbnb .cottage-detail-shell__heading {
+      @apply mb-0 w-full;
+    }
+
+    .cottage-detail-page--airbnb .cottage-detail-shell__heading .cottage-detail-hero-grid__title {
+      @apply text-center;
+    }
+  }
+
+  .cottage-detail-layout__span-all {
+    @apply col-span-full min-w-0 w-full;
+  }
+
   .cottage-detail-layout__aside {
-    @apply lg:sticky lg:top-10 lg:z-30 lg:self-start;
+    @apply lg:self-start lg:pt-2;
   }
 
   .cottage-detail-layout__aside > .cottage-detail-booking-aside {
     @apply lg:w-full;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-layout__aside > .cottage-detail-booking-aside,
+  .cottage-detail-page--airbnb .cottage-detail-booking-card {
+    @apply w-full max-w-none;
   }
 
   .cottage-detail-layout__full {
@@ -1593,6 +2222,10 @@
 
   .cottage-detail-page--airbnb .cottage-things-to-know.cottage-detail-layout__full {
     @apply mt-0;
+  }
+
+  .cottage-detail-page--airbnb .cottage-things-to-know__grid {
+    @apply sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-0;
   }
 
   .cottage-detail-layout__main > .cottage-detail-meta {
@@ -1687,11 +2320,24 @@
   }
 
   .cottage-detail-booking-card__price-line {
-    @apply m-0 mb-6 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 leading-snug;
+    @apply m-0 mb-6 flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-2 leading-snug;
+  }
+
+  .cottage-detail-booking-card__price-main {
+    @apply flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-1;
   }
 
   .cottage-detail-booking-card__price-meta {
     @apply text-base font-normal text-forest-700;
+  }
+
+  .cottage-detail-booking-card__fees-included {
+    @apply ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-base font-normal text-forest-700;
+  }
+
+  .cottage-detail-booking-card__fees-icon {
+    @apply h-4 w-4;
+    color: var(--site-cta-burgundy);
   }
 
   .cottage-detail-booking-card__price-was {
@@ -2080,11 +2726,44 @@
   }
 
   .cottage-description-block {
-    @apply mb-8 sm:mb-10;
+    @apply mb-8 border-t border-sand-200 pt-8 sm:mb-10 sm:pt-10;
+  }
+
+  .cottage-description-block__layout {
+    @apply grid w-full grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12 xl:gap-16;
+  }
+
+  .cottage-description-block__prose {
+    @apply min-w-0;
   }
 
   .cottage-description-block__text {
-    @apply m-0 whitespace-pre-line text-base font-normal leading-relaxed text-forest-900;
+    @apply m-0 whitespace-pre-line font-display text-base font-normal leading-relaxed text-forest-800 sm:text-lg;
+  }
+
+  .cottage-description-block__specs {
+    @apply m-0 grid grid-cols-2 gap-x-6 gap-y-6 sm:gap-x-8 sm:gap-y-7;
+  }
+
+  .cottage-description-block__spec {
+    @apply m-0 min-w-0;
+  }
+
+  .cottage-description-block__spec-label {
+    @apply m-0 font-sans text-sm font-bold text-[#2f4520] sm:text-base;
+  }
+
+  .cottage-description-block__spec-value {
+    @apply m-0 mt-1 font-display text-base font-normal text-forest-700 sm:text-lg;
+  }
+
+  .cottage-detail-page--airbnb .cottage-description-block {
+    @apply border-t-0 px-0 py-6 sm:py-8;
+    background-color: transparent;
+  }
+
+  .cottage-detail-page--airbnb .cottage-description-block__layout {
+    @apply rounded-sm border border-sand-200 bg-white px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10;
   }
 
   .cottage-description-block__more,
@@ -2651,6 +3330,130 @@
     @apply m-0 mb-6 text-[1.375rem] font-semibold leading-tight text-forest-950 sm:mb-8 sm:text-[1.5rem];
   }
 
+  .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__stage {
+    @apply relative flex min-h-[22rem] items-stretch justify-start overflow-hidden bg-forest-950 sm:min-h-[26rem] lg:min-h-[28rem];
+  }
+
+  .cottage-amenity-highlights__backdrop {
+    @apply absolute inset-0 m-0;
+  }
+
+  .cottage-amenity-highlights__backdrop-image {
+    @apply block h-full w-full object-cover object-center;
+  }
+
+  .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__card {
+    @apply relative z-[1] my-5 ml-0 mr-4 flex max-w-[min(100%,28rem)] flex-col bg-white px-6 py-7 shadow-[0_8px_32px_rgba(12,20,16,0.12)] sm:my-7 sm:mr-6 sm:px-8 sm:py-8 lg:my-10 lg:mr-8 lg:max-w-[32rem] lg:px-10 lg:py-9;
+  }
+
+  .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__title {
+    @apply font-display text-[1.75rem] font-normal text-[#2f4520] sm:text-4xl;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay {
+    @apply -mx-4 mb-0 border-0 sm:-mx-6 md:-mx-12 lg:-mx-20;
+    padding-block: 40px;
+    background-color: #efebe0;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__inner {
+    @apply mx-auto w-full max-w-[1280px];
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__stage {
+    @apply m-0 grid min-h-0 items-start gap-0 overflow-visible bg-transparent p-0 px-4;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__backdrop {
+    @apply relative inset-auto m-0 min-w-0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__backdrop-image {
+    @apply aspect-[4/3] h-auto w-full rounded-none object-cover object-center;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__card {
+    @apply relative z-[2] my-0 flex w-auto max-w-none flex-col rounded-none border-0 px-[26px] py-8 shadow-none;
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: -40px;
+    margin-left: 0;
+    margin-right: 0;
+    width: auto;
+    background-color: rgba(244, 244, 242, 0.95);
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__title {
+    @apply m-0 mb-8 font-display text-4xl font-normal leading-tight;
+    color: #52100b;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__grid {
+    @apply m-0 grid list-none grid-cols-2 gap-x-5 gap-y-5 p-0;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlight {
+    @apply gap-5;
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlight__icon {
+    @apply h-[18px] w-[18px] text-[#222];
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlight__icon svg {
+    @apply h-[18px] w-[18px];
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlight__label {
+    @apply text-base font-light leading-snug text-[#222];
+  }
+
+  .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-property-amenities__show-all {
+    @apply mt-6 self-start rounded-none border border-[#2f4520] bg-transparent px-6 py-2.5 text-sm font-semibold text-[#2f4520] shadow-none hover:bg-[#2f4520] hover:text-white;
+    background-color: transparent;
+  }
+
+  @media (max-width: 380px) {
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__grid {
+      @apply grid-cols-1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__stage {
+      @apply px-10;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto;
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__backdrop {
+      grid-column: 4 / -1;
+      grid-row: 1;
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__backdrop-image {
+      @apply aspect-[3/2];
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__card {
+      grid-column: 1 / 7;
+      grid-row: 1;
+      width: 400px;
+      max-width: min(400px, 100%);
+      margin-top: 100px;
+      margin-left: 20px;
+      align-self: start;
+    }
+
+    .cottage-detail-page--airbnb .cottage-amenity-highlights--card-overlay .cottage-amenity-highlights__backdrop {
+      align-self: start;
+    }
+  }
+
   .cottage-amenity-highlights__grid {
     @apply m-0 grid list-none grid-cols-1 gap-x-10 gap-y-4 p-0 sm:grid-cols-2 sm:gap-y-5;
   }
@@ -3098,11 +3901,27 @@
   }
 
   .cottage-detail-hero-grid__mosaic {
-    @apply grid h-[min(52vw,22rem)] grid-cols-1 grid-rows-2 gap-2 overflow-hidden rounded-xl sm:h-[min(42vw,28rem)] sm:grid-cols-2 sm:grid-rows-2 sm:gap-2;
+    @apply grid w-full grid-cols-1 grid-rows-[auto_auto] gap-2 overflow-hidden rounded-none;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-hero-grid__mosaic {
+    @apply gap-2;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-hero-grid__thumbs {
+    @apply gap-2 px-0;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-hero-grid__thumb {
+    @apply rounded-none;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-hero-grid__main {
+    @apply rounded-none;
   }
 
   .cottage-detail-hero-grid__mosaic--video-only {
-    @apply grid-rows-1 sm:grid-cols-1;
+    @apply grid-rows-1;
   }
 
   .cottage-detail-hero-grid__mosaic--video-only .cottage-detail-hero-grid__main {
@@ -3110,15 +3929,41 @@
   }
 
   .cottage-detail-hero-grid__main {
-    @apply relative col-span-1 row-span-1 min-h-0 overflow-hidden bg-forest-950 sm:col-span-1 sm:row-span-2;
+    @apply relative col-span-1 row-span-1 min-h-0 w-full overflow-hidden bg-forest-950;
+    aspect-ratio: 16 / 10;
   }
 
   .cottage-detail-hero-grid__video {
     @apply absolute inset-0 h-full w-full object-cover object-center;
   }
 
+  .cottage-detail-hero-grid__video-scrim {
+    @apply pointer-events-none absolute inset-0 z-[2] flex items-center justify-center bg-black/40;
+  }
+
+  .cottage-detail-hero-grid__video-scrim-title {
+    @apply max-w-[min(100%,36rem)] px-6 text-center text-2xl font-semibold leading-tight text-white sm:text-3xl md:text-4xl;
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-hero-grid__video-scrim {
+    background-color: rgb(0 0 0 / 0.45);
+  }
+
+  .cottage-detail-page--airbnb .cottage-detail-hero-grid__video-scrim-title {
+    @apply font-semibold tracking-tight text-white;
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+  }
+
+  .cottage-detail-hero-grid__thumbs-strip {
+    @apply col-span-1 row-span-1 flex min-w-0 items-stretch gap-2;
+  }
+
+  .cottage-detail-hero-grid__thumb-nav {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center self-center rounded-full border border-sand-200 bg-white text-forest-950 shadow-sm transition hover:bg-sand-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-35;
+  }
+
   .cottage-detail-hero-grid__thumbs {
-    @apply col-span-1 row-span-1 grid min-h-0 grid-cols-2 grid-rows-2 gap-2 sm:col-start-2 sm:row-span-2 sm:row-start-1;
+    @apply grid min-h-0 min-w-0 flex-1 grid-cols-2 grid-rows-2 gap-2 sm:grid-cols-4 sm:grid-rows-1;
   }
 
   .cottage-detail-hero-grid__thumb {
@@ -3204,27 +4049,45 @@
 
   @media (min-width: 1024px) {
     .cottage-detail-hero-grid__mosaic {
-      grid-template-columns: 2fr 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      height: min(32rem, 56vh);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      height: auto;
+    }
+
+    .cottage-detail-page--airbnb .cottage-detail-hero-grid__main {
+      max-height: none;
     }
 
     .cottage-detail-hero-grid__main {
-      grid-column: 1;
-      grid-row: 1 / span 2;
+      grid-column: 1 / -1;
+      grid-row: 1;
+      aspect-ratio: 16 / 9;
+      max-height: min(36rem, 58vh);
+      width: 100%;
     }
 
-    .cottage-detail-hero-grid__thumb .cottage-detail-hero-grid__show-all {
-      @apply hidden;
+    .cottage-detail-hero-grid__thumbs-strip {
+      grid-column: 1 / -1;
+      grid-row: 2;
     }
 
-    .cottage-detail-hero-grid__thumb:last-child .cottage-detail-hero-grid__show-all {
-      @apply inline-flex;
+    .cottage-detail-page--airbnb .cottage-detail-hero-grid__thumbs-strip {
+      @apply gap-2;
     }
 
     .cottage-detail-hero-grid__thumbs {
-      grid-column: 2 / span 2;
-      grid-row: 1 / span 2;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: 1fr;
+      min-height: 10rem;
+      max-height: 14rem;
+    }
+
+    .cottage-detail-page--airbnb .cottage-detail-hero-grid__thumb-nav {
+      @apply mx-2 h-10 w-10 border-sand-200/90 bg-white/95;
+    }
+
+    .cottage-detail-hero-grid__thumb {
+      aspect-ratio: 4 / 3;
     }
   }
 
@@ -3325,7 +4188,7 @@
   }
 
   .reservations-booking-summary {
-    @apply border p-4 sm:p-5 text-base text-[#4a4a4a] font-sans lg:sticky lg:top-[calc(var(--site-header-h)+1rem)];
+    @apply border p-4 sm:p-5 text-base text-[#4a4a4a] font-sans lg:sticky lg:top-[calc(var(--site-header-stack-h)+1rem)];
     background-color: var(--hero-brand-moment-bg);
     border-color: #c4bea8;
   }
@@ -3535,6 +4398,10 @@
 
     @apply mx-auto max-w-3xl text-left sm:text-center px-2 py-4 sm:px-4 sm:py-5 text-forest-800 text-lg sm:text-xl md:text-2xl leading-relaxed font-light;
 
+  }
+
+  .mashpi-story-section .story-farm-highlight + .story-farm-highlight {
+    @apply pt-0;
   }
 
   .ui-nav {

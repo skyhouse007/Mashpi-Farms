@@ -1,18 +1,17 @@
-import { useState } from 'react';
 import type { Cottage } from '../types';
 import { cottageProseText } from '../data/cottagesFallback';
+import { cottageMetaSpecFields } from './CottageDetailMeta';
 
 type Props = {
-  cottage: Pick<Cottage, 'name' | 'description' | 'longDescription'>;
+  cottage: Pick<
+    Cottage,
+    'name' | 'description' | 'longDescription' | 'maxGuests' | 'bedrooms' | 'slug' | 'areaSqFt'
+  >;
 };
-
-const PREVIEW_CHARS = 320;
 
 export function CottageDescriptionBlock({ cottage }: Props) {
   const text = cottageProseText(cottage.longDescription || cottage.description || '');
-  const [expanded, setExpanded] = useState(false);
-  const needsToggle = text.length > PREVIEW_CHARS;
-  const visible = expanded || !needsToggle ? text : `${text.slice(0, PREVIEW_CHARS).trim()}…`;
+  const specFields = cottageMetaSpecFields(cottage);
 
   if (!text) return null;
 
@@ -21,12 +20,19 @@ export function CottageDescriptionBlock({ cottage }: Props) {
       <h2 id="cottage-description-heading" className="sr-only">
         About this stay
       </h2>
-      <p className="cottage-description-block__text">{visible}</p>
-      {needsToggle && !expanded ? (
-        <button type="button" className="cottage-description-block__more" onClick={() => setExpanded(true)}>
-          Show more
-        </button>
-      ) : null}
+      <div className="cottage-description-block__layout">
+        <div className="cottage-description-block__prose">
+          <p className="cottage-description-block__text">{text}</p>
+        </div>
+        <dl className="cottage-description-block__specs" aria-label="Cottage details">
+          {specFields.map((field) => (
+            <div key={field.label} className="cottage-description-block__spec">
+              <dt className="cottage-description-block__spec-label">{field.label}</dt>
+              <dd className="cottage-description-block__spec-value">{field.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

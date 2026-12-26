@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Cottage } from '../types';
-import { cottageHeroMosaicTiles } from '../data/cottagePhotoTour';
+import { cottagePhotoTourSections, photoTourSectionForPhotoIndex } from '../data/cottagePhotoTour';
 import { cottageDisplayName, cottageGalleryPaths, resolveCottageHeroVideo } from '../data/cottagesFallback';
-import { CottageDetailMeta } from './CottageDetailMeta';
 import { CottageDetailHeroMobileCarousel } from './CottageDetailHeroMobileCarousel';
+import { CottageDetailHeroVideoOverlay } from './CottageDetailHeroVideoOverlay';
 import { CottagePhotoTour } from './CottagePhotoTour';
 import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 import { SiteImage } from './SiteMedia';
@@ -11,43 +11,36 @@ import { SiteImage } from './SiteMedia';
 type Props = {
   cottage: Pick<
     Cottage,
-    'slug' | 'name' | 'nameKannada' | 'heroImage' | 'heroVideo' | 'gallery' | 'maxGuests' | 'bedrooms' | 'photoTourCategories'
+    | 'slug'
+    | 'name'
+    | 'nameKannada'
+    | 'heroImage'
+    | 'heroVideo'
+    | 'gallery'
+    | 'maxGuests'
+    | 'bedrooms'
+    | 'areaSqFt'
+    | 'photoTourCategories'
   >;
 };
 
-function ShareIcon() {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className="h-4 w-4">
-      <path d="M6 20v4a2 2 0 002 2h16a2 2 0 002-2v-4M16 4v16M10 10l6-6 6 6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+const DESKTOP_THUMB_VISIBLE = 4;
 
-function GridPhotosIcon() {
+function ThumbCarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
-    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className="h-4 w-4">
-      <path d="M1 3a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H3a2 2 0 01-2-2V3zm8 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V3zM3 9a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H3zm8 0a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2h-2z" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className="h-5 w-5">
+      {direction === 'left' ? (
+        <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+      )}
     </svg>
-  );
-}
-
-function ShowAllPhotosBadge({ photoCount }: { photoCount: number }) {
-  return (
-    <span className="cottage-detail-hero-grid__show-all">
-      <GridPhotosIcon />
-      Show all photos
-      <span className="sr-only">{` (${photoCount} total)`}</span>
-    </span>
   );
 }
 
 export function CottageDetailHeroGrid({ cottage }: Props) {
   const photos = cottageGalleryPaths(cottage);
-  const thumbs = useMemo(
-    () => cottageHeroMosaicTiles(cottage.slug, photos, cottage.photoTourCategories),
-    [cottage.slug, photos, cottage.photoTourCategories],
-  );
-  const hasMosaic = thumbs.length > 0;
+  const hasMosaic = photos.length > 0;
   const displayName = cottageDisplayName(cottage);
   const videoPath = resolveCottageHeroVideo(cottage);
 
@@ -55,11 +48,25 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
   const [photoTourStartIndex, setPhotoTourStartIndex] = useState(0);
   const [photoTourStartSectionId, setPhotoTourStartSectionId] = useState<string | undefined>();
   const [photoTourOverview, setPhotoTourOverview] = useState(false);
+  const [thumbStart, setThumbStart] = useState(0);
+  const tourSections = useMemo(
+    () => cottagePhotoTourSections(cottage.slug, photos, cottage.photoTourCategories),
+    [cottage.slug, photos, cottage.photoTourCategories],
+  );
+  const visibleThumbs = useMemo(
+    () => photos.slice(thumbStart, thumbStart + DESKTOP_THUMB_VISIBLE),
+    [photos, thumbStart],
+  );
+  const showThumbNav = photos.length > DESKTOP_THUMB_VISIBLE;
+  const canThumbPrev = thumbStart > 0;
+  const canThumbNext = thumbStart + DESKTOP_THUMB_VISIBLE < photos.length;
+
   useEffect(() => {
     setPhotoTourOpen(false);
     setPhotoTourStartIndex(0);
     setPhotoTourStartSectionId(undefined);
     setPhotoTourOverview(false);
+    setThumbStart(0);
   }, [cottage.slug]);
 
   const openPhotoTourOverview = () => {
@@ -69,16 +76,10 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
     setPhotoTourOpen(true);
   };
 
-  const openPhotoTourFromMosaic = (tileIndex: number) => {
-    const tile = thumbs[tileIndex];
-    if (!tile) return;
-    const isLast = tileIndex === thumbs.length - 1;
-    if (isLast) {
-      openPhotoTourOverview();
-      return;
-    }
-    setPhotoTourStartIndex(tile.photoIndex);
-    setPhotoTourStartSectionId(tile.sectionId);
+  const openPhotoTourAt = (photoIndex: number) => {
+    const section = photoTourSectionForPhotoIndex(tourSections, photos, photoIndex);
+    setPhotoTourStartIndex(photoIndex);
+    setPhotoTourStartSectionId(section?.id);
     setPhotoTourOverview(false);
     setPhotoTourOpen(true);
   };
@@ -101,31 +102,20 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
   };
 
   return (
-    <section className="cottage-detail-hero-grid section-pad max-w-7xl mx-auto" aria-labelledby="cottage-detail-hero-title">
+    <section
+      className="cottage-detail-hero-grid section-pad"
+      aria-label={`Photos and video of ${displayName}`}
+    >
       <div className="cottage-detail-hero-grid__mobile-stack lg:contents">
         <CottageDetailHeroMobileCarousel
           cottageName={cottage.name}
           cottageSlug={cottage.slug}
           videoPath={videoPath}
+          videoTitle={displayName}
           photos={photos}
           onShare={() => void onShare()}
           onOpenGallery={() => openPhotoTourOverview()}
         />
-
-        <div className="cottage-detail-hero-grid__toolbar cottage-detail-hero-grid__toolbar--mobile-sheet">
-          <div className="cottage-detail-hero-grid__intro">
-            <h1 id="cottage-detail-hero-title" className="cottage-detail-hero-grid__title">
-              {displayName}
-            </h1>
-            <CottageDetailMeta cottage={cottage} className="cottage-detail-meta--hero-sheet" />
-          </div>
-          <div className="cottage-detail-hero-grid__actions cottage-detail-hero-grid__actions--desktop">
-            <button type="button" className="cottage-detail-hero-grid__action" onClick={() => void onShare()}>
-              <ShareIcon />
-              Share
-            </button>
-          </div>
-        </div>
       </div>
 
       <div
@@ -142,38 +132,63 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
             maxWidth={1920}
             quality={48}
           />
+          <CottageDetailHeroVideoOverlay title={displayName} headingId="cottage-detail-hero-title" />
         </div>
 
         {hasMosaic ? (
-          <div className="cottage-detail-hero-grid__thumbs" aria-label={`${cottage.name} photos`}>
-            {thumbs.map((tile, i) => {
-              const isLast = i === thumbs.length - 1;
-              const label = tile.sectionTitle
-                ? isLast
-                  ? `Show all ${photos.length} photos — photo tour overview`
-                  : `Open ${tile.sectionTitle} in photo tour`
-                : isLast
-                  ? `Show all ${photos.length} photos`
-                  : `Open photo ${tile.photoIndex + 1} in gallery`;
-              return (
-                <button
-                  key={`${tile.src}-${i}`}
-                  type="button"
-                  className="cottage-detail-hero-grid__thumb cottage-detail-hero-grid__media-tile"
-                  onClick={() => openPhotoTourFromMosaic(i)}
-                  aria-label={label}
-                >
-                  <SiteImage
-                    src={tile.src}
-                    alt=""
-                    className="cottage-detail-hero-grid__thumb-image"
-                    loading={i < 2 ? 'eager' : 'lazy'}
-                    decoding="async"
-                  />
-                  {isLast ? <ShowAllPhotosBadge photoCount={photos.length} /> : null}
-                </button>
-              );
-            })}
+          <div className="cottage-detail-hero-grid__thumbs-strip">
+            {showThumbNav ? (
+              <button
+                type="button"
+                className="cottage-detail-hero-grid__thumb-nav"
+                onClick={() => setThumbStart((start) => Math.max(0, start - 1))}
+                disabled={!canThumbPrev}
+                aria-label="Previous photos"
+              >
+                <ThumbCarouselChevron direction="left" />
+              </button>
+            ) : null}
+            <div className="cottage-detail-hero-grid__thumbs" aria-label={`${cottage.name} photos`}>
+              {visibleThumbs.map((src, i) => {
+                const photoIndex = thumbStart + i;
+                const section = photoTourSectionForPhotoIndex(tourSections, photos, photoIndex);
+                const label = section?.title
+                  ? `Open ${section.title} in photo tour`
+                  : `Open photo ${photoIndex + 1} of ${photos.length}`;
+                return (
+                  <button
+                    key={`${src}-${photoIndex}`}
+                    type="button"
+                    className="cottage-detail-hero-grid__thumb cottage-detail-hero-grid__media-tile"
+                    onClick={() => openPhotoTourAt(photoIndex)}
+                    aria-label={label}
+                  >
+                    <SiteImage
+                      src={src}
+                      alt=""
+                      className="cottage-detail-hero-grid__thumb-image"
+                      loading={photoIndex < 2 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+            {showThumbNav ? (
+              <button
+                type="button"
+                className="cottage-detail-hero-grid__thumb-nav"
+                onClick={() =>
+                  setThumbStart((start) =>
+                    Math.min(Math.max(0, photos.length - DESKTOP_THUMB_VISIBLE), start + 1),
+                  )
+                }
+                disabled={!canThumbNext}
+                aria-label="Next photos"
+              >
+                <ThumbCarouselChevron direction="right" />
+              </button>
+            ) : null}
           </div>
         ) : null}
       </div>

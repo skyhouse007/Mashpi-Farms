@@ -2,7 +2,6 @@ import { Home, MapPin, Trophy, UserRound } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cottageListingHighlights } from '../data/cottagesFallback';
 import type { Cottage } from '../types';
-import { CottageHostedByRow } from './CottageHostedByRow';
 import { MashpiIcon } from './ui/MashpiIcon';
 
 const HIGHLIGHT_ICONS: Record<string, LucideIcon> = {
@@ -40,7 +39,6 @@ export function CottageListingHighlights({ cottage }: Props) {
           );
         })}
       </ul>
-      <CottageHostedByRow />
     </section>
   );
 }
