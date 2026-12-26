@@ -119,18 +119,18 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
           Cottages
         </h2>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-4">
           {showNav ? (
             <button
               type="button"
-              className="cottages-showcase-carousel__nav shrink-0"
+              className="cottages-showcase-carousel__nav h-10 w-10 shrink-0 sm:h-11 sm:w-11 md:h-12 md:w-12"
               onClick={goPrev}
               aria-label="Previous cottages"
             >
               <CarouselChevron direction="left" />
             </button>
           ) : (
-            <span className="hidden sm:block w-11 sm:w-12 shrink-0" aria-hidden />
+            <span className="hidden w-10 shrink-0 sm:block sm:w-11 md:w-12" aria-hidden />
           )}
 
           <div
@@ -195,14 +195,14 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
           {showNav ? (
             <button
               type="button"
-              className="cottages-showcase-carousel__nav shrink-0"
+              className="cottages-showcase-carousel__nav h-10 w-10 shrink-0 sm:h-11 sm:w-11 md:h-12 md:w-12"
               onClick={goNext}
               aria-label="Next cottages"
             >
               <CarouselChevron direction="right" />
             </button>
           ) : (
-            <span className="hidden sm:block w-11 sm:w-12 shrink-0" aria-hidden />
+            <span className="hidden w-10 shrink-0 sm:block sm:w-11 md:w-12" aria-hidden />
           )}
         </div>
       </div>

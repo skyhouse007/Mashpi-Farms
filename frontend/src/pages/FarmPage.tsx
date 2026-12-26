@@ -25,7 +25,7 @@ export function FarmPage() {
         </div>
       </section>
 
-      <section className="section-pad max-w-7xl mx-auto grid lg:grid-cols-3 gap-16">
+      <section className="section-pad max-w-7xl mx-auto grid gap-10 lg:grid-cols-3 lg:gap-16">
         <div className="lg:col-span-2">
           <h2 className="font-display text-3xl text-forest-950 mb-6">Living farm</h2>
           <p className="text-forest-700 leading-relaxed text-lg mb-8">{farm.about}</p>
@@ -33,7 +33,7 @@ export function FarmPage() {
             {farm.philosophy}
           </blockquote>
         </div>
-        <div className="bg-forest-900 text-sand-100 p-8">
+        <div className="bg-forest-900 p-6 text-sand-100 sm:p-8">
           <h3 className="text-xs uppercase tracking-widest text-gold-400 mb-4">Location</h3>
           <address className="text-sm leading-relaxed not-italic">
             {farm.location?.address || FARM_LOCATION.full}

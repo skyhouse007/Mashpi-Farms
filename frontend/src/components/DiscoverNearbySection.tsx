@@ -28,7 +28,7 @@ export function DiscoverNearbySection() {
       <p className="text-forest-600 mb-8 max-w-2xl leading-relaxed">
         Additional temples, parks, and attractions around Mashpi—suggested by Google, not on our curated day-trip list.
       </p>
-      <ul className="grid sm:grid-cols-2 gap-6">
+      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {items.map((place) => (
           <li
             key={place.id}

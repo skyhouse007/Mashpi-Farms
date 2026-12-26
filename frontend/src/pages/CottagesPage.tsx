@@ -52,7 +52,7 @@ export function CottagesPage() {
       )}
       {!usingFallback && <div className="mb-12" />}
 
-      <div className="grid md:grid-cols-3 gap-6 mb-16">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-16">
         {display.map((c) => (
           <Link
             key={`summary-${c._id}`}

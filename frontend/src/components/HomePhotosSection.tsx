@@ -1,13 +1,22 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import {
   HOME_GALLERY_TITLE,
   HOME_PHOTO_TILE_HEIGHTS,
-  HOME_PHOTO_TILE_WIDTH,
   HOME_PHOTOS,
 } from '../data/homePhotos';
+import { useInView } from '../hooks/useInView';
 import { SiteImage } from './SiteMedia';
 
-const SCROLL_STEP = 320;
+const AUTO_SLIDESHOW_MS = 3000;
+const SCROLL_STEP_FALLBACK = 320;
+
+function tileScrollStep(scrollRoot: HTMLElement): number {
+  const tile = scrollRoot.querySelector<HTMLElement>('.home-photos__tile');
+  const strip = scrollRoot.querySelector<HTMLElement>('.home-photos__strip');
+  if (!tile) return SCROLL_STEP_FALLBACK;
+  const gap = strip ? parseFloat(getComputedStyle(strip).columnGap || getComputedStyle(strip).gap || '0') : 0;
+  return tile.getBoundingClientRect().width + (Number.isFinite(gap) ? gap : 0);
+}
 
 function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -32,18 +41,66 @@ function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
 
 export function HomePhotosSection() {
   const stripRef = useRef<HTMLDivElement>(null);
+  const { ref: sectionRef, inView } = useInView<HTMLElement>({ threshold: 0.15, once: false });
   const count = HOME_PHOTOS.length;
   const showNav = count > 1;
+  const autoPausedRef = useRef(false);
 
   const scrollStrip = useCallback((direction: 'left' | 'right') => {
     const el = stripRef.current;
     if (!el) return;
-    const delta = direction === 'left' ? -SCROLL_STEP : SCROLL_STEP;
+    const step = tileScrollStep(el);
+    const delta = direction === 'left' ? -step : step;
     el.scrollBy({ left: delta, behavior: 'smooth' });
   }, []);
 
+  const advanceSlideshow = useCallback(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    const step = tileScrollStep(el);
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (el.scrollLeft >= maxScroll - 8) {
+      el.scrollTo({ left: 0, behavior: motion });
+    } else {
+      el.scrollBy({ left: step, behavior: motion });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!showNav || !inView) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const el = stripRef.current;
+    const pause = () => {
+      autoPausedRef.current = true;
+    };
+    const resume = () => {
+      autoPausedRef.current = false;
+    };
+    el?.addEventListener('pointerenter', pause);
+    el?.addEventListener('pointerleave', resume);
+    el?.addEventListener('focusin', pause);
+    el?.addEventListener('focusout', resume);
+
+    const timer = window.setInterval(() => {
+      if (autoPausedRef.current) return;
+      advanceSlideshow();
+    }, AUTO_SLIDESHOW_MS);
+
+    return () => {
+      window.clearInterval(timer);
+      el?.removeEventListener('pointerenter', pause);
+      el?.removeEventListener('pointerleave', resume);
+      el?.removeEventListener('focusin', pause);
+      el?.removeEventListener('focusout', resume);
+    };
+  }, [advanceSlideshow, inView, showNav]);
+
   return (
     <section
+      ref={sectionRef}
       id="property-gallery"
       className="home-photos home-scroll-target"
       aria-labelledby="property-gallery-heading"
@@ -54,27 +111,6 @@ export function HomePhotosSection() {
 
       <div className="home-photos__carousel-wrap">
         <div className="home-photos__carousel-stage">
-          {showNav ? (
-            <>
-              <button
-                type="button"
-                className="home-photos__nav home-photos__nav--strip home-photos__nav--prev"
-                onClick={() => scrollStrip('left')}
-                aria-label="Scroll gallery left"
-              >
-                <CarouselChevron direction="left" />
-              </button>
-              <button
-                type="button"
-                className="home-photos__nav home-photos__nav--strip home-photos__nav--next"
-                onClick={() => scrollStrip('right')}
-                aria-label="Scroll gallery right"
-              >
-                <CarouselChevron direction="right" />
-              </button>
-            </>
-          ) : null}
-
           <div
             ref={stripRef}
             className="home-photos__strip-scroll"
@@ -90,7 +126,7 @@ export function HomePhotosSection() {
                   <li
                     key={photo.src}
                     className="home-photos__tile"
-                    style={{ width: HOME_PHOTO_TILE_WIDTH, height }}
+                    style={{ height }}
                   >
                     <figure className="home-photos__item">
                       <SiteImage
@@ -109,6 +145,29 @@ export function HomePhotosSection() {
           </div>
         </div>
       </div>
+
+      {showNav ? (
+        <div className="home-photos__nav-wrap">
+          <div className="home-photos__nav-pair" role="group" aria-label="Gallery photos navigation">
+            <button
+              type="button"
+              className="home-photos__nav home-photos__nav--mobile home-photos__nav--prev"
+              onClick={() => scrollStrip('left')}
+              aria-label="Scroll gallery left"
+            >
+              <CarouselChevron direction="left" />
+            </button>
+            <button
+              type="button"
+              className="home-photos__nav home-photos__nav--mobile home-photos__nav--next"
+              onClick={() => scrollStrip('right')}
+              aria-label="Scroll gallery right"
+            >
+              <CarouselChevron direction="right" />
+            </button>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

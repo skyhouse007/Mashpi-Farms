@@ -16,8 +16,8 @@ const CARD_EASE: [number, number, number, number] = [0.65, 0, 0.35, 1];
 const CARD_DURATION = 1.1;
 const SWIPE_MIN_PX = 48;
 /** Share of stage width per video card (desktop / mobile). */
-const CARD_WIDTH_RATIO = { desktop: 0.74, mobile: 0.86 } as const;
-const BACK_CARD_X_RATIO = { desktop: 0.34, mobile: 0.1 } as const;
+const CARD_WIDTH_RATIO = { desktop: 0.74, mobile: 0.96 } as const;
+const BACK_CARD_X_RATIO = { desktop: 0.34, mobile: 0.06 } as const;
 
 function mod(n: number, count: number) {
   return ((n % count) + count) % count;
@@ -46,9 +46,9 @@ function cardMotion(
   mobile: boolean,
   reducedMotion: boolean,
 ) {
-  const frontY = stageH * (mobile ? 0.08 : 0.13);
+  const frontY = stageH * (mobile ? 0.05 : 0.13);
   const backX = stageW * (mobile ? BACK_CARD_X_RATIO.mobile : BACK_CARD_X_RATIO.desktop);
-  const frontX = stageW * (mobile ? 0.08 : 0.15);
+  const frontX = stageW * (mobile ? 0.02 : 0.15);
 
   if (reducedMotion) {
     return {
@@ -277,6 +277,9 @@ export function HomeExperiencesSliderSection() {
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
+          <h2 className="experiences-slider__section-title experiences-slider__section-title--mobile">
+            {HOME_EXPERIENCES_SLIDER_TITLE}
+          </h2>
           <div ref={stageRef} className="experiences-slider__stage" aria-live="polite">
             {HOME_EXPERIENCES_SLIDES.map((item, slideIndex) => {
               const offset = slideOffset(slideIndex, layoutActive, count);
@@ -323,19 +326,19 @@ export function HomeExperiencesSliderSection() {
               );
             })}
           </div>
-
-          {count > 1 ? (
-            <div className="experiences-slider__nav-wrap">
-              <ExperienceSliderNav
-                onPrev={goPrev}
-                onNext={goNext}
-                disabled={phase !== 'idle'}
-                currentIndex={copyIndex}
-                total={count}
-              />
-            </div>
-          ) : null}
         </div>
+
+        {count > 1 ? (
+          <div className="experiences-slider__nav-wrap">
+            <ExperienceSliderNav
+              onPrev={goPrev}
+              onNext={goNext}
+              disabled={phase !== 'idle'}
+              currentIndex={copyIndex}
+              total={count}
+            />
+          </div>
+        ) : null}
       </div>
     </section>
   );
