@@ -5,7 +5,7 @@ import { FARM_LOCATION } from '../data/farmLocation';
 import { CONTACT } from '../data/contact';
 import { FOOTER_ADMISSION, FOOTER_SUPPORT_HOURS } from '../data/footer';
 import { WhatsAppFab } from '../components/WhatsAppFab';
-import { FooterRootsFlourish } from '../components/FooterRootsFlourish';
+import { FooterRootsBand } from '../components/FooterRootsBand';
 import { isClerkEnabled } from '../config/clerk';
 import { useLegacyGuestSignedIn } from '../hooks/useGuestSignedIn';
 import { mediaUrl } from '../lib/mediaUrl';
@@ -31,6 +31,7 @@ export function SiteLayout() {
   const location = useLocation();
   const isHome = location.pathname === '/';
   const isRequestToBook = /\/book\/?$/.test(location.pathname);
+  const isCottageDetail = /^\/cottages\/[^/]+\/?$/.test(location.pathname);
 
   useEffect(() => {
     const href = absoluteSiteUrl(`${location.pathname}${location.search}`);
@@ -136,7 +137,11 @@ export function SiteLayout() {
 
       <WhatsAppFab />
 
-      <footer className="site-footer">
+      <footer
+        className={['site-footer', isCottageDetail ? 'site-footer--mobile-booking-offset' : '']
+          .filter(Boolean)
+          .join(' ')}
+      >
         <div className="site-footer__inner section-pad !py-12 md:!py-16 max-w-7xl mx-auto">
           <div className="site-footer__grid">
             <div className="site-footer__col site-footer__col--lead">
@@ -214,17 +219,7 @@ export function SiteLayout() {
           </div>
         </div>
 
-        <div className="site-footer__roots" aria-hidden>
-          <FooterRootsFlourish />
-          <p className="site-footer__roots-text">
-            <span className="site-footer__roots-word">Back</span>
-            <span className="site-footer__roots-script">to the</span>
-            <span className="site-footer__roots-word">
-              roots<span className="site-footer__roots-dot">.</span>
-            </span>
-          </p>
-          <FooterRootsFlourish />
-        </div>
+        <FooterRootsBand />
       </footer>
     </div>
   );

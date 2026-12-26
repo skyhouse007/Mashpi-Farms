@@ -9,14 +9,36 @@ import { CottageDetailMobileBooking } from '../components/CottageDetailMobileBoo
 import { CottageDetailHeroGrid } from '../components/CottageDetailHeroGrid';
 import { CottagePropertyAmenities } from '../components/CottagePropertyAmenities';
 import { CottageThingsToKnow } from '../components/CottageThingsToKnow';
+import { CottagesShowcase } from '../components/CottagesShowcase';
 import { HomePhotosSection } from '../components/HomePhotosSection';
 import { HowToReachSection } from '../components/HowToReachSection';
-import { getCottageBySlug, normalizeCottage } from '../data/cottagesFallback';
+import { COTTAGES_FALLBACK, getCottageBySlug, normalizeCottage } from '../data/cottagesFallback';
+
+function uniqueCottagesBySlug(list: Cottage[]): Cottage[] {
+  const seen = new Set<string>();
+  return list.filter((c) => {
+    if (seen.has(c.slug)) return false;
+    seen.add(c.slug);
+    return true;
+  });
+}
 
 export function CottageDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const [cottage, setCottage] = useState<Cottage | null>(null);
+  const [showcaseCottages, setShowcaseCottages] = useState<Cottage[]>(COTTAGES_FALLBACK);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    api
+      .getCottages()
+      .then((list) => {
+        const source = list.length ? list : COTTAGES_FALLBACK;
+        setShowcaseCottages(uniqueCottagesBySlug(source));
+      })
+      .catch(() => setShowcaseCottages(uniqueCottagesBySlug(COTTAGES_FALLBACK)));
+  }, []);
+
   useEffect(() => {
     if (!slug) return;
     setError('');
@@ -75,6 +97,7 @@ export function CottageDetailPage() {
         </section>
 
         <HomePhotosSection />
+        <CottagesShowcase cottages={showcaseCottages.length ? showcaseCottages : COTTAGES_FALLBACK} />
         <HowToReachSection />
 
         <CottageDetailMobileBooking />

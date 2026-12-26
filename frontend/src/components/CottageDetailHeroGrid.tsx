@@ -39,11 +39,20 @@ function useThumbVisibleCount() {
 
 function ThumbCarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className="h-5 w-5">
+    <svg
+      className="experiences-slider__nav-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
       {direction === 'left' ? (
-        <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M14 6l-6 6 6 6" />
       ) : (
-        <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M10 6l6 6-6 6" />
       )}
     </svg>
   );
@@ -135,58 +144,66 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
         </div>
 
         {hasMosaic ? (
-          <div className="cottage-detail-hero-grid__thumbs-strip">
-            {showThumbNav ? (
-              <button
-                type="button"
-                className="cottage-detail-hero-grid__thumb-nav"
-                onClick={() => setThumbStart((start) => Math.max(0, start - 1))}
-                disabled={!canThumbPrev}
-                aria-label="Previous photos"
-              >
-                <ThumbCarouselChevron direction="left" />
-              </button>
-            ) : null}
-            <div className="cottage-detail-hero-grid__thumbs" aria-label={`${cottage.name} photos`}>
-              {visibleThumbs.map((src, i) => {
-                const photoIndex = thumbStart + i;
-                const section = photoTourSectionForPhotoIndex(tourSections, photos, photoIndex);
-                const label = section?.title
-                  ? `Open ${section.title} in photo tour`
-                  : `Open photo ${photoIndex + 1} of ${photos.length}`;
-                return (
-                  <button
-                    key={`${src}-${photoIndex}`}
-                    type="button"
-                    className="cottage-detail-hero-grid__thumb cottage-detail-hero-grid__media-tile"
-                    onClick={() => openPhotoTourAt(photoIndex)}
-                    aria-label={label}
-                  >
-                    <SiteImage
-                      src={src}
-                      alt=""
-                      className="cottage-detail-hero-grid__thumb-image"
-                      loading={photoIndex < 2 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                  </button>
-                );
-              })}
+          <div className="cottage-detail-hero-grid__thumbs-block">
+            <div className="cottage-detail-hero-grid__thumbs-strip">
+              <div className="cottage-detail-hero-grid__thumbs" aria-label={`${cottage.name} photos`}>
+                {visibleThumbs.map((src, i) => {
+                  const photoIndex = thumbStart + i;
+                  const section = photoTourSectionForPhotoIndex(tourSections, photos, photoIndex);
+                  const label = section?.title
+                    ? `Open ${section.title} in photo tour`
+                    : `Open photo ${photoIndex + 1} of ${photos.length}`;
+                  return (
+                    <button
+                      key={`${src}-${photoIndex}`}
+                      type="button"
+                      className="cottage-detail-hero-grid__thumb cottage-detail-hero-grid__media-tile"
+                      onClick={() => openPhotoTourAt(photoIndex)}
+                      aria-label={label}
+                    >
+                      <SiteImage
+                        src={src}
+                        alt=""
+                        className="cottage-detail-hero-grid__thumb-image"
+                        loading={photoIndex < 2 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
             {showThumbNav ? (
-              <button
-                type="button"
-                className="cottage-detail-hero-grid__thumb-nav"
-                onClick={() =>
-                  setThumbStart((start) =>
-                    Math.min(Math.max(0, photos.length - thumbVisibleCount), start + 1),
-                  )
-                }
-                disabled={!canThumbNext}
-                aria-label="Next photos"
-              >
-                <ThumbCarouselChevron direction="right" />
-              </button>
+              <div className="cottage-detail-hero-grid__thumbs-nav-wrap">
+                <div
+                  className="experiences-slider__nav experiences-slider__nav--copy"
+                  role="group"
+                  aria-label="Hero photos navigation"
+                >
+                  <button
+                    type="button"
+                    className="experiences-slider__nav-btn"
+                    onClick={() => setThumbStart((start) => Math.max(0, start - 1))}
+                    disabled={!canThumbPrev}
+                    aria-label="Previous photos"
+                  >
+                    <ThumbCarouselChevron direction="left" />
+                  </button>
+                  <button
+                    type="button"
+                    className="experiences-slider__nav-btn"
+                    onClick={() =>
+                      setThumbStart((start) =>
+                        Math.min(Math.max(0, photos.length - thumbVisibleCount), start + 1),
+                      )
+                    }
+                    disabled={!canThumbNext}
+                    aria-label="Next photos"
+                  >
+                    <ThumbCarouselChevron direction="right" />
+                  </button>
+                </div>
+              </div>
             ) : null}
           </div>
         ) : null}
