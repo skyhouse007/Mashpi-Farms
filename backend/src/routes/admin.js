@@ -2,6 +2,8 @@ import { Router } from 'express';
 import { body, validationResult } from 'express-validator';
 import Cottage from '../models/Cottage.js';
 import Farm from '../models/Farm.js';
+import HomePage from '../models/HomePage.js';
+import { getHomePageDefaults } from '../data/homePageDefaults.js';
 import Booking from '../models/Booking.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { nightsBetween, datesOverlap, generateConfirmationCode } from '../utils/booking.js';
@@ -345,5 +347,41 @@ router.put(
     res.json(farm);
   }
 );
+
+router.get('/home', async (_req, res) => {
+  let doc = await HomePage.findOne().sort({ updatedAt: -1 });
+  if (!doc) doc = await HomePage.create(getHomePageDefaults());
+  res.json(doc);
+});
+
+router.put('/home', async (req, res) => {
+  const body = { ...req.body };
+  delete body._id;
+  delete body.__v;
+  delete body.createdAt;
+  delete body.updatedAt;
+
+  if (Array.isArray(body.experiencesSlides)) {
+    body.experiencesSlides = body.experiencesSlides.map((slide) => ({
+      ...slide,
+      video: typeof slide.video === 'string' ? normalizeHeroVideoUrl(slide.video) : slide.video,
+    }));
+  }
+  if (Array.isArray(body.showcaseSlides)) {
+    body.showcaseSlides = body.showcaseSlides.map((slide) => ({
+      ...slide,
+      video: typeof slide.video === 'string' ? normalizeHeroVideoUrl(slide.video) : slide.video,
+    }));
+  }
+  if (typeof body.heroVideo === 'string' && body.heroVideo.trim()) {
+    body.heroVideo = normalizeHeroVideoUrl(body.heroVideo);
+  }
+
+  let doc = await HomePage.findOne().sort({ updatedAt: -1 });
+  if (!doc) doc = await HomePage.create(getHomePageDefaults());
+  Object.assign(doc, body);
+  await doc.save();
+  res.json(doc);
+});
 
 export default router;

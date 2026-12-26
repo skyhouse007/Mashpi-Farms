@@ -108,13 +108,13 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
   return (
     <section
       id="cottages-showcase"
-      className="cottages-showcase-section section-pad border-t border-sand-200 bg-white home-scroll-target"
+      className="cottages-showcase-section section-pad bg-white home-scroll-target"
       aria-labelledby="cottages-showcase-heading"
     >
       <div className="max-w-7xl mx-auto">
         <h2
           id="cottages-showcase-heading"
-          className="cottages-showcase-section__heading section-heading mb-6 sm:mb-10 md:mb-12 text-center"
+          className="cottages-showcase-section__heading section-heading mb-6 sm:mb-10 md:mb-12"
         >
           Cottages
         </h2>

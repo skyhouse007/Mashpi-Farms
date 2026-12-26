@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  HOME_SHOWCASE_SECTION_LEAD,
-  HOME_SHOWCASE_SECTION_TITLE,
-  HOME_SHOWCASE_SLIDES,
-} from '../data/homeShowcaseSlides';
+import { HOME_PAGE_FALLBACK } from '../data/homePageFallback';
+import type { HomeShowcaseSlide } from '../types/homePage';
 import { getExperienceBySlug } from '../data/farmExperiences';
 import { useInView } from '../hooks/useInView';
 import { prefetchVideoPaths } from '../lib/videoPrefetch';
@@ -33,8 +30,18 @@ function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   );
 }
 
-export function HomeShowcaseVideoSection() {
-  const count = HOME_SHOWCASE_SLIDES.length;
+type Props = {
+  sectionTitle?: string;
+  sectionLead?: string;
+  slides?: HomeShowcaseSlide[];
+};
+
+export function HomeShowcaseVideoSection({
+  sectionTitle = HOME_PAGE_FALLBACK.showcaseSectionTitle,
+  sectionLead = HOME_PAGE_FALLBACK.showcaseSectionLead,
+  slides = HOME_PAGE_FALLBACK.showcaseSlides,
+}: Props) {
+  const count = slides.length;
   const [index, setIndex] = useState(0);
   const [autoKey, setAutoKey] = useState(0);
   const { ref: carouselWrapRef } = useInView<HTMLDivElement>({
@@ -65,10 +72,10 @@ export function HomeShowcaseVideoSection() {
 
   useEffect(() => {
     if (count <= 1) return;
-    const next = HOME_SHOWCASE_SLIDES[(index + 1) % count]?.video;
-    const prev = HOME_SHOWCASE_SLIDES[(index - 1 + count) % count]?.video;
+    const next = slides[(index + 1) % count]?.video;
+    const prev = slides[(index - 1 + count) % count]?.video;
     prefetchVideoPaths([next, prev].filter(Boolean) as string[], SHOWCASE_PREFETCH_OPTS);
-  }, [index, count]);
+  }, [index, count, slides]);
 
   const showNav = count > 1;
 
@@ -84,9 +91,9 @@ export function HomeShowcaseVideoSection() {
             id="farm-experiences-heading"
             className="home-showcase-video__section-title m-0"
           >
-            {HOME_SHOWCASE_SECTION_TITLE}
+            {sectionTitle}
           </h2>
-          <p className="home-showcase-video__lead m-0">{HOME_SHOWCASE_SECTION_LEAD}</p>
+          <p className="home-showcase-video__lead m-0">{sectionLead}</p>
         </div>
 
         <div ref={carouselWrapRef} className="home-showcase-video__carousel-wrap">
@@ -104,7 +111,7 @@ export function HomeShowcaseVideoSection() {
                 }}
                 aria-live="polite"
               >
-                {HOME_SHOWCASE_SLIDES.map((slide, slideIndex) => {
+                {slides.map((slide, slideIndex) => {
                   const exp = getExperienceBySlug(slide.experienceSlug);
                   if (!exp) return null;
 

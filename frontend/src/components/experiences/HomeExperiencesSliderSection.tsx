@@ -1,9 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import {
-  HOME_EXPERIENCES_SLIDES,
-  HOME_EXPERIENCES_SLIDER_TITLE,
-} from '../../data/homeExperiencesSlider';
+import { HOME_PAGE_FALLBACK } from '../../data/homePageFallback';
+import type { HomeExperienceSlide } from '../../types/homePage';
 import { preloadExperiencePosters } from '../../lib/experienceSliderPoster';
 import { useInView } from '../../hooks/useInView';
 import {
@@ -130,8 +128,14 @@ function ExperienceSliderNav({
   );
 }
 
-export function HomeExperiencesSliderSection() {
-  const count = HOME_EXPERIENCES_SLIDES.length;
+type Props = {
+  slides?: HomeExperienceSlide[];
+};
+
+export function HomeExperiencesSliderSection({
+  slides = HOME_PAGE_FALLBACK.experiencesSlides,
+}: Props) {
+  const count = slides.length;
   const [index, setIndex] = useState(0);
   const [targetIndex, setTargetIndex] = useState(0);
   const [phase, setPhase] = useState<'idle' | 'animating'>('idle');
@@ -140,7 +144,7 @@ export function HomeExperiencesSliderSection() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
 
-  const mobile = useMediaQuery('(max-width: 767px)');
+  const mobile = useMediaQuery('(max-width: 1023px)');
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const { ref: sectionRef, inView } = useInView<HTMLElement>({ threshold: 0.2, rootMargin: '0px' });
 
@@ -159,11 +163,14 @@ export function HomeExperiencesSliderSection() {
 
   useEffect(() => {
     if (!inView) return;
-    preloadExperiencePosters(HOME_EXPERIENCES_SLIDES, index);
-  }, [index, inView]);
+    preloadExperiencePosters(
+      slides as import('../../data/homeExperiencesSlider').ExperienceSliderSlide[],
+      index,
+    );
+  }, [index, inView, slides]);
 
   const layoutActive = phase === 'animating' ? targetIndex : index;
-  const slide = HOME_EXPERIENCES_SLIDES[copyIndex]!;
+  const slide = slides[copyIndex]!;
 
   const beginTransition = useCallback(
     (dir: 'next' | 'prev') => {
@@ -240,7 +247,7 @@ export function HomeExperiencesSliderSection() {
       id="home-experiences-carousel"
       className="experiences-slider home-scroll-target"
       aria-roledescription="carousel"
-      aria-label={HOME_EXPERIENCES_SLIDER_TITLE}
+      aria-labelledby="home-experiences-carousel-section-title"
       tabIndex={0}
       onKeyDown={onKeyDown}
     >
@@ -268,7 +275,7 @@ export function HomeExperiencesSliderSection() {
           </div>
 
           {count > 1 ? (
-            <div className="experiences-slider__nav-wrap experiences-slider__nav-wrap--copy md:hidden">
+            <div className="experiences-slider__nav-wrap experiences-slider__nav-wrap--copy lg:hidden">
               <ExperienceSliderNav
                 onPrev={goPrev}
                 onNext={goNext}
@@ -285,11 +292,8 @@ export function HomeExperiencesSliderSection() {
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
-          <h2 className="experiences-slider__section-title experiences-slider__section-title--mobile">
-            {HOME_EXPERIENCES_SLIDER_TITLE}
-          </h2>
           <div ref={stageRef} className="experiences-slider__stage" aria-live="polite">
-            {HOME_EXPERIENCES_SLIDES.map((item, slideIndex) => {
+            {slides.map((item, slideIndex) => {
               const offset = slideOffset(slideIndex, layoutActive, count);
               const load = shouldLoadVideo(slideIndex);
               const play =
@@ -337,7 +341,7 @@ export function HomeExperiencesSliderSection() {
         </div>
 
         {count > 1 ? (
-          <div className="experiences-slider__nav-wrap hidden md:flex">
+          <div className="experiences-slider__nav-wrap hidden lg:flex">
             <ExperienceSliderNav
               onPrev={goPrev}
               onNext={goNext}

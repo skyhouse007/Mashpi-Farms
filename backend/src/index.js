@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 import authRoutes from './routes/auth.js';
 import cottageRoutes from './routes/cottages.js';
 import farmRoutes from './routes/farm.js';
+import homeRoutes from './routes/home.js';
 import bookingRoutes from './routes/bookings.js';
 import paymentRoutes from './routes/payments.js';
 import adminRoutes from './routes/admin.js';
@@ -79,6 +80,7 @@ app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'mashpifarms
 app.use('/api/auth', authRoutes);
 app.use('/api/cottages', cottageRoutes);
 app.use('/api/farm', farmRoutes);
+app.use('/api/home', homeRoutes);
 app.use('/api/nearby-places', nearbyRoutes);
 app.use('/api/places', placesRoutes);
 app.use('/api/cron', cronRoutes);

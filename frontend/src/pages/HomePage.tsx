@@ -12,6 +12,9 @@ import { HomeShowcaseVideoSection } from '../components/HomeShowcaseVideoSection
 import { HowToReachSection } from '../components/HowToReachSection';
 import { TimeForTheSoulSection } from '../components/TimeForTheSoulSection';
 import { scrollToHomeSection } from '../utils/homeSections';
+import { mergeHomePageContent } from '../lib/mergeHomePageContent';
+import { HOME_PAGE_FALLBACK } from '../data/homePageFallback';
+import type { HomePageContent } from '../types/homePage';
 
 function uniqueCottagesBySlug(list: Cottage[]): Cottage[] {
   const seen = new Set<string>();
@@ -25,6 +28,7 @@ function uniqueCottagesBySlug(list: Cottage[]): Cottage[] {
 export function HomePage() {
   const location = useLocation();
   const [cottages, setCottages] = useState<Cottage[]>([]);
+  const [homeContent, setHomeContent] = useState<HomePageContent>(HOME_PAGE_FALLBACK);
   useEffect(() => {
     const scrollTo = (location.state as { scrollTo?: string } | null)?.scrollTo;
     if (!scrollTo) return;
@@ -34,6 +38,13 @@ export function HomePage() {
     }, 120);
     return () => window.clearTimeout(timer);
   }, [location.state]);
+
+  useEffect(() => {
+    api
+      .getHome()
+      .then((doc) => setHomeContent(mergeHomePageContent(doc)))
+      .catch(() => setHomeContent(HOME_PAGE_FALLBACK));
+  }, []);
 
   useEffect(() => {
     api
@@ -49,19 +60,30 @@ export function HomePage() {
 
   return (
     <>
-      <HeroSlideshow>
+      <HeroSlideshow
+        videoPath={homeContent.heroVideo}
+        ariaLabel={homeContent.heroVideoAriaLabel}
+      >
         <div className="absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
       </HeroSlideshow>
 
       <HomeHeroFarmIntroSection />
 
-      <HomePhotosSection />
+      <HomePhotosSection
+        galleryTitle={homeContent.galleryTitle}
+        galleryPhotos={homeContent.galleryPhotos}
+        experiencesSectionTitle={homeContent.experiencesSectionTitle}
+      />
 
-      <HomeExperiencesSliderSection />
+      <HomeExperiencesSliderSection slides={homeContent.experiencesSlides} />
 
       <CottagesShowcase cottages={displayCottages} />
 
-      <HomeShowcaseVideoSection />
+      <HomeShowcaseVideoSection
+        sectionTitle={homeContent.showcaseSectionTitle}
+        sectionLead={homeContent.showcaseSectionLead}
+        slides={homeContent.showcaseSlides}
+      />
 
       <HowToReachSection />
 

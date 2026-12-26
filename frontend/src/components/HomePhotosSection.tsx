@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
-import {
-  HOME_GALLERY_TITLE,
-  HOME_PHOTO_TILE_HEIGHTS,
-  HOME_PHOTOS,
-} from '../data/homePhotos';
+import { HOME_PAGE_FALLBACK } from '../data/homePageFallback';
+import type { HomeGalleryPhoto } from '../types/homePage';
 import { useInView } from '../hooks/useInView';
 import { SiteImage } from './SiteMedia';
 
@@ -39,10 +36,20 @@ function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   );
 }
 
-export function HomePhotosSection() {
+type Props = {
+  galleryTitle?: string;
+  galleryPhotos?: HomeGalleryPhoto[];
+  experiencesSectionTitle?: string;
+};
+
+export function HomePhotosSection({
+  galleryTitle = HOME_PAGE_FALLBACK.galleryTitle,
+  galleryPhotos = HOME_PAGE_FALLBACK.galleryPhotos,
+  experiencesSectionTitle = HOME_PAGE_FALLBACK.experiencesSectionTitle,
+}: Props) {
   const stripRef = useRef<HTMLDivElement>(null);
   const { ref: sectionRef, inView } = useInView<HTMLElement>({ threshold: 0.15, once: false });
-  const count = HOME_PHOTOS.length;
+  const count = galleryPhotos.length;
   const showNav = count > 1;
   const autoPausedRef = useRef(false);
 
@@ -106,7 +113,7 @@ export function HomePhotosSection() {
       aria-labelledby="property-gallery-heading"
     >
       <h2 id="property-gallery-heading" className="home-photos__title font-display">
-        {HOME_GALLERY_TITLE}
+        {galleryTitle}
       </h2>
 
       <div className="home-photos__carousel-wrap">
@@ -119,15 +126,8 @@ export function HomePhotosSection() {
             aria-label="Property photos"
           >
             <ul className="home-photos__strip">
-              {HOME_PHOTOS.map((photo, i) => {
-                const height =
-                  HOME_PHOTO_TILE_HEIGHTS[i % HOME_PHOTO_TILE_HEIGHTS.length] ?? HOME_PHOTO_TILE_HEIGHTS[0];
-                return (
-                  <li
-                    key={photo.src}
-                    className="home-photos__tile"
-                    style={{ height }}
-                  >
+              {galleryPhotos.map((photo, i) => (
+                  <li key={photo.src} className="home-photos__tile">
                     <figure className="home-photos__item">
                       <SiteImage
                         src={photo.src}
@@ -139,8 +139,7 @@ export function HomePhotosSection() {
                       />
                     </figure>
                   </li>
-                );
-              })}
+              ))}
             </ul>
           </div>
         </div>
@@ -172,6 +171,15 @@ export function HomePhotosSection() {
           </div>
         </div>
       ) : null}
+
+      <div className="home-photos__experiences-heading-wrap">
+        <h2
+          id="home-experiences-carousel-section-title"
+          className="experiences-slider__section-title experiences-slider__section-title--mobile home-photos__experiences-heading"
+        >
+          {experiencesSectionTitle}
+        </h2>
+      </div>
     </section>
   );
 }

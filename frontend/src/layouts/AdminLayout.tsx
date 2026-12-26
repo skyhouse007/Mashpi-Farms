@@ -16,6 +16,9 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
       <NavLink to="/admin/bookings" className={link} onClick={onNavigate}>
         Bookings
       </NavLink>
+      <NavLink to="/admin/home" className={link} onClick={onNavigate}>
+        Home page
+      </NavLink>
       <NavLink to="/admin/cottages" className={link} onClick={onNavigate}>
         Cottages
       </NavLink>

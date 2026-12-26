@@ -54,6 +54,17 @@ export const api = {
       `/cottages/${slug}/availability?from=${from}&to=${to}`
     ),
   getFarm: () => request<import('./types').Farm>('/farm'),
+  getHome: () => request<import('./types/homePage').HomePageContent>('/home'),
+  adminGetHome: (token: string | null) =>
+    request<import('./types/homePage').HomePageContent>('/admin/home', {
+      headers: authHeaders(token),
+    }),
+  adminUpdateHome: (token: string | null, body: import('./types/homePage').HomePageContent) =>
+    request<import('./types/homePage').HomePageContent>('/admin/home', {
+      method: 'PUT',
+      headers: authHeaders(token),
+      body: JSON.stringify(body),
+    }),
   getNearbyPlaces: () =>
     request<{
       places: import('./data/nearbyVisitPlaces').NearbyVisitPlace[];
@@ -193,7 +204,7 @@ export const api = {
   adminUploadFile: async (
     token: string | null,
     file: File,
-    folder: 'guest-ids' | 'cottages' | 'gallery' | 'farm' | 'site/videos'
+    folder: 'guest-ids' | 'cottages' | 'gallery' | 'farm' | 'site/videos' | 'site/posters' | 'site/images'
   ) => {
     const API = getApiBaseUrl();
     const form = new FormData();
