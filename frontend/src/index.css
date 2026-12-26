@@ -4740,6 +4740,20 @@
 
   }
 
+  .site-contact-fabs {
+    @apply fixed bottom-4 right-4 z-40 flex flex-col items-center gap-3 sm:bottom-6 sm:right-6;
+  }
+
+  .site-layout--cottage-detail {
+    --cottage-mobile-booking-bar-h: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (max-width: 1023px) {
+    .site-layout--cottage-detail .site-contact-fabs {
+      bottom: calc(var(--cottage-mobile-booking-bar-h) + 1rem);
+    }
+  }
+
   .site-footer {
     @apply font-sans font-normal border-t-0;
     --footer-bg: var(--hero-brand-moment-bg);

@@ -4,7 +4,7 @@ import { Show, UserButton } from '@clerk/react';
 import { FARM_LOCATION } from '../data/farmLocation';
 import { CONTACT } from '../data/contact';
 import { FOOTER_ADMISSION, FOOTER_SUPPORT_HOURS } from '../data/footer';
-import { WhatsAppFab } from '../components/WhatsAppFab';
+import { SiteContactFabs } from '../components/SiteContactFabs';
 import { FooterRootsBand } from '../components/FooterRootsBand';
 import { isClerkEnabled } from '../config/clerk';
 import { useLegacyGuestSignedIn } from '../hooks/useGuestSignedIn';
@@ -59,7 +59,11 @@ export function SiteLayout() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div
+      className={['min-h-screen flex flex-col', isCottageDetail ? 'site-layout--cottage-detail' : '']
+        .filter(Boolean)
+        .join(' ')}
+    >
       <header
         className={`site-header transition-[background-color,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-none ${
           headerSolid ? 'site-header--solid' : 'site-header--overlay'
@@ -135,7 +139,7 @@ export function SiteLayout() {
         <Outlet />
       </main>
 
-      <WhatsAppFab />
+      <SiteContactFabs />
 
       <footer
         className={['site-footer', isCottageDetail ? 'site-footer--mobile-booking-offset' : '']

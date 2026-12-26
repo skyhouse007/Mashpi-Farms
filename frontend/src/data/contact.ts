@@ -10,3 +10,7 @@ export function whatsappHref(message = CONTACT.whatsappDefaultMessage) {
   const digits = CONTACT.phoneE164.replace(/\D/g, '');
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
+
+export function telHref() {
+  return `tel:${CONTACT.phoneE164}`;
+}
