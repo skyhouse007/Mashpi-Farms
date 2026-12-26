@@ -87,13 +87,6 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
     );
   }, [photos.length, thumbVisibleCount]);
 
-  const openPhotoTourOverview = () => {
-    setPhotoTourStartIndex(0);
-    setPhotoTourStartSectionId(undefined);
-    setPhotoTourOverview(true);
-    setPhotoTourOpen(true);
-  };
-
   const openPhotoTourAt = (photoIndex: number) => {
     const section = photoTourSectionForPhotoIndex(tourSections, photos, photoIndex);
     setPhotoTourStartIndex(photoIndex);
