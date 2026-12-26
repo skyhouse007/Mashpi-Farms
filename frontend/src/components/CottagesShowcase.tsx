@@ -11,7 +11,7 @@ const COTTAGE_PREFETCH_OPTS = { maxWidth: 960, quality: 45 } as const;
 function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
     <svg
-      className="w-5 h-5 sm:w-6 sm:h-6"
+      className="cottages-showcase-carousel__nav-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -119,22 +119,9 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
           Cottages
         </h2>
 
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-4">
-          {showNav ? (
-            <button
-              type="button"
-              className="cottages-showcase-carousel__nav h-10 w-10 shrink-0 sm:h-11 sm:w-11 md:h-12 md:w-12"
-              onClick={goPrev}
-              aria-label="Previous cottages"
-            >
-              <CarouselChevron direction="left" />
-            </button>
-          ) : (
-            <span className="hidden w-10 shrink-0 sm:block sm:w-11 md:w-12" aria-hidden />
-          )}
-
+        <div className="cottages-showcase-carousel__layout min-w-0">
           <div
-            className="cottages-showcase-carousel min-w-0 flex-1 overflow-hidden"
+            className="cottages-showcase-carousel overflow-hidden"
             style={{ ['--slides-visible' as string]: visible }}
             aria-roledescription="carousel"
             aria-label="Cottages"
@@ -176,15 +163,12 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
                         maxWidth={960}
                         quality={45}
                       />
+                      <span className="cottages-showcase-carousel__caption">
+                        <span className="cottages-showcase-carousel__title font-display">
+                          {cottageDisplayName(cottage)}
+                        </span>
+                      </span>
                     </Link>
-                    <h3 className="mt-5 text-center sm:text-left">
-                      <Link
-                        to={`/cottages/${cottage.slug}`}
-                        className="cottages-showcase-section__title-link font-display text-2xl leading-snug sm:text-3xl line-clamp-2 transition-opacity"
-                      >
-                        {cottageDisplayName(cottage)}
-                      </Link>
-                    </h3>
                   </article>
                 </li>
               );
@@ -193,17 +177,31 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
           </div>
 
           {showNav ? (
-            <button
-              type="button"
-              className="cottages-showcase-carousel__nav h-10 w-10 shrink-0 sm:h-11 sm:w-11 md:h-12 md:w-12"
-              onClick={goNext}
-              aria-label="Next cottages"
-            >
-              <CarouselChevron direction="right" />
-            </button>
-          ) : (
-            <span className="hidden w-10 shrink-0 sm:block sm:w-11 md:w-12" aria-hidden />
-          )}
+            <div className="cottages-showcase-carousel__nav-wrap">
+              <div
+                className="cottages-showcase-carousel__nav-pair"
+                role="group"
+                aria-label="Cottages carousel navigation"
+              >
+                <button
+                  type="button"
+                  className="cottages-showcase-carousel__nav"
+                  onClick={goPrev}
+                  aria-label="Previous cottages"
+                >
+                  <CarouselChevron direction="left" />
+                </button>
+                <button
+                  type="button"
+                  className="cottages-showcase-carousel__nav"
+                  onClick={goNext}
+                  aria-label="Next cottages"
+                >
+                  <CarouselChevron direction="right" />
+                </button>
+              </div>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

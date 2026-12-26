@@ -21,11 +21,11 @@ function tileScrollStep(scrollRoot: HTMLElement): number {
 function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
     <svg
-      className="w-5 h-5 sm:w-6 sm:h-6"
+      className="experiences-slider__nav-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2.25}
+      strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -148,10 +148,14 @@ export function HomePhotosSection() {
 
       {showNav ? (
         <div className="home-photos__nav-wrap">
-          <div className="home-photos__nav-pair" role="group" aria-label="Gallery photos navigation">
+          <div
+            className="experiences-slider__nav experiences-slider__nav--copy"
+            role="group"
+            aria-label="Gallery photos navigation"
+          >
             <button
               type="button"
-              className="home-photos__nav home-photos__nav--mobile home-photos__nav--prev"
+              className="experiences-slider__nav-btn"
               onClick={() => scrollStrip('left')}
               aria-label="Scroll gallery left"
             >
@@ -159,7 +163,7 @@ export function HomePhotosSection() {
             </button>
             <button
               type="button"
-              className="home-photos__nav home-photos__nav--mobile home-photos__nav--next"
+              className="experiences-slider__nav-btn"
               onClick={() => scrollStrip('right')}
               aria-label="Scroll gallery right"
             >

@@ -16,7 +16,7 @@ const SHOWCASE_PREFETCH_OPTS = { maxWidth: 1920, quality: 45 } as const;
 function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
     <svg
-      className="h-5 w-5 sm:h-6 sm:w-6"
+      className="home-showcase-video__nav-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -145,12 +145,18 @@ export function HomeShowcaseVideoSection() {
                 })}
               </ul>
             </div>
+          </div>
 
-            {showNav ? (
-              <>
+          {showNav ? (
+            <div className="home-showcase-video__nav-wrap">
+              <div
+                className="home-showcase-video__nav-pair"
+                role="group"
+                aria-label="Farm experiences carousel navigation"
+              >
                 <button
                   type="button"
-                  className="home-showcase-video__nav home-showcase-video__nav--prev home-photos__nav home-photos__nav--overlay"
+                  className="home-showcase-video__nav"
                   onClick={goPrev}
                   aria-label="Previous offering"
                 >
@@ -158,15 +164,15 @@ export function HomeShowcaseVideoSection() {
                 </button>
                 <button
                   type="button"
-                  className="home-showcase-video__nav home-showcase-video__nav--next home-photos__nav home-photos__nav--overlay"
+                  className="home-showcase-video__nav"
                   onClick={goNext}
                   aria-label="Next offering"
                 >
                   <CarouselChevron direction="right" />
                 </button>
-              </>
-            ) : null}
-          </div>
+              </div>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

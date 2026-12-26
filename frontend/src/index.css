@@ -610,6 +610,12 @@
   }
 
   @media (min-width: 768px) {
+    .experiences-slider__nav-wrap--copy {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
     .experiences-slider__inner {
       grid-template-columns: minmax(0, 34%) minmax(0, 66%);
       grid-template-rows: auto auto;
@@ -643,25 +649,33 @@
   }
 
   @media (max-width: 767px) {
+    .experiences-slider {
+      --experiences-slider-bg: #fff;
+      background-color: #fff;
+    }
+
     .experiences-slider__cards-col {
       order: 1;
     }
 
     .experiences-slider__copy {
       order: 2;
-      @apply mx-auto w-full max-w-none items-center self-stretch px-0 py-0 text-center;
+      @apply w-full max-w-none items-start self-stretch px-0 py-0 text-left;
       max-width: none;
       background-color: transparent;
       color: var(--experiences-slider-body);
     }
 
-    .experiences-slider__nav-wrap {
-      order: 3;
-      @apply mt-2 justify-center pt-0;
+    .experiences-slider__nav-wrap--stage {
+      display: none;
+    }
+
+    .experiences-slider__nav-wrap--copy {
+      @apply mt-3 flex justify-start pt-0;
     }
 
     .experiences-slider__copy-frame {
-      @apply mx-auto w-full max-w-none;
+      @apply w-full max-w-none;
       min-height: 0;
       max-width: none;
     }
@@ -669,7 +683,7 @@
     .experiences-slider__nav-btn {
       border-color: var(--experiences-slider-accent);
       color: var(--experiences-slider-accent);
-      --tw-ring-offset-color: var(--home-photos-bg, var(--hero-brand-moment-bg));
+      --tw-ring-offset-color: var(--experiences-slider-bg);
     }
 
     .experiences-slider__nav-btn:hover:not(:disabled) {
@@ -688,7 +702,7 @@
 
   @media (max-width: 767px) {
     .experiences-slider__section-title--mobile {
-      @apply mx-auto mb-4 block w-full max-w-none text-center text-3xl text-forest-900;
+      @apply mb-4 block w-full max-w-none text-left text-3xl text-forest-900;
     }
   }
 
@@ -744,7 +758,7 @@
     }
 
     .experiences-slider__slide-title {
-      @apply min-h-0;
+      @apply min-h-0 font-bold;
       color: var(--site-cta-burgundy);
     }
 
@@ -754,17 +768,18 @@
     }
 
     .experiences-slider__details {
-      @apply mt-5 self-center;
-      --tw-ring-offset-color: var(--hero-brand-moment-bg);
-      background-color: var(--site-cta-burgundy);
-      border-color: color-mix(in srgb, var(--hero-brand-moment-bg) 45%, transparent);
-      color: var(--hero-brand-moment-bg);
-      text-decoration-color: var(--hero-brand-moment-bg);
+      @apply mt-5 self-start no-underline;
+      --tw-ring-offset-color: var(--experiences-slider-bg);
+      background-color: #fff;
+      border-color: var(--site-cta-burgundy);
+      color: var(--site-cta-burgundy);
+      text-decoration: none;
     }
 
     .experiences-slider__details:hover {
-      border-color: var(--hero-brand-moment-bg);
-      color: #fff8e0;
+      border-color: var(--site-cta-burgundy);
+      background-color: rgb(82 16 11 / 6%);
+      color: #52100b;
     }
   }
 
@@ -889,6 +904,8 @@
 
   .home-photos {
     --home-photos-bg: var(--hero-brand-moment-bg);
+    --experiences-slider-accent: #52100b;
+    --experiences-slider-bg: var(--home-photos-bg);
     --home-photos-tile-width: 300px;
     @apply w-full border-t-0 py-10 sm:py-12 md:py-14;
     background-color: var(--home-photos-bg);
@@ -937,9 +954,17 @@
       --home-photos-tile-width: min(68vw, 240px);
     }
 
+    .home-photos__carousel-wrap {
+      @apply overflow-x-clip;
+    }
+
+    .home-photos__carousel-stage {
+      @apply max-w-none px-0;
+    }
+
     .home-photos__strip {
       min-height: 28rem;
-      @apply gap-2.5;
+      @apply justify-start gap-2.5;
     }
   }
 
@@ -1374,7 +1399,7 @@
   }
 
   .home-showcase-video__carousel-wrap {
-    @apply relative min-h-0 w-full min-w-0 self-stretch py-8 sm:py-10 md:py-0;
+    @apply relative flex min-h-0 w-full min-w-0 flex-col self-stretch py-8 sm:py-10 md:py-0;
     background-color: var(--home-showcase-copy-bg);
   }
 
@@ -1452,22 +1477,25 @@
     @apply mt-2 line-clamp-3 font-sans text-sm font-normal leading-relaxed text-white sm:text-base;
   }
 
-  .home-showcase-video__nav--prev {
-    @apply left-2 sm:left-3;
+  .home-showcase-video__nav-wrap {
+    @apply flex justify-center pt-6 sm:pt-8 md:pt-10;
   }
 
-  .home-showcase-video__nav--next {
-    @apply right-2 sm:right-3;
+  .home-showcase-video__nav-pair {
+    @apply flex h-10 w-[6.25rem] items-center justify-between gap-5;
   }
 
-  @media (min-width: 768px) {
-    .home-showcase-video__nav--prev {
-      @apply left-4;
-    }
+  .home-showcase-video__nav {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--site-cta-burgundy)] bg-transparent p-0 text-[var(--site-cta-burgundy)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: var(--home-showcase-copy-bg);
+  }
 
-    .home-showcase-video__nav--next {
-      @apply right-[max(1rem,calc((100vw-80rem)/2+0.5rem))];
-    }
+  .home-showcase-video__nav:hover {
+    background-color: rgb(82 16 11 / 8%);
+  }
+
+  .home-showcase-video__nav-icon {
+    @apply h-4 w-4;
   }
 
   a.farm-experiences-carousel__cta:hover,
@@ -1655,10 +1683,51 @@
     @apply absolute inset-0 h-full w-full object-cover object-center;
   }
 
+  .cottages-showcase-carousel__caption {
+    @apply absolute inset-x-0 bottom-0 z-[2] flex min-h-[7.25rem] items-end px-5 pb-7 pt-14 text-center sm:min-h-[8.25rem] sm:px-6 sm:pb-8 sm:pt-16 sm:text-left;
+    background: linear-gradient(
+      180deg,
+      rgb(247 244 213 / 0%) 0%,
+      rgb(247 244 213 / 45%) 35%,
+      rgb(247 244 213 / 72%) 62%,
+      var(--hero-brand-moment-bg) 100%
+    );
+  }
+
+  .cottages-showcase-carousel__title {
+    @apply line-clamp-2 text-2xl font-bold leading-snug text-white transition-opacity sm:text-3xl;
+  }
+
+  .cottages-showcase-carousel__media:hover .cottages-showcase-carousel__title,
+  .cottages-showcase-carousel__media:focus-visible .cottages-showcase-carousel__title {
+    opacity: 0.92;
+  }
+
+  .cottages-showcase-carousel__layout {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .cottages-showcase-carousel__nav-wrap {
+    @apply flex justify-center pt-6 sm:pt-8 md:pt-10;
+  }
+
+  .cottages-showcase-carousel__nav-pair {
+    @apply flex h-10 w-[6.25rem] items-center justify-between gap-5;
+  }
+
   .cottages-showcase-carousel__nav {
-    @apply inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
-    background-color: var(--header-book-bg);
-    color: var(--header-book-fg);
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border bg-transparent p-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    border-color: var(--cottages-showcase-accent);
+    color: var(--cottages-showcase-accent);
+    --tw-ring-offset-color: #fff;
+  }
+
+  .cottages-showcase-carousel__nav:hover {
+    background-color: rgb(82 16 11 / 8%);
+  }
+
+  .cottages-showcase-carousel__nav-icon {
+    @apply h-4 w-4;
   }
 
   .time-for-the-soul-section {

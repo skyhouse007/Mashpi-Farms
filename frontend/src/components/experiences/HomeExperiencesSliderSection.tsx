@@ -270,6 +270,18 @@ export function HomeExperiencesSliderSection() {
               </motion.div>
             </AnimatePresence>
           </div>
+
+          {count > 1 ? (
+            <div className="experiences-slider__nav-wrap experiences-slider__nav-wrap--copy">
+              <ExperienceSliderNav
+                onPrev={goPrev}
+                onNext={goNext}
+                disabled={phase !== 'idle'}
+                currentIndex={copyIndex}
+                total={count}
+              />
+            </div>
+          ) : null}
         </div>
 
         <div
@@ -329,7 +341,7 @@ export function HomeExperiencesSliderSection() {
         </div>
 
         {count > 1 ? (
-          <div className="experiences-slider__nav-wrap">
+          <div className="experiences-slider__nav-wrap experiences-slider__nav-wrap--stage">
             <ExperienceSliderNav
               onPrev={goPrev}
               onNext={goNext}
