@@ -948,6 +948,7 @@
   @media (max-width: 767px) {
     .home-photos {
       --home-photos-tile-width: min(68vw, 240px);
+      --home-photos-tile-height: 22.1875rem;
     }
 
     .home-photos__carousel-wrap {
@@ -959,8 +960,12 @@
     }
 
     .home-photos__strip {
-      min-height: 28rem;
-      @apply justify-start gap-2.5;
+      min-height: 0;
+      @apply items-stretch justify-start gap-2.5;
+    }
+
+    .home-photos__tile {
+      height: var(--home-photos-tile-height) !important;
     }
   }
 
@@ -1458,9 +1463,10 @@
     @apply absolute inset-x-0 bottom-0 z-[2] px-5 py-6 text-left sm:px-6 sm:py-7;
     background: linear-gradient(
       180deg,
-      rgb(0 0 0 / 0%) 0%,
-      rgb(0 0 0 / 35%) 42%,
-      rgb(0 0 0 / 78%) 100%
+      rgb(247 244 213 / 0%) 0%,
+      rgb(247 244 213 / 45%) 35%,
+      rgb(247 244 213 / 72%) 62%,
+      var(--hero-brand-moment-bg) 100%
     );
     color: #fff;
   }
@@ -1555,13 +1561,13 @@
   }
 
   .how-to-reach-section__route-logo {
-    filter: brightness(0) invert(1);
+    @apply pointer-events-none;
   }
 
   .how-to-reach-section__route-destination-name {
     font-family: Lato, ui-sans-serif, system-ui, sans-serif;
-    font-size: 14px;
-    font-weight: 400;
+    font-size: 18px;
+    font-weight: 600;
     fill: #fff;
   }
 
@@ -1571,28 +1577,33 @@
   }
 
   .how-to-reach-section__route-label--major {
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 700;
     fill: #fff;
   }
 
   .how-to-reach-section__route-label--minor {
-    font-size: 14px;
+    font-size: 17px;
     fill: var(--how-to-reach-label-muted);
   }
 
   .how-to-reach-section__maps-cta {
-    @apply absolute left-1/2 flex w-[min(14.375rem,72vw)] -translate-x-1/2 items-center justify-center border border-white px-4 py-3 text-center font-sans text-[0.9375rem] tracking-wide text-white no-underline transition-colors;
-    top: 89%;
+    @apply absolute left-1/2 flex w-[min(12rem,62vw)] -translate-x-1/2 items-center justify-center border px-3 py-2 text-center font-sans text-xs font-semibold tracking-wide no-underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 sm:text-[0.8125rem];
+    top: 92%;
     letter-spacing: 0.5px;
     box-sizing: border-box;
-    min-height: 3.5rem;
+    min-height: 2.75rem;
+    --tw-ring-offset-color: var(--how-to-reach-bg);
+    background-color: var(--site-cta-burgundy);
+    border-color: color-mix(in srgb, var(--hero-brand-moment-bg) 45%, transparent);
+    color: var(--hero-brand-moment-bg);
   }
 
   .how-to-reach-section__maps-cta:hover,
   .how-to-reach-section__maps-cta:focus-visible {
-    color: #e8d9a8;
-    border-color: #e8d9a8;
+    background-color: #52100b;
+    border-color: var(--hero-brand-moment-bg);
+    color: #fff8e0;
   }
 
   .how-to-reach-section__info-col {
@@ -1643,6 +1654,48 @@
     @apply shrink-0 text-right font-sans text-sm;
     color: var(--how-to-reach-label-muted);
     width: 5.75rem;
+  }
+
+  @media (max-width: 1023px) {
+    .how-to-reach-section {
+      --how-to-reach-bg: #fff;
+      --how-to-reach-label-muted: #5c5c5c;
+      --how-to-reach-row-label: #222222;
+      --how-to-reach-line: #e5e2dc;
+      background-color: #fff;
+      color: #222222;
+    }
+
+    .how-to-reach-section__heading,
+    .how-to-reach-section__heading-sub {
+      @apply text-forest-950;
+    }
+
+    .how-to-reach-section__row-place {
+      @apply text-forest-900;
+    }
+
+    .how-to-reach-section__row-icon {
+      @apply text-forest-800;
+    }
+
+    .how-to-reach-section__maps-cta {
+      --tw-ring-offset-color: #fff;
+    }
+
+    .how-to-reach-section__route-destination-name {
+      font-size: 20px;
+      fill: #222222;
+    }
+
+    .how-to-reach-section__route-label--major {
+      font-size: 22px;
+      fill: #222222;
+    }
+
+    .how-to-reach-section__route-label--minor {
+      font-size: 18px;
+    }
   }
 
   .cottages-showcase-section {
@@ -4932,8 +4985,21 @@
   }
 
   @media (max-width: 1023px) {
+    .home-showcase-video__copy {
+      background-color: var(--hero-brand-moment-bg);
+    }
+
+    .home-showcase-video__explore-all {
+      --tw-ring-offset-color: var(--hero-brand-moment-bg);
+    }
+
     .home-showcase-video__carousel-wrap {
       @apply overflow-x-clip px-4 sm:px-6;
+      background-color: #fff;
+    }
+
+    .home-showcase-video__carousel-wrap .home-showcase-video__nav {
+      --tw-ring-offset-color: #fff;
     }
 
     .cottages-showcase-section .max-w-7xl {

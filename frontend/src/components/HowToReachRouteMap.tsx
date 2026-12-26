@@ -37,21 +37,13 @@ export function HowToReachRouteMap() {
       <circle cx={551} cy={485} r={14} className="how-to-reach-section__route-node-halo how-to-reach-section__route-node-halo--lg" />
       <circle cx={551} cy={485} r={8} className="how-to-reach-section__route-node-core how-to-reach-section__route-node-core--lg" />
 
-      <defs>
-        <clipPath id="how-to-reach-mashpi-logo-clip">
-          <circle cx={230} cy={67} r={29} />
-        </clipPath>
-      </defs>
-      <circle cx={230} cy={67} r={46} className="how-to-reach-section__route-dest-outer" />
-      <circle cx={230} cy={67} r={31} className="how-to-reach-section__route-dest-inner" />
       <image
         href={MASHPI_LOGO_SRC}
-        x={188}
-        y={25}
-        width={84}
-        height={84}
+        x={192}
+        y={8}
+        width={76}
+        height={108}
         preserveAspectRatio="xMidYMid meet"
-        clipPath="url(#how-to-reach-mashpi-logo-clip)"
         className="how-to-reach-section__route-logo"
       />
 
