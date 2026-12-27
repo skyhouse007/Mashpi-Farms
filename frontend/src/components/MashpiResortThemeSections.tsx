@@ -80,7 +80,10 @@ export function MashpiResortThemeSections({ includePool = false }: Props) {
         </div>
       </section>
 
-      <section className="section-pad border-t border-sand-200 bg-white" aria-labelledby="bonfire-heading">
+      <section
+        className="section-pad border-t mashpi-theme-section--bonfire"
+        aria-labelledby="bonfire-heading"
+      >
         <div className="mx-auto max-w-7xl">
           <p className="mb-2 text-xs uppercase tracking-[0.35em] text-gold-500">Bonfire</p>
           <h2 id="bonfire-heading" className="section-heading mb-8 sm:mb-10">
@@ -110,7 +113,10 @@ export function MashpiResortThemeSections({ includePool = false }: Props) {
         </div>
       </section>
 
-      <section className="section-pad border-t border-sand-200 bg-white" aria-labelledby="garden-sanctuary-heading">
+      <section
+        className="section-pad border-t border-sand-200 mashpi-theme-section--cream"
+        aria-labelledby="garden-sanctuary-heading"
+      >
         <div className="mx-auto max-w-7xl">
           <p className="mb-2 text-xs uppercase tracking-[0.35em] text-gold-500">Gardens &amp; sanctuary</p>
           <h2 id="garden-sanctuary-heading" className="section-heading mb-8 sm:mb-10">

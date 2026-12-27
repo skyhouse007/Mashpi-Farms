@@ -877,6 +877,43 @@
     --tw-ring-offset-color: theme(colors.sand.50);
   }
 
+  .mashpi-theme-section--bonfire {
+    background-color: #52100b;
+    border-color: rgb(255 255 255 / 0.14);
+    color: #f5f7f0;
+  }
+
+  .mashpi-theme-section--bonfire .section-heading {
+    @apply text-[#f5f7f0];
+  }
+
+  .mashpi-theme-section--bonfire .experiences-slider--theme-embed {
+    --experiences-slider-bg: #52100b;
+    --experiences-slider-accent: theme(colors.gold.400);
+    --experiences-slider-body: rgb(245 247 240 / 0.9);
+    color: var(--experiences-slider-body);
+  }
+
+  .mashpi-theme-section--bonfire .experiences-slider__slide-title {
+    color: theme(colors.gold.400);
+  }
+
+  .mashpi-theme-section--bonfire .experiences-slider__nav-btn:hover:not(:disabled) {
+    background-color: rgb(255 255 255 / 10%);
+  }
+
+  .mashpi-theme-section--bonfire .experiences-slider--theme-embed:focus-visible {
+    --tw-ring-offset-color: #52100b;
+  }
+
+  .mashpi-theme-section--cream {
+    background-color: var(--hero-brand-moment-bg);
+  }
+
+  .mashpi-theme-section--cream .experiences-slider--theme-embed:focus-visible {
+    --tw-ring-offset-color: var(--hero-brand-moment-bg);
+  }
+
   @media (max-width: 1023px) {
     .experiences-slider__section-title {
       @apply mb-5 text-3xl;

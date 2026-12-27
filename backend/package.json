@@ -12,6 +12,7 @@
     "sync-nearby": "node src/syncNearbyPlaces.js",
     "upload-site-media": "node scripts/upload-site-assets-to-imagekit.mjs",
     "upload-cottage-hero-videos": "node scripts/upload-cottage-hero-videos.mjs",
+    "upload-home-hero-video": "node scripts/upload-home-hero-video.mjs",
     "compress-site-videos": "node scripts/compress-site-videos.mjs"
   },
   "dependencies": {
