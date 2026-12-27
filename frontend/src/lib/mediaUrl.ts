@@ -52,10 +52,15 @@ export function imageKitFullSizeMp4Fallback(webMp4Url: string): string {
   return imageKitPlaybackVideoUrl(`${stem}.mp4`) || imageKitPlaybackVideoUrl(`${stem}.MP4`);
 }
 
-/** Production builds omit gitignored `/videos/*.mp4`; ImageKit is required on the live site. */
+/**
+ * Production builds omit gitignored `/videos/*.mp4`; ImageKit is required on the live site.
+ * Local dev serves from `public/` unless `VITE_FORCE_IMAGEKIT_IN_DEV=true` (avoids 404s when
+ * graded stills are not uploaded to ImageKit yet).
+ */
 export function preferImageKitForSiteMedia(): boolean {
   const endpoint = (import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT as string | undefined)?.trim();
   if (!endpoint) return false;
+  if (import.meta.env.DEV && import.meta.env.VITE_FORCE_IMAGEKIT_IN_DEV !== 'true') return false;
   if (import.meta.env.VITE_USE_IMAGEKIT_CDN === 'true') return true;
   return import.meta.env.PROD;
 }
@@ -81,7 +86,15 @@ export function mediaUrl(path: string | undefined | null): string {
 
 const SPOTLIGHT_IMAGE_TRANSFORM = 'tr=w-720,h-900,c-at_max';
 
-/** Smaller ImageKit variant for experience spotlight tiles (faster carousel swaps). */
+/** Small ImageKit variant for horizontal gallery thumb strips. */
+export function galleryThumbUrl(path: string | undefined | null): string {
+  const url = mediaUrl(path);
+  if (!url) return '';
+  if (!/ik\.imagekit\.io/i.test(url)) return url;
+  const base = url.split('?')[0];
+  return `${base}?tr=w-320,h-240,c-at_max,q-80`;
+}
+
 export function spotlightImageUrl(path: string | undefined | null): string {
   const url = mediaUrl(path);
   if (!url || !/ik\.imagekit\.io/i.test(url)) return url;

@@ -5,7 +5,7 @@ import type { Cottage } from '../types';
 import { COTTAGES_FALLBACK } from '../data/cottagesFallback';
 import { HeroSlideshow } from '../components/HeroSlideshow';
 import { HomeHeroFarmIntroSection } from '../components/HomeHeroFarmIntroSection';
-import { HomePhotosSection } from '../components/HomePhotosSection';
+import { MashpiResortThemeSections } from '../components/MashpiResortThemeSections';
 import { HomeExperiencesSliderSection } from '../components/experiences/HomeExperiencesSliderSection';
 import { CottagesShowcase } from '../components/CottagesShowcase';
 import { HomeShowcaseVideoSection } from '../components/HomeShowcaseVideoSection';
@@ -69,17 +69,11 @@ export function HomePage() {
 
       <HomeHeroFarmIntroSection />
 
-      <HomePhotosSection
-        galleryTitle={homeContent.galleryTitle}
-        galleryPhotos={homeContent.galleryPhotos}
-        experiencesSectionTitle={homeContent.experiencesSectionTitle}
-        showPropertyCarousel={false}
-        showResortViewer
-      />
+      <CottagesShowcase cottages={displayCottages} />
+
+      <MashpiResortThemeSections />
 
       <HomeExperiencesSliderSection slides={homeContent.experiencesSlides} />
-
-      <CottagesShowcase cottages={displayCottages} />
 
       <HomeShowcaseVideoSection
         sectionTitle={homeContent.showcaseSectionTitle}

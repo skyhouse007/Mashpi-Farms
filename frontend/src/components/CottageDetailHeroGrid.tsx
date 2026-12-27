@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Cottage } from '../types';
 import { cottageDisplayName, cottageGalleryPaths, resolveCottageHeroVideo } from '../data/cottagesFallback';
-import { CottageDetailHeroVideoOverlay } from './CottageDetailHeroVideoOverlay';
 import { ImageLightbox } from './ImageLightbox';
 import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 import { SiteImage } from './SiteMedia';
@@ -106,7 +105,7 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
   return (
     <section
       className="cottage-detail-hero-grid section-pad"
-      aria-label={`Photos and video of ${displayName}`}
+      aria-label={`Photos and video of ${cottage.name}`}
     >
       <div
         id="photos"
@@ -122,7 +121,6 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
             maxWidth={1920}
             quality={48}
           />
-          <CottageDetailHeroVideoOverlay title={displayName} headingId="cottage-detail-hero-title" />
         </div>
 
         {hasMosaic ? (

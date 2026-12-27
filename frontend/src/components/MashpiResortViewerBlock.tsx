@@ -1,8 +1,45 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MashpiViewerPhoto } from '../data/mashpiResortViewerPhotos';
-import { mashpiThumbDimensions } from '../data/mashpiResortGallery';
+import { viewerPhotoIdentityKey } from '../data/mashpiResortViewerPhotos';
+import { galleryThumbUrl, mediaSources } from '../lib/mediaUrl';
 import { ImageLightbox } from './ImageLightbox';
 import { SiteImage } from './SiteMedia';
+
+function ViewerThumbImage({
+  src,
+  className,
+  width,
+  height,
+}: {
+  src: string;
+  className?: string;
+  width: number;
+  height: number;
+}) {
+  const { fallback } = mediaSources(src);
+  const thumbPrimary = galleryThumbUrl(src);
+  const thumbFallback = galleryThumbUrl(fallback) || fallback;
+  const [current, setCurrent] = useState(thumbPrimary || thumbFallback);
+
+  useEffect(() => {
+    setCurrent(thumbPrimary || thumbFallback);
+  }, [src, thumbPrimary, thumbFallback]);
+
+  return (
+    <img
+      src={current}
+      alt=""
+      width={width}
+      height={height}
+      className={className}
+      loading="eager"
+      decoding="async"
+      onError={() => {
+        if (thumbFallback && current !== thumbFallback) setCurrent(thumbFallback);
+      }}
+    />
+  );
+}
 
 function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -80,7 +117,7 @@ export function MashpiResortViewerBlock({
       <section className={heroClassName} aria-label={viewerLabel}>
         {photos.map((photo, index) => (
           <SiteImage
-            key={photo.src}
+            key={`${viewerPhotoIdentityKey(photo.src)}-${index}`}
             src={photo.src}
             alt={index === activeIndex ? photo.alt : ''}
             aria-hidden={index !== activeIndex}
@@ -121,30 +158,17 @@ export function MashpiResortViewerBlock({
 
           <ul
             ref={stripRef}
-            className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="mashpi-viewer-thumb-strip flex min-w-0 flex-1 justify-start gap-2 overflow-x-auto pb-1 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             role="list"
           >
             {photos.map((photo, index) => {
               const selected = index === activeIndex;
-              const stripSrc = photo.thumbSrc ?? photo.src;
-              const thumbSize =
-                photo.width && photo.height
-                  ? mashpiThumbDimensions({
-                      src: photo.src,
-                      thumbSrc: stripSrc,
-                      alt: photo.alt,
-                      category: 'gallery',
-                      width: photo.width,
-                      height: photo.height,
-                      aspectRatio: photo.width / photo.height,
-                    })
-                  : { width: 112, height: 80 };
               return (
-                <li key={`${photo.src}-${index}`} className="shrink-0 snap-start">
+                <li key={`${viewerPhotoIdentityKey(photo.src)}-${index}`} className="shrink-0 snap-start">
                   <button
                     type="button"
                     onClick={() => setActiveIndex(index)}
-                    className={`block overflow-hidden border-2 transition ${
+                    className={`mashpi-viewer-thumb-btn block overflow-hidden border-2 bg-sand-100 transition ${
                       selected
                         ? 'border-gold-400 ring-2 ring-gold-400/40'
                         : 'border-sand-200/30 hover:border-sand-200/60'
@@ -152,14 +176,11 @@ export function MashpiResortViewerBlock({
                     aria-label={photo.alt}
                     aria-current={selected ? 'true' : undefined}
                   >
-                    <SiteImage
-                      src={stripSrc}
-                      alt=""
-                      width={thumbSize.width}
-                      height={thumbSize.height}
+                    <ViewerThumbImage
+                      src={photo.thumbSrc ?? photo.src}
+                      width={144}
+                      height={108}
                       className="h-20 w-28 object-cover sm:h-24 sm:w-36"
-                      loading={index < 5 ? 'eager' : 'lazy'}
-                      decoding="async"
                     />
                   </button>
                 </li>

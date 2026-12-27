@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Cottage } from '../types';
-import { cottageDisplayName, resolveCottageHeroVideo } from '../data/cottagesFallback';
+import { cottageDisplayName, normalizeCottage, resolveCottageHeroVideo } from '../data/cottagesFallback';
 import { prefetchVideoPaths } from '../lib/videoPrefetch';
 import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 
@@ -55,10 +55,11 @@ function useVisibleCottageSlides() {
 }
 
 export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
+  const showcaseCottages = useMemo(() => cottages.map((c) => normalizeCottage(c)), [cottages]);
   const [index, setIndex] = useState(0);
   const [autoKey, setAutoKey] = useState(0);
   const visible = useVisibleCottageSlides();
-  const count = cottages.length;
+  const count = showcaseCottages.length;
   const maxIndex = Math.max(0, count - visible);
 
   useEffect(() => {
@@ -89,18 +90,18 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
 
   useEffect(() => {
     prefetchVideoPaths(
-      cottages.map((c) => resolveCottageHeroVideo(c)),
+      showcaseCottages.map((c) => resolveCottageHeroVideo(c)),
       COTTAGE_PREFETCH_OPTS,
     );
-  }, [cottages]);
+  }, [showcaseCottages]);
 
   useEffect(() => {
     const paths: string[] = [];
-    for (let i = index; i <= index + visible && i < cottages.length; i++) {
-      paths.push(resolveCottageHeroVideo(cottages[i]!));
+    for (let i = index; i <= index + visible && i < showcaseCottages.length; i++) {
+      paths.push(resolveCottageHeroVideo(showcaseCottages[i]!));
     }
     prefetchVideoPaths(paths, COTTAGE_PREFETCH_OPTS);
-  }, [index, visible, cottages]);
+  }, [index, visible, showcaseCottages]);
 
   const stepPercent = 100 / visible;
   const showNav = maxIndex > 0;
@@ -131,7 +132,7 @@ export function CottagesShowcase({ cottages }: { cottages: Cottage[] }) {
               style={{ transform: `translateX(-${index * stepPercent}%)` }}
               aria-live="polite"
             >
-              {cottages.map((cottage, slideIndex) => {
+              {showcaseCottages.map((cottage, slideIndex) => {
                 const heroVideo = resolveCottageHeroVideo(cottage);
                 const inWindow =
                   slideIndex >= index && slideIndex < index + visible;

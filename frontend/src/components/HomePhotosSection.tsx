@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { HOME_PAGE_FALLBACK } from '../data/homePageFallback';
 import { resolveHomeGalleryPhotos } from '../data/homePhotos';
-import { MASHPI_HOME_VIEWER_PHOTOS } from '../data/mashpiResortViewerPhotos';
+import { buildHomePropertyViewerPhotos } from '../data/mashpiResortViewerPhotos';
 import type { HomeGalleryPhoto } from '../types/homePage';
 import { useInView } from '../hooks/useInView';
 import { MashpiResortViewerBlock } from './MashpiResortViewerBlock';
@@ -53,6 +53,10 @@ export function HomePhotosSection({
   showResortViewer = false,
 }: Props) {
   const photos = resolveHomeGalleryPhotos(galleryPhotos);
+  const viewerPhotos = useMemo(
+    () => buildHomePropertyViewerPhotos(galleryPhotos),
+    [galleryPhotos],
+  );
   const stripRef = useRef<HTMLDivElement>(null);
   const { ref: sectionRef, inView } = useInView<HTMLElement>({ threshold: 0.15, once: false });
   const showNav = showPropertyCarousel && photos.length > 1;
@@ -179,9 +183,9 @@ export function HomePhotosSection({
         </>
       ) : null}
 
-      {showResortViewer ? (
+      {showResortViewer && viewerPhotos.length > 0 ? (
         <MashpiResortViewerBlock
-          photos={MASHPI_HOME_VIEWER_PHOTOS}
+          photos={viewerPhotos}
           variant="embedded"
           viewerLabel="Resort grounds preview"
           controlsLabel="Resort grounds gallery controls"

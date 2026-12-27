@@ -1,4 +1,4 @@
-import manifest from '../../public/images/mashpi/graded-manifest.json';
+import manifest from './mashpiGradedManifest.json';
 
 const GRADED_REL = new Set(manifest.paths as string[]);
 

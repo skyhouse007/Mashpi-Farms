@@ -77,16 +77,16 @@ export function CottageDetailPage() {
         <CottageDetailHeroGrid cottage={cottage} />
         <section className="cottage-detail-shell section-pad max-w-7xl mx-auto">
           <div className="cottage-detail-layout">
+            <div className="cottage-detail-layout__span-all">
+              <CottageDescriptionBlock cottage={cottage} />
+            </div>
+
             <aside
               className="cottage-detail-layout__aside cottage-detail-layout__span-all hidden lg:block lg:self-start"
               aria-label="Booking"
             >
               <CottageDetailBookingAside />
             </aside>
-
-            <div className="cottage-detail-layout__span-all">
-              <CottageDescriptionBlock cottage={cottage} />
-            </div>
 
             <div className="cottage-detail-layout__span-all">
               <CottagePropertyAmenities cottage={cottage} />

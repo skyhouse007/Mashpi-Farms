@@ -63,6 +63,7 @@ export function normalizeCottage<T extends { slug?: string; amenities?: string[]
       ...withArea,
       heroImage: gallery[0],
       gallery,
+      heroVideo: cottageHeroVideoPath('lake-house'),
     };
   }
   if (cottage.slug === 'canopy-villa') {
@@ -71,6 +72,7 @@ export function normalizeCottage<T extends { slug?: string; amenities?: string[]
       ...withArea,
       heroImage: gallery[0],
       gallery,
+      heroVideo: cottageHeroVideoPath('canopy-villa'),
     };
   }
   if (cottage.slug === 'earth-cottage') {
@@ -79,6 +81,7 @@ export function normalizeCottage<T extends { slug?: string; amenities?: string[]
       ...withArea,
       heroImage: gallery[0],
       gallery,
+      heroVideo: cottageHeroVideoPath('earth-cottage'),
     };
   }
   return withArea;
@@ -273,9 +276,9 @@ export function cottageAmenitySlides(_cottage: { heroImage?: string; gallery?: s
 const DEFAULT_COTTAGE_HERO_VIDEO = '/videos/glass-cottage.mov';
 
 const COTTAGE_HERO_VIDEO_BY_SLUG: Record<string, string> = {
-  'earth-cottage': '/videos/cottage-01-web.mov',
-  'lake-house': '/videos/glass-cottage.mov',
-  'canopy-villa': '/videos/cottage-01-web.mov',
+  'earth-cottage': '/videos/aranya-hero.mov',
+  'lake-house': '/videos/mauna-hero.mov',
+  'canopy-villa': '/videos/tejasvi-hero.mov',
 };
 
 /** Default hero video on cottage detail + home showcase carousel. */
@@ -320,6 +323,7 @@ Wake to birdsong, enjoy farm-fresh organic meals, read, reflect, or simply sit w
 
 Mauna: where silence speaks.`,
     heroImage: MAUNA_COTTAGE_GALLERY[0],
+    heroVideo: cottageHeroVideoPath('lake-house'),
     gallery: [...MAUNA_COTTAGE_GALLERY],
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 2,
@@ -362,6 +366,7 @@ Enjoy farm-fresh organic meals, take a dip in the pool, play a board game, or si
 
 Aranya: your home in the heart of nature.`,
     heroImage: ARANYA_COTTAGE_GALLERY[0],
+    heroVideo: cottageHeroVideoPath('earth-cottage'),
     gallery: [...ARANYA_COTTAGE_GALLERY],
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 2,
@@ -404,6 +409,7 @@ Wake to birdsong, enjoy farm-fresh organic meals, take a dip in the pool, or sit
 
 Tejasvi: come rest, leave glowing.`,
     heroImage: TEJASVI_COTTAGE_GALLERY[0],
+    heroVideo: cottageHeroVideoPath('canopy-villa'),
     gallery: [...TEJASVI_COTTAGE_GALLERY],
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 4,

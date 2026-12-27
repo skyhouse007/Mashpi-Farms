@@ -1,3 +1,4 @@
+import { clearToken } from './auth';
 import { getApiBaseUrl } from './config/apiBase';
 
 function messageFromApiBody(data: Record<string, unknown>, fallback: string): string {
@@ -38,7 +39,19 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     );
   }
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-  if (!res.ok) throw new Error(messageFromApiBody(data, res.statusText || 'Request failed'));
+  if (!res.ok) {
+    const message = messageFromApiBody(data, res.statusText || 'Request failed');
+    if (res.status === 401 && path.startsWith('/admin') && typeof window !== 'undefined') {
+      clearToken();
+      const onLogin =
+        window.location.pathname === '/admin' || window.location.pathname === '/admin/';
+      if (!onLogin) {
+        const next = encodeURIComponent(`${window.location.pathname}${window.location.search}`);
+        window.location.replace(`/admin?session=expired&next=${next}`);
+      }
+    }
+    throw new Error(message);
+  }
   return data as T;
 }
 

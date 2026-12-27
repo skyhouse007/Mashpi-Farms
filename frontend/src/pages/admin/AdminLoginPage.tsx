@@ -1,10 +1,13 @@
 import { FormEvent, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../../api';
 import { setToken } from '../../auth';
 
 export function AdminLoginPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const sessionExpired = searchParams.get('session') === 'expired';
+  const nextAfterLogin = searchParams.get('next');
   const [passcode, setPasscode] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -16,7 +19,9 @@ export function AdminLoginPage() {
     try {
       const { token } = await api.adminPasscodeLogin(passcode);
       setToken(token);
-      navigate('/admin/dashboard');
+      const destination =
+        nextAfterLogin && nextAfterLogin.startsWith('/admin') ? nextAfterLogin : '/admin/dashboard';
+      navigate(destination, { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed');
     } finally {
@@ -33,6 +38,11 @@ export function AdminLoginPage() {
         >
           <h1 className="font-display text-3xl text-forest-950 mb-2">Admin</h1>
           <p className="text-sm text-forest-600 mb-6">Mashpi Farms — sign in at /admin</p>
+          {sessionExpired && (
+            <p className="text-sm text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2 mb-4" role="status">
+              Your admin session ended. Sign in again with your passcode.
+            </p>
+          )}
           <label className="block text-xs uppercase tracking-wide text-forest-600 mb-6">
             Passcode
             <input

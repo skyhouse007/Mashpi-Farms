@@ -1,29 +1,32 @@
 import type { Cottage } from '../types';
-import { cottageProseText } from '../data/cottagesFallback';
+import { cottageDisplayName, cottageProseText } from '../data/cottagesFallback';
 import { cottageMetaSpecFields } from './CottageDetailMeta';
 
 type Props = {
   cottage: Pick<
     Cottage,
-    'name' | 'description' | 'longDescription' | 'maxGuests' | 'bedrooms' | 'slug' | 'areaSqFt'
+    'name' | 'nameKannada' | 'description' | 'longDescription' | 'maxGuests' | 'bedrooms' | 'slug' | 'areaSqFt'
   >;
 };
 
 export function CottageDescriptionBlock({ cottage }: Props) {
   const text = cottageProseText(cottage.longDescription || cottage.description || '');
   const specFields = cottageMetaSpecFields(cottage);
-
-  if (!text) return null;
+  const displayName = cottageDisplayName(cottage);
 
   return (
-    <section className="cottage-description-block" aria-labelledby="cottage-description-heading">
-      <h2 id="cottage-description-heading" className="sr-only">
-        About this stay
-      </h2>
+    <section className="cottage-description-block" aria-labelledby="cottage-detail-hero-title">
       <div className="cottage-description-block__layout">
-        <div className="cottage-description-block__prose">
-          <p className="cottage-description-block__text">{text}</p>
-        </div>
+        <header className="cottage-description-block__heading cottage-detail-shell__heading">
+          <h1 id="cottage-detail-hero-title" className="cottage-detail-hero-grid__title m-0">
+            <span className="cottage-detail-hero-grid__title-name">{displayName}</span>
+          </h1>
+        </header>
+        {text ? (
+          <div className="cottage-description-block__prose">
+            <p className="cottage-description-block__text">{text}</p>
+          </div>
+        ) : null}
         <dl className="cottage-description-block__specs" aria-label="Cottage details">
           {specFields.map((field) => (
             <div key={field.label} className="cottage-description-block__spec">

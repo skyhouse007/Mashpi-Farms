@@ -11,7 +11,8 @@ import { useLegacyGuestSignedIn } from '../hooks/useGuestSignedIn';
 import { mediaUrl } from '../lib/mediaUrl';
 import { absoluteSiteUrl } from '../config/siteUrl';
 import { SiteAnnouncementBar } from '../components/SiteAnnouncementBar';
-import { SiteHeaderNav } from '../components/SiteHeaderNav';
+import { SiteHeaderNavGroup } from '../components/SiteHeaderNav';
+import { SITE_HEADER_NAV_LEFT, SITE_HEADER_NAV_RIGHT } from '../data/siteHeaderNav';
 import {
   SiteHeaderMobileMenuButton,
   SiteHeaderMobileMenuPanel,
@@ -72,52 +73,59 @@ export function SiteLayout() {
       >
         <SiteAnnouncementBar />
         <div className="site-header__bar">
-          <div className="site-header__menu-toggle z-20 flex shrink-0 items-center self-stretch pl-4 sm:pl-6 lg:hidden">
-            <SiteHeaderMobileMenuButton open={mobileMenuOpen} onOpenChange={setMobileMenuOpen} />
+          <div className="site-header__cluster site-header__cluster--start">
+            <div className="site-header__menu-toggle flex shrink-0 items-center self-stretch lg:hidden">
+              <SiteHeaderMobileMenuButton open={mobileMenuOpen} onOpenChange={setMobileMenuOpen} />
+            </div>
+
+            <div className="site-header__account hidden md:flex">
+              {clerkAuth && (
+                <Show when="signed-in">
+                  <div className="flex items-center gap-3">
+                    <Link
+                      to="/account"
+                      className="text-sm text-forest-800 hover:text-forest-950 underline-offset-2 hover:underline"
+                    >
+                      My stays
+                    </Link>
+                    <UserButton
+                      appearance={{
+                        elements: {
+                          avatarBox: 'w-9 h-9 ring-1 ring-sand-200/80',
+                        },
+                      }}
+                    />
+                  </div>
+                </Show>
+              )}
+              {!clerkAuth && legacySignedIn && (
+                <Link
+                  to="/account"
+                  className="text-sm text-forest-800 hover:text-forest-950 underline-offset-2 hover:underline"
+                >
+                  My stays
+                </Link>
+              )}
+            </div>
+
+            <nav className="site-header-nav site-header-nav--left hidden lg:flex" aria-label="Main — left">
+              <SiteHeaderNavGroup items={SITE_HEADER_NAV_LEFT} />
+            </nav>
           </div>
 
-          <div className="site-header__side site-header__side--start hidden md:flex">
-            {clerkAuth && (
-              <Show when="signed-in">
-                <div className="flex items-center gap-3">
-                  <Link to="/account" className="text-sm text-forest-800 hover:text-forest-950 underline-offset-2 hover:underline">
-                    My stays
-                  </Link>
-                  <UserButton
-                    appearance={{
-                      elements: {
-                        avatarBox: 'w-9 h-9 ring-1 ring-sand-200/80',
-                      },
-                    }}
-                  />
-                </div>
-              </Show>
-            )}
-            {!clerkAuth && legacySignedIn && (
-              <Link to="/account" className="text-sm text-forest-800 hover:text-forest-950 underline-offset-2 hover:underline">
-                My stays
-              </Link>
-            )}
-          </div>
+          <Link to="/" className="site-header__logo-link" aria-label="Mashpi Farms — home">
+            <img
+              src={mediaUrl('/mashpi-logo.png?v=3')}
+              alt="Mashpi Farms — Back to the roots"
+              className="site-logo--header-center bg-transparent"
+              decoding="async"
+            />
+          </Link>
 
-          <SiteHeaderNav
-            logo={
-              <Link
-                to="/"
-                className="site-header__logo-link"
-                aria-label="Mashpi Farms — home"
-              >
-                <img
-                  src={mediaUrl('/mashpi-logo.png?v=3')}
-                  alt="Mashpi Farms — Back to the roots"
-                  className="site-logo--header-center bg-transparent"
-                  decoding="async"
-                />
-              </Link>
-            }
-          />
-
-          <div className="site-header__side site-header__side--end">
+          <div className="site-header__cluster site-header__cluster--end">
+            <nav className="site-header-nav site-header-nav--right hidden lg:flex" aria-label="Main — right">
+              <SiteHeaderNavGroup items={SITE_HEADER_NAV_RIGHT} />
+            </nav>
             <span className="w-11 shrink-0 lg:hidden" aria-hidden />
             <Link to="/reservations" className="site-header-book hidden lg:inline-flex">
               Book now
