@@ -23,6 +23,11 @@ function isImageKitHttpUrl(pathOrUrl: string): boolean {
   return /^https?:\/\//i.test(pathOrUrl) && /ik\.imagekit\.io/i.test(pathOrUrl);
 }
 
+function appendImageKitTrOrig(url: string): string {
+  if (/[?&]tr=/i.test(url)) return url;
+  return url.includes('?') ? `${url}&tr=orig` : `${url}?tr=orig`;
+}
+
 /**
  * ImageKit video delivery for this account requires a transformation param; bare `.mp4` URLs return 403.
  * `tr=orig` serves the uploaded file bytes (verified on mashpi/site hero + videos).
@@ -30,9 +35,7 @@ function isImageKitHttpUrl(pathOrUrl: string): boolean {
 export function imageKitSiteVideoUrl(path: string | undefined | null): string {
   const url = imageKitSiteUrl(path);
   if (!/^https?:\/\//i.test(url) || !isVideoAssetPath(url)) return url;
-  if (/[?&]tr=/i.test(url)) return url;
-  const base = url.split('?')[0];
-  return `${base}?tr=orig`;
+  return appendImageKitTrOrig(url);
 }
 
 /**
@@ -177,17 +180,18 @@ export function videoMediaUrl(
   if (!/^https?:\/\//i.test(cdn)) return cdn;
 
   const tr = videoTransformQuery(options);
-  const base = cdn.split('?')[0];
+  const pathname = cdn.split('?')[0];
+  const querySuffix = cdn.includes('?') ? cdn.slice(cdn.indexOf('?')) : '';
 
-  if (isPrecompressedWebMp4(base)) {
-    return `${base}?tr=orig`;
+  if (isPrecompressedWebMp4(pathname)) {
+    return appendImageKitTrOrig(cdn);
   }
 
-  if (/\.mp4$/i.test(base)) {
-    return `${base}?${tr}`;
+  if (/\.mp4$/i.test(pathname)) {
+    return `${pathname}${querySuffix ? `${querySuffix}&` : '?'}${tr.replace(/^\?/, '')}`;
   }
-  if (/\.(mov|webm)$/i.test(base)) {
-    return `${base}/ik-video.mp4?${tr}`;
+  if (/\.(mov|webm)$/i.test(pathname)) {
+    return `${pathname}/ik-video.mp4?${tr.replace(/^\?/, '')}`;
   }
   return cdn;
 }

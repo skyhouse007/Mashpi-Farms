@@ -1,10 +1,16 @@
 import { HOME_PAGE_FALLBACK } from '../data/homePageFallback';
+import { resolveHomeHeroVideoPath } from '../data/homeHeroVideo';
 import type { HomePageContent } from '../types/homePage';
 
 export function mergeHomePageContent(api: Partial<HomePageContent> | null | undefined): HomePageContent {
-  if (!api) return HOME_PAGE_FALLBACK;
+  if (!api) {
+    return {
+      ...HOME_PAGE_FALLBACK,
+      heroVideo: resolveHomeHeroVideoPath(HOME_PAGE_FALLBACK.heroVideo),
+    };
+  }
   return {
-    heroVideo: api.heroVideo?.trim() || HOME_PAGE_FALLBACK.heroVideo,
+    heroVideo: resolveHomeHeroVideoPath(api.heroVideo?.trim() || HOME_PAGE_FALLBACK.heroVideo),
     heroVideoAriaLabel: api.heroVideoAriaLabel?.trim() || HOME_PAGE_FALLBACK.heroVideoAriaLabel,
     galleryTitle: api.galleryTitle?.trim() || HOME_PAGE_FALLBACK.galleryTitle,
     galleryPhotos: api.galleryPhotos?.length ? api.galleryPhotos : HOME_PAGE_FALLBACK.galleryPhotos,
