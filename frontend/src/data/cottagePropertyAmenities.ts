@@ -13,10 +13,7 @@ export type CottagePropertyAmenitySection = {
 export const COTTAGE_PROPERTY_AMENITY_SECTIONS: CottagePropertyAmenitySection[] = [
   {
     title: 'Scenic views',
-    items: [
-      { id: 'lake-view', label: 'Lake view' },
-      { id: 'garden-view', label: 'Garden view' },
-    ],
+    items: [{ id: 'garden-view', label: 'Garden view' }],
   },
   {
     title: 'Bathroom',
@@ -24,7 +21,6 @@ export const COTTAGE_PROPERTY_AMENITY_SECTIONS: CottagePropertyAmenitySection[] 
       { id: 'bath', label: 'Bath' },
       { id: 'cleaning-products', label: 'Cleaning products' },
       { id: 'body-soap', label: 'Body soap' },
-      { id: 'bidet', label: 'Bidet' },
       { id: 'hot-water', label: 'Hot water' },
       { id: 'shower-gel', label: 'Shower gel' },
     ],
@@ -60,7 +56,6 @@ export const COTTAGE_PROPERTY_AMENITY_SECTIONS: CottagePropertyAmenitySection[] 
   {
     title: 'Family',
     items: [
-      { id: 'high-chair', label: 'High chair' },
       { id: 'window-guards', label: 'Window guards' },
       { id: 'board-games', label: 'Board games' },
       {
@@ -134,16 +129,6 @@ export const COTTAGE_PROPERTY_AMENITY_SECTIONS: CottagePropertyAmenitySection[] 
     title: 'Location features',
     items: [
       {
-        id: 'waterfront',
-        label: 'Waterfront',
-        detail: 'Right next to a body of water',
-      },
-      {
-        id: 'lake-access',
-        label: 'Lake access',
-        detail: 'Guests can get to a lake using a path or dock',
-      },
-      {
         id: 'private-entrance',
         label: 'Private entrance',
         detail: 'Separate street or building entrance',
@@ -169,11 +154,6 @@ export const COTTAGE_PROPERTY_AMENITY_SECTIONS: CottagePropertyAmenitySection[] 
       { id: 'parking-premises', label: 'Free parking on premises' },
       { id: 'parking-street', label: 'Free on-street parking' },
       {
-        id: 'ev-charger',
-        label: 'EV charger',
-        detail: 'Guests can charge their electric vehicles on the property',
-      },
-      {
         id: 'single-level',
         label: 'Single-level home',
         detail: 'No stairs in home',
@@ -184,11 +164,6 @@ export const COTTAGE_PROPERTY_AMENITY_SECTIONS: CottagePropertyAmenitySection[] 
     title: 'Services',
     items: [
       { id: 'caretaker', label: 'Caretaker' },
-      {
-        id: 'pets',
-        label: 'Pets allowed',
-        detail: 'Assistance animals are always allowed',
-      },
       { id: 'smoking', label: 'Smoking allowed' },
       {
         id: 'long-term',
@@ -202,27 +177,6 @@ export const COTTAGE_PROPERTY_AMENITY_SECTIONS: CottagePropertyAmenitySection[] 
         detail: 'Someone is available 24 hours a day to let guests in',
       },
       { id: 'housekeeping', label: 'Housekeeping', detail: 'Not included' },
-    ],
-  },
-  {
-    title: 'Not available',
-    items: [
-      { id: 'unavailable-tv', label: 'TV', unavailable: true },
-      { id: 'unavailable-washer', label: 'Washing machine', unavailable: true },
-      { id: 'unavailable-dryer', label: 'Tumble dryer', unavailable: true },
-      {
-        id: 'unavailable-smoke',
-        label: 'Smoke alarm',
-        unavailable: true,
-        detail: 'There is no smoke alarm on the property.',
-      },
-      {
-        id: 'unavailable-co',
-        label: 'Carbon monoxide alarm',
-        unavailable: true,
-        detail: 'There is no carbon monoxide detector on the property.',
-      },
-      { id: 'unavailable-heating', label: 'Heating', unavailable: true },
     ],
   },
 ];

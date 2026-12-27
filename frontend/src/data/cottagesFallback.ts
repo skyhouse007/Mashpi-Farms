@@ -51,12 +51,18 @@ export function normalizeCottageAmenities(amenities?: string[]): (typeof COTTAGE
   return amenities.map((item) => AMENITY_LABEL_ALIASES[item] ?? (item as (typeof COTTAGE_AMENITIES)[number]));
 }
 
-export function normalizeCottage<T extends { slug?: string; amenities?: string[]; heroImage?: string; gallery?: string[] }>(
+export function normalizeCottage<
+  T extends { slug?: string; amenities?: string[]; heroImage?: string; gallery?: string[]; bedrooms?: number },
+>(
   cottage: T,
 ): T {
   const amenities = normalizeCottageAmenities(cottage.amenities);
+  const bedrooms = cottageBedrooms(cottage);
   const areaSqFt = cottageAreaSqFt(cottage);
-  const withArea = areaSqFt != null ? { ...cottage, amenities, areaSqFt } : { ...cottage, amenities };
+  const withArea =
+    areaSqFt != null
+      ? { ...cottage, amenities, bedrooms, areaSqFt }
+      : { ...cottage, amenities, bedrooms };
   if (cottage.slug === 'lake-house') {
     const gallery = [...MAUNA_COTTAGE_GALLERY];
     return {
@@ -99,6 +105,21 @@ export const COTTAGE_AREA_SQFT_BY_SLUG: Record<string, number> = {
   'earth-cottage': 1100,
   'canopy-villa': 1300,
 };
+
+/** Bedrooms / beds on cottage detail (API seed may be stale). */
+export const COTTAGE_BEDROOMS_BY_SLUG: Record<string, number> = {
+  'lake-house': 1,
+  'earth-cottage': 1,
+  'canopy-villa': 2,
+};
+
+export function cottageBedrooms(cottage: { slug?: string; bedrooms?: number }): number {
+  if (cottage.slug && COTTAGE_BEDROOMS_BY_SLUG[cottage.slug] != null) {
+    return COTTAGE_BEDROOMS_BY_SLUG[cottage.slug]!;
+  }
+  const n = cottage.bedrooms;
+  return n != null && n > 0 ? n : 1;
+}
 
 export function cottageAreaSqFt(cottage: { slug?: string; areaSqFt?: number }): number | undefined {
   if (cottage.areaSqFt != null && cottage.areaSqFt > 0) return cottage.areaSqFt;

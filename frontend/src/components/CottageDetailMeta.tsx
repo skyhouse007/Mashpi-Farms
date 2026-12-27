@@ -1,6 +1,7 @@
 import {
   COTTAGE_LOCATION_SUBTITLE,
   cottageAreaSqFt,
+  cottageBedrooms,
   formatCottageAreaSqFt,
 } from '../data/cottagesFallback';
 import type { Cottage } from '../types';
@@ -15,14 +16,15 @@ export type CottageMetaSpecField = { label: string; value: string };
 export function cottageMetaSpecFields(
   cottage: Pick<Cottage, 'maxGuests' | 'bedrooms' | 'slug' | 'areaSqFt'>,
 ): CottageMetaSpecField[] {
+  const bedrooms = cottageBedrooms(cottage);
   const fields: CottageMetaSpecField[] = [
     { label: 'Stay type', value: COTTAGE_LOCATION_SUBTITLE },
     { label: 'Guests', value: `${cottage.maxGuests} guests` },
     {
       label: 'Bedrooms',
-      value: `${cottage.bedrooms} bedroom${cottage.bedrooms > 1 ? 's' : ''}`,
+      value: `${bedrooms} bedroom${bedrooms > 1 ? 's' : ''}`,
     },
-    { label: 'Beds', value: `${cottage.bedrooms} bed${cottage.bedrooms > 1 ? 's' : ''}` },
+    { label: 'Beds', value: `${bedrooms} bed${bedrooms > 1 ? 's' : ''}` },
     { label: 'Bathrooms', value: '1 bathroom' },
   ];
   const sqFt = cottageAreaSqFt(cottage);
@@ -33,10 +35,11 @@ export function cottageMetaSpecFields(
 }
 
 export function cottageMetaStatParts(cottage: Pick<Cottage, 'maxGuests' | 'bedrooms' | 'slug' | 'areaSqFt'>) {
+  const bedrooms = cottageBedrooms(cottage);
   const parts = [
     `${cottage.maxGuests} guests`,
-    `${cottage.bedrooms} bedroom${cottage.bedrooms > 1 ? 's' : ''}`,
-    `${cottage.bedrooms} bed${cottage.bedrooms > 1 ? 's' : ''}`,
+    `${bedrooms} bedroom${bedrooms > 1 ? 's' : ''}`,
+    `${bedrooms} bed${bedrooms > 1 ? 's' : ''}`,
     '1 bathroom',
   ];
   const sqFt = cottageAreaSqFt(cottage);
