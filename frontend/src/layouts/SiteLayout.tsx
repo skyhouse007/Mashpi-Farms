@@ -74,10 +74,6 @@ export function SiteLayout() {
         <SiteAnnouncementBar />
         <div className="site-header__bar">
           <div className="site-header__cluster site-header__cluster--start">
-            <div className="site-header__menu-toggle flex shrink-0 items-center self-stretch lg:hidden">
-              <SiteHeaderMobileMenuButton open={mobileMenuOpen} onOpenChange={setMobileMenuOpen} />
-            </div>
-
             <div className="site-header__account hidden md:flex">
               {clerkAuth && (
                 <Show when="signed-in">
@@ -126,7 +122,9 @@ export function SiteLayout() {
             <nav className="site-header-nav site-header-nav--right hidden lg:flex" aria-label="Main — right">
               <SiteHeaderNavGroup items={SITE_HEADER_NAV_RIGHT} />
             </nav>
-            <span className="w-11 shrink-0 lg:hidden" aria-hidden />
+            <div className="site-header__menu-toggle flex shrink-0 items-center self-stretch lg:hidden">
+              <SiteHeaderMobileMenuButton open={mobileMenuOpen} onOpenChange={setMobileMenuOpen} />
+            </div>
             <Link to="/reservations" className="site-header-book hidden lg:inline-flex">
               Book now
             </Link>

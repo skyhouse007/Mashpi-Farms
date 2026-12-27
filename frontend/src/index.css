@@ -186,7 +186,7 @@
   }
 
   .site-header__cluster--end {
-    @apply justify-start pl-1 lg:justify-between lg:pl-3 xl:pl-5;
+    @apply justify-end gap-3 pl-1 lg:justify-between lg:pl-3 xl:pl-5;
   }
 
   .site-header__account {
@@ -222,6 +222,26 @@
     height: var(--site-header-h);
     max-height: var(--site-header-h);
     background-color: transparent;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  @media (max-width: 1023px) {
+    .site-header__bar {
+      grid-template-columns: auto 1fr auto;
+    }
+
+    .site-header__cluster--start {
+      @apply col-start-2 justify-end pr-0;
+    }
+
+    .site-header__logo-link {
+      @apply col-start-1 justify-start;
+    }
+
+    .site-header__cluster--end {
+      @apply col-start-3;
+    }
   }
 
   .site-header-mobile-menu__toggle {

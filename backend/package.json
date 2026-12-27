@@ -11,6 +11,7 @@
     "seed": "node src/seed.js",
     "sync-nearby": "node src/syncNearbyPlaces.js",
     "upload-site-media": "node scripts/upload-site-assets-to-imagekit.mjs",
+    "upload-cottage-hero-videos": "node scripts/upload-cottage-hero-videos.mjs",
     "compress-site-videos": "node scripts/compress-site-videos.mjs"
   },
   "dependencies": {

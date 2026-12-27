@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { cottageGalleryPaths } from '../data/cottagesFallback';
+import { cottageAmenityBackdropPath } from '../data/cottagesFallback';
 import {
   cottagePropertyAmenityPreviewLabels,
   cottagePropertyAmenityTotalCount,
@@ -12,7 +12,7 @@ import { SiteImage } from './SiteMedia';
 const COLLAPSED_COUNT = 10;
 
 type Props = {
-  cottage?: Pick<Cottage, 'name' | 'heroImage' | 'gallery'>;
+  cottage?: Pick<Cottage, 'slug' | 'name' | 'heroImage' | 'gallery'>;
 };
 
 export function CottagePropertyAmenities({ cottage }: Props) {
@@ -20,8 +20,7 @@ export function CottagePropertyAmenities({ cottage }: Props) {
   const totalCount = cottagePropertyAmenityTotalCount();
   const [modalOpen, setModalOpen] = useState(false);
   const visible = labels.slice(0, COLLAPSED_COUNT);
-  const gallery = cottage ? cottageGalleryPaths(cottage) : [];
-  const backdropImage = gallery[1] ?? gallery[0];
+  const backdropImage = cottage ? cottageAmenityBackdropPath(cottage) : '';
   const imageAlt = cottage?.name ? `${cottage.name} at Mashpi Farms` : 'Cottage interior';
 
   return (

@@ -251,6 +251,28 @@ export function cottageGalleryPaths(cottage: { heroImage?: string; gallery?: str
   return refineCottageGalleryForDisplay(paths);
 }
 
+/** Optional DJI frame id for amenities backdrop (full graded path resolved from gallery list). */
+const COTTAGE_AMENITY_BACKDROP_DJI: Record<string, string> = {
+  'earth-cottage': 'Photo_263776_DJI',
+  'canopy-villa': 'Photo_264432_DJI',
+};
+
+/** Full-res still behind the amenities card — matches 2nd hero thumb when possible. */
+export function cottageAmenityBackdropPath(cottage: {
+  slug?: string;
+  heroImage?: string;
+  gallery?: string[];
+}): string {
+  const paths = cottageGalleryPaths(cottage);
+  if (!paths.length) return '';
+  const marker = cottage.slug ? COTTAGE_AMENITY_BACKDROP_DJI[cottage.slug] : undefined;
+  if (marker) {
+    const match = paths.find((p) => p.includes(marker));
+    if (match) return match;
+  }
+  return paths[1] ?? paths[0] ?? '';
+}
+
 /** @deprecated Use cottageGalleryPaths — kept for imports that expected this name. */
 export const cottagePhotoUrls = cottageGalleryPaths;
 

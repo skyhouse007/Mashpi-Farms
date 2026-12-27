@@ -10,7 +10,6 @@ import { CottageDetailHeroGrid } from '../components/CottageDetailHeroGrid';
 import { CottagePropertyAmenities } from '../components/CottagePropertyAmenities';
 import { CottageThingsToKnow } from '../components/CottageThingsToKnow';
 import { CottagesShowcase } from '../components/CottagesShowcase';
-import { HomePhotosSection } from '../components/HomePhotosSection';
 import { HowToReachSection } from '../components/HowToReachSection';
 import { COTTAGES_FALLBACK, getCottageBySlug, normalizeCottage } from '../data/cottagesFallback';
 
@@ -96,7 +95,6 @@ export function CottageDetailPage() {
         <CottageThingsToKnow cottage={cottage} className="cottage-detail-layout__full" />
         </section>
 
-        <HomePhotosSection />
         <CottagesShowcase cottages={showcaseCottages.length ? showcaseCottages : COTTAGES_FALLBACK} />
         <HowToReachSection />
 
