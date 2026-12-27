@@ -37,11 +37,12 @@ export function HeroSlideshow({
     return () => window.clearInterval(id);
   }, [usePhotoSlideshow, slides.length, slideIntervalMs]);
 
+  const sectionClass = usePhotoSlideshow
+    ? 'home-hero-slideshow relative w-full max-w-full overflow-hidden bg-forest-950'
+    : 'relative w-full min-h-[100svh] h-[100svh] max-w-full overflow-hidden bg-forest-950';
+
   return (
-    <section
-      className="relative w-full min-h-[100svh] h-[100svh] max-w-full overflow-hidden bg-forest-950"
-      aria-label="Mashpi Farms estate photos"
-    >
+    <section className={sectionClass} aria-label="Mashpi Farms estate photos">
       {usePhotoSlideshow ? (
         <div className="absolute inset-0">
           {slides.map((photo, index) => (

@@ -585,6 +585,18 @@
     color: color-mix(in srgb, var(--header-book-fg) 72%, transparent);
   }
 
+  .home-hero-slideshow {
+    height: clamp(17.5rem, 56vh, 34rem);
+    min-height: clamp(17.5rem, 56vh, 34rem);
+  }
+
+  @media (min-width: 1024px) {
+    .home-hero-slideshow {
+      height: clamp(20rem, 52vh, 38rem);
+      min-height: clamp(20rem, 52vh, 38rem);
+    }
+  }
+
   .home-hero-farm-intro {
     @apply border-0 bg-white text-left;
   }
