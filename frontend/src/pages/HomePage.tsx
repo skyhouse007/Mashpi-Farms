@@ -14,6 +14,7 @@ import { TimeForTheSoulSection } from '../components/TimeForTheSoulSection';
 import { scrollToHomeSection } from '../utils/homeSections';
 import { mergeHomePageContent } from '../lib/mergeHomePageContent';
 import { HOME_PAGE_FALLBACK } from '../data/homePageFallback';
+import { MASHPI_RESORT_VIEWER_PHOTOS } from '../data/mashpiResortViewerPhotos';
 import type { HomePageContent } from '../types/homePage';
 
 function uniqueCottagesBySlug(list: Cottage[]): Cottage[] {
@@ -60,10 +61,7 @@ export function HomePage() {
 
   return (
     <>
-      <HeroSlideshow
-        videoPath={homeContent.heroVideo}
-        ariaLabel={homeContent.heroVideoAriaLabel}
-      >
+      <HeroSlideshow photos={MASHPI_RESORT_VIEWER_PHOTOS} slideIntervalMs={3000}>
         <div className="absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
       </HeroSlideshow>
 
