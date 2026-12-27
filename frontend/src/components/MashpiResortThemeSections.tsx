@@ -11,12 +11,7 @@ import { MASHPI_POOL_PRIMARY } from '../data/mashpiPoolImages';
 import { MASHPI_THEME_LIGHTBOX_PHOTOS } from '../data/mashpiResortViewerPhotos';
 import { mashpiGradedSrc } from '../data/mashpiGradedSrc';
 
-type Props = {
-  /** Resort page includes pool & villa before pond/bonfire themes. */
-  includePool?: boolean;
-};
-
-export function MashpiResortThemeSections({ includePool = false }: Props) {
+export function MashpiResortThemeSections() {
   const themeLightboxPhotos = MASHPI_THEME_LIGHTBOX_PHOTOS;
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -48,22 +43,20 @@ export function MashpiResortThemeSections({ includePool = false }: Props) {
 
   return (
     <>
-      {includePool ? (
-        <section className="section-pad bg-sand-50 border-t border-sand-200" aria-labelledby="pool-villa-heading">
-          <div className="mx-auto max-w-7xl">
-            <p className="mb-2 text-xs uppercase tracking-[0.35em] text-gold-500">Pool &amp; villa</p>
-            <h2 id="pool-villa-heading" className="section-heading mb-8 sm:mb-10">
-              Afternoons at the water
-            </h2>
-            <MashpiThemeSlider
-              slides={MASHPI_POOL_PRIMARY.map(({ src, alt, title, caption }) => ({ src, alt, title, caption }))}
-              idPrefix="pool"
-              carouselLabel="Pool and villa photo slider"
-              {...sliderProps}
-            />
-          </div>
-        </section>
-      ) : null}
+      <section className="section-pad border-t border-sand-200 bg-sand-50" aria-labelledby="pool-villa-heading">
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-2 text-xs uppercase tracking-[0.35em] text-gold-500">Pool &amp; villa</p>
+          <h2 id="pool-villa-heading" className="section-heading mb-8 sm:mb-10">
+            Afternoons at the water
+          </h2>
+          <MashpiThemeSlider
+            slides={MASHPI_POOL_PRIMARY.map(({ src, alt, title, caption }) => ({ src, alt, title, caption }))}
+            idPrefix="pool"
+            carouselLabel="Pool and villa photo slider"
+            {...sliderProps}
+          />
+        </div>
+      </section>
 
       <section className="section-pad border-t border-sand-200 bg-sand-50" aria-labelledby="duck-pond-heading">
         <div className="mx-auto max-w-7xl">

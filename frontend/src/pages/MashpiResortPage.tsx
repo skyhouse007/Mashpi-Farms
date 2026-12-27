@@ -8,7 +8,7 @@ export function MashpiResortPage() {
   return (
     <>
       <MashpiResortViewerBlock photos={viewerPhotos} variant="page-hero" />
-      <MashpiResortThemeSections includePool />
+      <MashpiResortThemeSections />
     </>
   );
 }
