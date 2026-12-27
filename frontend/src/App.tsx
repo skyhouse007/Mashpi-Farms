@@ -3,6 +3,7 @@ import { SiteLayout } from './layouts/SiteLayout';
 import { AdminLayout } from './layouts/AdminLayout';
 import { HomePage } from './pages/HomePage';
 import { FarmPage } from './pages/FarmPage';
+import { MashpiResortPage } from './pages/MashpiResortPage';
 import { NearbyGuidePage } from './pages/NearbyGuidePage';
 import { MapsNearbyPage } from './pages/MapsNearbyPage';
 import { CottagesPage } from './pages/CottagesPage';
@@ -39,6 +40,7 @@ export default function App() {
       <Route element={<SiteLayout />}>
         <Route index element={<HomePage />} />
         <Route path="farm" element={<FarmPage />} />
+        <Route path="resort" element={<MashpiResortPage />} />
         <Route path="nearby" element={<NearbyGuidePage />} />
         <Route path="maps-nearby" element={<MapsNearbyPage />} />
         <Route path="cottages" element={<CottagesPage />} />

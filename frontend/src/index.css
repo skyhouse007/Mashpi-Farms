@@ -810,6 +810,68 @@
     --tw-ring-offset-color: var(--experiences-slider-bg);
   }
 
+  .experiences-slider--theme-embed {
+    background-color: transparent;
+    font-family: inherit;
+  }
+
+  .experiences-slider--theme-embed .experiences-slider__inner {
+    @apply max-w-none px-0 pb-0 pt-0;
+  }
+
+  @media (min-width: 1024px) {
+    .experiences-slider--theme-embed .experiences-slider__stage {
+      aspect-ratio: 16 / 12;
+      min-height: clamp(24rem, 32vw, 32rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .experiences-slider--theme-embed .experiences-slider__inner {
+      grid-template-columns: minmax(0, 28%) minmax(0, 72%);
+      column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .experiences-slider--theme-embed .experiences-slider__copy-frame {
+      margin-top: clamp(10rem, 24%, 16rem);
+    }
+
+    .experiences-slider--theme-embed .experiences-slider__copy {
+      @apply pl-0 lg:pl-0 lg:pr-2;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .experiences-slider--theme-embed .experiences-slider__inner {
+      row-gap: 0.25rem;
+    }
+
+    .experiences-slider--theme-embed .experiences-slider__stage {
+      aspect-ratio: 16 / 10;
+      min-height: 0;
+    }
+
+    .experiences-slider--theme-embed .experiences-slider__copy-frame {
+      margin-top: 0;
+    }
+
+    .experiences-slider--theme-embed .experiences-slider__copy-body {
+      @apply py-0;
+    }
+
+    .experiences-slider--theme-embed .experiences-slider__slide-title {
+      @apply mb-2;
+    }
+
+    .experiences-slider--theme-embed .experiences-slider__nav-wrap--copy {
+      @apply mt-2;
+    }
+  }
+
+  .experiences-slider--theme-embed:focus-visible {
+    --tw-ring-offset-color: theme(colors.sand.50);
+  }
+
   @media (max-width: 1023px) {
     .experiences-slider__section-title {
       @apply mb-5 text-3xl;
@@ -3940,6 +4002,26 @@
   .image-lightbox__dismiss:hover {
     border-color: var(--site-cta-burgundy);
     color: #52100b;
+  }
+
+  .image-lightbox__nav {
+    @apply fixed top-1/2 z-[241] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border shadow-md transition sm:h-12 sm:w-12;
+    background-color: var(--hero-brand-moment-bg);
+    border-color: color-mix(in srgb, var(--site-cta-burgundy) 28%, #c4bea8);
+    color: var(--site-cta-burgundy);
+  }
+
+  .image-lightbox__nav:hover {
+    border-color: var(--site-cta-burgundy);
+    color: #52100b;
+  }
+
+  .image-lightbox__nav--prev {
+    @apply left-3 sm:left-6;
+  }
+
+  .image-lightbox__nav--next {
+    @apply right-3 sm:right-6;
   }
 
   .cottage-photo-tour {

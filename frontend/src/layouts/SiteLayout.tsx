@@ -30,6 +30,7 @@ export function SiteLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const isResort = location.pathname === '/resort';
   const isRequestToBook = /\/book\/?$/.test(location.pathname);
   const isCottageDetail = /^\/cottages\/[^/]+\/?$/.test(location.pathname);
 
@@ -130,7 +131,7 @@ export function SiteLayout() {
       <main
         className={[
           'site-main',
-          isHome ? 'site-main--hero-under-header' : '',
+          isHome || isResort ? 'site-main--hero-under-header' : '',
           isRequestToBook ? 'site-main--request-to-book' : '',
         ]
           .filter(Boolean)

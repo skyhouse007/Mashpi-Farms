@@ -98,6 +98,42 @@ export function cottagePhotoTourSections(
 
   if (!galleryPhotos.length) return [];
 
+  if (slug === 'earth-cottage') {
+    return [{ id: 'aerial-estate', title: 'Estate from above', photoPaths: [...galleryPhotos] }];
+  }
+
+  if (slug === 'lake-house') {
+    const interior = galleryPhotos.filter((p) => p.includes('/cottages/mauna/'));
+    const aerial = galleryPhotos.filter((p) => p.includes('/mashpi/graded/gallery/'));
+    const sections: CottagePhotoTourSection[] = [];
+    if (interior.length) {
+      sections.push({ id: 'cottage', title: 'Cottage', photoPaths: interior });
+    }
+    if (aerial.length) {
+      sections.push({ id: 'aerial-estate', title: 'Estate from above', photoPaths: aerial });
+    }
+    return sections.length ? sections : [{ id: 'gallery', title: 'Gallery', photoPaths: [...galleryPhotos] }];
+  }
+
+  if (slug === 'canopy-villa') {
+    const interior = galleryPhotos.filter((p) => p.includes('/cottages/tejasvi/'));
+    const aerial = galleryPhotos.filter((p) => p.includes('/mashpi/graded/gallery/'));
+    const grounds = galleryPhotos.filter(
+      (p) => p.includes('/mashpi/graded/') && !p.includes('/mashpi/graded/gallery/'),
+    );
+    const sections: CottagePhotoTourSection[] = [];
+    if (interior.length) {
+      sections.push({ id: 'cottage', title: 'Cottage', photoPaths: interior });
+    }
+    if (grounds.length) {
+      sections.push({ id: 'resort-grounds', title: 'Grounds & gardens', photoPaths: grounds });
+    }
+    if (aerial.length) {
+      sections.push({ id: 'aerial-estate', title: 'Estate from above', photoPaths: aerial });
+    }
+    return sections.length ? sections : [{ id: 'gallery', title: 'Gallery', photoPaths: [...galleryPhotos] }];
+  }
+
   const defs = TOUR_SECTIONS_BY_SLUG[slug];
   if (!defs?.length) {
     return [{ id: 'gallery', title: 'Gallery', photoPaths: [...galleryPhotos] }];

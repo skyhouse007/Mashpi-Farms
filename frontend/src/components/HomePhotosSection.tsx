@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { HOME_PAGE_FALLBACK } from '../data/homePageFallback';
+import { resolveHomeGalleryPhotos } from '../data/homePhotos';
+import { MASHPI_HOME_VIEWER_PHOTOS } from '../data/mashpiResortViewerPhotos';
 import type { HomeGalleryPhoto } from '../types/homePage';
 import { useInView } from '../hooks/useInView';
+import { MashpiResortViewerBlock } from './MashpiResortViewerBlock';
 import { SiteImage } from './SiteMedia';
 
 const AUTO_SLIDESHOW_MS = 3000;
@@ -27,11 +30,7 @@ function CarouselChevron({ direction }: { direction: 'left' | 'right' }) {
       strokeLinejoin="round"
       aria-hidden
     >
-      {direction === 'left' ? (
-        <path d="M14 6l-6 6 6 6" />
-      ) : (
-        <path d="M10 6l6 6-6 6" />
-      )}
+      {direction === 'left' ? <path d="M14 6l-6 6 6 6" /> : <path d="M10 6l6 6-6 6" />}
     </svg>
   );
 }
@@ -40,25 +39,30 @@ type Props = {
   galleryTitle?: string;
   galleryPhotos?: HomeGalleryPhoto[];
   experiencesSectionTitle?: string;
+  /** Tall brand stills carousel (cottage pages). Off on homepage — use resort viewer instead. */
+  showPropertyCarousel?: boolean;
+  /** Graded resort hero + thumb strip (homepage). */
+  showResortViewer?: boolean;
 };
 
 export function HomePhotosSection({
   galleryTitle = HOME_PAGE_FALLBACK.galleryTitle,
   galleryPhotos = HOME_PAGE_FALLBACK.galleryPhotos,
   experiencesSectionTitle = HOME_PAGE_FALLBACK.experiencesSectionTitle,
+  showPropertyCarousel = true,
+  showResortViewer = false,
 }: Props) {
+  const photos = resolveHomeGalleryPhotos(galleryPhotos);
   const stripRef = useRef<HTMLDivElement>(null);
   const { ref: sectionRef, inView } = useInView<HTMLElement>({ threshold: 0.15, once: false });
-  const count = galleryPhotos.length;
-  const showNav = count > 1;
+  const showNav = showPropertyCarousel && photos.length > 1;
   const autoPausedRef = useRef(false);
 
   const scrollStrip = useCallback((direction: 'left' | 'right') => {
     const el = stripRef.current;
     if (!el) return;
     const step = tileScrollStep(el);
-    const delta = direction === 'left' ? -step : step;
-    el.scrollBy({ left: delta, behavior: 'smooth' });
+    el.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
   }, []);
 
   const advanceSlideshow = useCallback(() => {
@@ -76,7 +80,7 @@ export function HomePhotosSection({
   }, []);
 
   useEffect(() => {
-    if (!showNav || !inView) return;
+    if (!showPropertyCarousel || !showNav || !inView) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const el = stripRef.current;
@@ -92,8 +96,7 @@ export function HomePhotosSection({
     el?.addEventListener('focusout', resume);
 
     const timer = window.setInterval(() => {
-      if (autoPausedRef.current) return;
-      advanceSlideshow();
+      if (!autoPausedRef.current) advanceSlideshow();
     }, AUTO_SLIDESHOW_MS);
 
     return () => {
@@ -103,7 +106,7 @@ export function HomePhotosSection({
       el?.removeEventListener('focusin', pause);
       el?.removeEventListener('focusout', resume);
     };
-  }, [advanceSlideshow, inView, showNav]);
+  }, [advanceSlideshow, inView, showNav, showPropertyCarousel]);
 
   return (
     <section
@@ -116,60 +119,73 @@ export function HomePhotosSection({
         {galleryTitle}
       </h2>
 
-      <div className="home-photos__carousel-wrap">
-        <div className="home-photos__carousel-stage">
-          <div
-            ref={stripRef}
-            className="home-photos__strip-scroll"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Property photos"
-          >
-            <ul className="home-photos__strip">
-              {galleryPhotos.map((photo, i) => (
-                  <li key={photo.src} className="home-photos__tile">
-                    <figure className="home-photos__item">
-                      <SiteImage
-                        src={photo.src}
-                        alt={photo.alt}
-                        className="home-photos__image"
-                        loading={i < 4 ? 'eager' : 'lazy'}
-                        decoding="async"
-                        {...(i === 0 ? ({ fetchpriority: 'high' } as const) : {})}
-                      />
-                    </figure>
-                  </li>
-              ))}
-            </ul>
+      {showPropertyCarousel ? (
+        <>
+          <div className="home-photos__carousel-wrap">
+            <div className="home-photos__carousel-stage">
+              <div
+                ref={stripRef}
+                className="home-photos__strip-scroll"
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Property photos"
+              >
+                <ul className="home-photos__strip">
+                  {photos.map((photo, i) => (
+                    <li key={photo.src} className="home-photos__tile">
+                      <figure className="home-photos__item">
+                        <SiteImage
+                          src={photo.src}
+                          alt={photo.alt}
+                          className="home-photos__image"
+                          loading={i < 4 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          {...(i === 0 ? ({ fetchpriority: 'high' } as const) : {})}
+                        />
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      {showNav ? (
-        <div className="home-photos__nav-wrap">
-          <div
-            className="experiences-slider__nav experiences-slider__nav--copy"
-            role="group"
-            aria-label="Gallery photos navigation"
-          >
-            <button
-              type="button"
-              className="experiences-slider__nav-btn"
-              onClick={() => scrollStrip('left')}
-              aria-label="Scroll gallery left"
-            >
-              <CarouselChevron direction="left" />
-            </button>
-            <button
-              type="button"
-              className="experiences-slider__nav-btn"
-              onClick={() => scrollStrip('right')}
-              aria-label="Scroll gallery right"
-            >
-              <CarouselChevron direction="right" />
-            </button>
-          </div>
-        </div>
+          {showNav ? (
+            <div className="home-photos__nav-wrap">
+              <div
+                className="experiences-slider__nav experiences-slider__nav--copy"
+                role="group"
+                aria-label="Gallery photos navigation"
+              >
+                <button
+                  type="button"
+                  className="experiences-slider__nav-btn"
+                  onClick={() => scrollStrip('left')}
+                  aria-label="Scroll gallery left"
+                >
+                  <CarouselChevron direction="left" />
+                </button>
+                <button
+                  type="button"
+                  className="experiences-slider__nav-btn"
+                  onClick={() => scrollStrip('right')}
+                  aria-label="Scroll gallery right"
+                >
+                  <CarouselChevron direction="right" />
+                </button>
+              </div>
+            </div>
+          ) : null}
+        </>
+      ) : null}
+
+      {showResortViewer ? (
+        <MashpiResortViewerBlock
+          photos={MASHPI_HOME_VIEWER_PHOTOS}
+          variant="embedded"
+          viewerLabel="Resort grounds preview"
+          controlsLabel="Resort grounds gallery controls"
+        />
       ) : null}
 
       <div className="home-photos__experiences-heading-wrap">

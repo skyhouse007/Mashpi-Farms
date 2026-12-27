@@ -23,6 +23,23 @@ export function SlideshowFullscreenIcon() {
   return <LightboxExpandIcon />;
 }
 
+function LightboxChevron({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg
+      className="h-5 w-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {direction === 'left' ? <path d="M14 6l-6 6 6 6" /> : <path d="M10 6l6 6-6 6" />}
+    </svg>
+  );
+}
+
 export function ImageLightbox({ open, src, alt, onClose, onPrev, onNext }: Props) {
   useEffect(() => {
     if (!open) return;
@@ -51,6 +68,32 @@ export function ImageLightbox({ open, src, alt, onClose, onPrev, onNext }: Props
       <button type="button" className="image-lightbox__dismiss" onClick={onClose} aria-label="Close">
         ×
       </button>
+      {onPrev ? (
+        <button
+          type="button"
+          className="image-lightbox__nav image-lightbox__nav--prev"
+          onClick={(e) => {
+            e.stopPropagation();
+            onPrev();
+          }}
+          aria-label="Previous image"
+        >
+          <LightboxChevron direction="left" />
+        </button>
+      ) : null}
+      {onNext ? (
+        <button
+          type="button"
+          className="image-lightbox__nav image-lightbox__nav--next"
+          onClick={(e) => {
+            e.stopPropagation();
+            onNext();
+          }}
+          aria-label="Next image"
+        >
+          <LightboxChevron direction="right" />
+        </button>
+      ) : null}
       <div className="image-lightbox__content">
         <SiteImage src={src} alt={alt ?? ''} className="image-lightbox__image" />
       </div>

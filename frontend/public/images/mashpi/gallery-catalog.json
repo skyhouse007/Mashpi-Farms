@@ -1,0 +1,2452 @@
+{
+  "generatedAt": "2026-12-26T19:10:47.450Z",
+  "items": [
+    {
+      "category": "accommodations",
+      "src": "/images/mashpi/graded/blossoms-bokeh.webp",
+      "thumbSrc": "/images/mashpi/graded/blossoms-bokeh.webp",
+      "alt": "Blossoms Bokeh at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "bonfire",
+      "src": "/images/mashpi/graded/bonfire/bonfire-hero.webp",
+      "thumbSrc": "/images/mashpi/graded/bonfire/bonfire-hero.webp",
+      "alt": "Bonfire Hero at Mashpi Farms",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "bonfire",
+      "src": "/images/mashpi/graded/bonfire/bonfire-palms-wide.webp",
+      "thumbSrc": "/images/mashpi/graded/bonfire/bonfire-palms-wide.webp",
+      "alt": "Bonfire Palms Wide at Mashpi Farms",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "bonfire",
+      "src": "/images/mashpi/graded/bonfire/bonfire-plume-mood.webp",
+      "thumbSrc": "/images/mashpi/graded/bonfire/bonfire-plume-mood.webp",
+      "alt": "Bonfire Plume Mood at Mashpi Farms",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "bonfire",
+      "src": "/images/mashpi/graded/bonfire/firepit-daytime-backup.webp",
+      "thumbSrc": "/images/mashpi/graded/bonfire/firepit-daytime-backup.webp",
+      "alt": "Firepit Daytime Backup at Mashpi Farms",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "accommodations",
+      "src": "/images/mashpi/graded/botanical-bloom.webp",
+      "thumbSrc": "/images/mashpi/graded/botanical-bloom.webp",
+      "alt": "Botanical Bloom at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "accommodations",
+      "src": "/images/mashpi/graded/botanical-detail.webp",
+      "thumbSrc": "/images/mashpi/graded/botanical-detail.webp",
+      "alt": "Botanical Detail at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "accommodations",
+      "src": "/images/mashpi/graded/cottage-facade.webp",
+      "thumbSrc": "/images/mashpi/graded/cottage-facade.webp",
+      "alt": "Cottage Facade at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gardens",
+      "src": "/images/mashpi/graded/garden/cottage-shaded-path.webp",
+      "thumbSrc": "/images/mashpi/graded/garden/cottage-shaded-path.webp",
+      "alt": "Cottage Shaded Path at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "accommodations",
+      "src": "/images/mashpi/graded/cottage-walkway.webp",
+      "thumbSrc": "/images/mashpi/graded/cottage-walkway.webp",
+      "alt": "Cottage Walkway at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "farm",
+      "src": "/images/mashpi/graded/poultry/ducks-lineup-clay.webp",
+      "thumbSrc": "/images/mashpi/graded/poultry/ducks-lineup-clay.webp",
+      "alt": "Ducks Lineup Clay at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "farm",
+      "src": "/images/mashpi/graded/poultry/ducks-palm-frame.webp",
+      "thumbSrc": "/images/mashpi/graded/poultry/ducks-palm-frame.webp",
+      "alt": "Ducks Palm Frame at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "farm",
+      "src": "/images/mashpi/graded/farm/farm-cow-portrait.webp",
+      "thumbSrc": "/images/mashpi/graded/farm/farm-cow-portrait.webp",
+      "alt": "Farm Cow Portrait at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "farm",
+      "src": "/images/mashpi/graded/farm/farm-ducks-lineup.webp",
+      "thumbSrc": "/images/mashpi/graded/farm/farm-ducks-lineup.webp",
+      "alt": "Farm Ducks Lineup at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "farm",
+      "src": "/images/mashpi/graded/farm/farm-ducks-walk.webp",
+      "thumbSrc": "/images/mashpi/graded/farm/farm-ducks-walk.webp",
+      "alt": "Farm Ducks Walk at Mashpi Farms",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "severe_blur",
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "farm",
+      "src": "/images/mashpi/graded/farm/farm-rooster-profile.webp",
+      "thumbSrc": "/images/mashpi/graded/farm/farm-rooster-profile.webp",
+      "alt": "Farm Rooster Profile at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "farm",
+      "src": "/images/mashpi/graded/farm/farm-sheep-lambs.webp",
+      "thumbSrc": "/images/mashpi/graded/farm/farm-sheep-lambs.webp",
+      "alt": "Farm Sheep Lambs at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262640_DJI_20261222121239_0031_D_JPG_5107712_0_20261222121240_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262640_DJI_20261222121239_0031_D_JPG_5107712_0_20261222121240_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262656_DJI_20261222121249_0032_D_JPG_5521408_0_20261222121248_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262656_DJI_20261222121249_0032_D_JPG_5521408_0_20261222121248_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262672_DJI_20261222121258_0033_D_JPG_4632576_0_20261222121258_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262672_DJI_20261222121258_0033_D_JPG_4632576_0_20261222121258_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262688_DJI_20261222121310_0034_D_JPG_5070848_0_20261222121310_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262688_DJI_20261222121310_0034_D_JPG_5070848_0_20261222121310_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262704_DJI_20261222121323_0035_D_JPG_5136384_0_20261222121322_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262704_DJI_20261222121323_0035_D_JPG_5136384_0_20261222121322_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262720_DJI_20261222121334_0036_D_JPG_4747264_0_20261222121334_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262720_DJI_20261222121334_0036_D_JPG_4747264_0_20261222121334_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262736_DJI_20261222121351_0037_D_JPG_5070848_0_20261222121350_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262736_DJI_20261222121351_0037_D_JPG_5070848_0_20261222121350_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262752_DJI_20261222121358_0038_D_JPG_5320704_0_20261222121358_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262752_DJI_20261222121358_0038_D_JPG_5320704_0_20261222121358_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262768_DJI_20261222121410_0039_D_JPG_5103616_0_20261222121410_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262768_DJI_20261222121410_0039_D_JPG_5103616_0_20261222121410_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262784_DJI_20261222121424_0040_D_JPG_5398528_0_20261222121424_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262784_DJI_20261222121424_0040_D_JPG_5398528_0_20261222121424_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262800_DJI_20261222121500_0041_D_JPG_4653056_0_2026122212150_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262800_DJI_20261222121500_0041_D_JPG_4653056_0_2026122212150_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262816_DJI_20261222121511_0042_D_JPG_5332992_0_20261222121510_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262816_DJI_20261222121511_0042_D_JPG_5332992_0_20261222121510_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262832_DJI_20261222121528_0043_D_JPG_4718592_0_20261222121528_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262832_DJI_20261222121528_0043_D_JPG_4718592_0_20261222121528_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262848_DJI_20261222121547_0044_D_JPG_4714496_0_20261222121546_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262848_DJI_20261222121547_0044_D_JPG_4714496_0_20261222121546_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262864_DJI_20261222121607_0045_D_JPG_5115904_0_2026122212166_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262864_DJI_20261222121607_0045_D_JPG_5115904_0_2026122212166_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262880_DJI_20261222121626_0046_D_JPG_5050368_0_20261222121626_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262880_DJI_20261222121626_0046_D_JPG_5050368_0_20261222121626_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262896_DJI_20261222121641_0047_D_JPG_4235264_0_20261222121640_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262896_DJI_20261222121641_0047_D_JPG_4235264_0_20261222121640_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262912_DJI_20261222121658_0048_D_JPG_4059136_0_20261222121658_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262912_DJI_20261222121658_0048_D_JPG_4059136_0_20261222121658_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262928_DJI_20261222121717_0049_D_JPG_5292032_0_20261222121716_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262928_DJI_20261222121717_0049_D_JPG_5292032_0_20261222121716_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262944_DJI_20261222121726_0050_D_JPG_4456448_0_20261222121726_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262944_DJI_20261222121726_0050_D_JPG_4456448_0_20261222121726_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262960_DJI_20261222121736_0051_D_JPG_5001216_0_20261222121736_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262960_DJI_20261222121736_0051_D_JPG_5001216_0_20261222121736_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262976_DJI_20261222121740_0052_D_JPG_5013504_0_20261222121740_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262976_DJI_20261222121740_0052_D_JPG_5013504_0_20261222121740_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_262992_DJI_20261222121756_0053_D_JPG_5304320_0_20261222121756_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_262992_DJI_20261222121756_0053_D_JPG_5304320_0_20261222121756_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263008_DJI_20261222121806_0054_D_JPG_5042176_0_2026122212186_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263008_DJI_20261222121806_0054_D_JPG_5042176_0_2026122212186_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263024_DJI_20261222121812_0055_D_JPG_5177344_0_20261222121812_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263024_DJI_20261222121812_0055_D_JPG_5177344_0_20261222121812_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263040_DJI_20261222121819_0056_D_JPG_4784128_0_20261222121820_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263040_DJI_20261222121819_0056_D_JPG_4784128_0_20261222121820_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263056_DJI_20261222121848_0057_D_JPG_5435392_0_20261222121848_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263056_DJI_20261222121848_0057_D_JPG_5435392_0_20261222121848_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263072_DJI_20261222121857_0058_D_JPG_5185536_0_20261222121856_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263072_DJI_20261222121857_0058_D_JPG_5185536_0_20261222121856_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263088_DJI_20261222121905_0059_D_JPG_5931008_0_2026122212196_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263088_DJI_20261222121905_0059_D_JPG_5931008_0_2026122212196_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263104_DJI_20261222121930_0060_D_JPG_5713920_0_20261222121930_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263104_DJI_20261222121930_0060_D_JPG_5713920_0_20261222121930_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263120_DJI_20261222121941_0061_D_JPG_5165056_0_20261222121940_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263120_DJI_20261222121941_0061_D_JPG_5165056_0_20261222121940_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263136_DJI_20261222121959_0062_D_JPG_4554752_0_20261222121958_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263136_DJI_20261222121959_0062_D_JPG_4554752_0_20261222121958_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263152_DJI_20261222122017_0063_D_JPG_4907008_0_20261222122016_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263152_DJI_20261222122017_0063_D_JPG_4907008_0_20261222122016_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263168_DJI_20261222122033_0064_D_JPG_5427200_0_20261222122032_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263168_DJI_20261222122033_0064_D_JPG_5427200_0_20261222122032_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263184_DJI_20261222122049_0065_D_JPG_5566464_0_20261222122048_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263184_DJI_20261222122049_0065_D_JPG_5566464_0_20261222122048_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263200_DJI_20261222122053_0066_D_JPG_5165056_0_20261222122054_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263200_DJI_20261222122053_0066_D_JPG_5165056_0_20261222122054_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263216_DJI_20261222122108_0067_D_JPG_6045696_0_2026122212218_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263216_DJI_20261222122108_0067_D_JPG_6045696_0_2026122212218_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263232_DJI_20261222122119_0068_D_JPG_6336512_0_20261222122120_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263232_DJI_20261222122119_0068_D_JPG_6336512_0_20261222122120_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263248_DJI_20261222122136_0069_D_JPG_7815168_0_20261222122136_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263248_DJI_20261222122136_0069_D_JPG_7815168_0_20261222122136_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263264_DJI_20261222122206_0070_D_JPG_6565888_0_2026122212226_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263264_DJI_20261222122206_0070_D_JPG_6565888_0_2026122212226_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263280_DJI_20261222122217_0071_D_JPG_7409664_0_20261222122216_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263280_DJI_20261222122217_0071_D_JPG_7409664_0_20261222122216_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263296_DJI_20261222122237_0072_D_JPG_8458240_0_20261222122236_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263296_DJI_20261222122237_0072_D_JPG_8458240_0_20261222122236_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263312_DJI_20261222122249_0073_D_JPG_5726208_0_20261222122248_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263312_DJI_20261222122249_0073_D_JPG_5726208_0_20261222122248_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263328_DJI_20261222122316_0074_D_JPG_5988352_0_20261222122316_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263328_DJI_20261222122316_0074_D_JPG_5988352_0_20261222122316_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263344_DJI_20261222122331_0075_D_JPG_8540160_0_20261222122330_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263344_DJI_20261222122331_0075_D_JPG_8540160_0_20261222122330_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263776_DJI_20261222124007_0102_D_JPG_7540736_0_2026122212406_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263776_DJI_20261222124007_0102_D_JPG_7540736_0_2026122212406_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263792_DJI_20261222124009_0103_D_JPG_7553024_0_2026122212408_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263792_DJI_20261222124009_0103_D_JPG_7553024_0_2026122212408_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263808_DJI_20261222124012_0104_D_JPG_7491584_0_20261222124012_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263808_DJI_20261222124012_0104_D_JPG_7491584_0_20261222124012_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263824_DJI_20261222124014_0105_D_JPG_7696384_0_20261222124014_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263824_DJI_20261222124014_0105_D_JPG_7696384_0_20261222124014_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263840_DJI_20261222124036_0106_D_JPG_7475200_0_20261222124036_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263840_DJI_20261222124036_0106_D_JPG_7475200_0_20261222124036_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263856_DJI_20261222124106_0107_D_JPG_8069120_0_2026122212416_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263856_DJI_20261222124106_0107_D_JPG_8069120_0_2026122212416_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263872_DJI_20261222124109_0108_D_JPG_7634944_0_20261222124110_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263872_DJI_20261222124109_0108_D_JPG_7634944_0_20261222124110_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263888_DJI_20261222124113_0109_D_JPG_7065600_0_20261222124112_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263888_DJI_20261222124113_0109_D_JPG_7065600_0_20261222124112_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263904_DJI_20261222124117_0110_D_JPG_6803456_0_20261222124116_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263904_DJI_20261222124117_0110_D_JPG_6803456_0_20261222124116_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_263920_DJI_20261222124121_0111_D_JPG_7389184_0_20261222124122_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_263920_DJI_20261222124121_0111_D_JPG_7389184_0_20261222124122_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264304_DJI_20261222125502_0135_D_JPG_7913472_0_2026122212552_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264304_DJI_20261222125502_0135_D_JPG_7913472_0_2026122212552_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264320_DJI_20261222125509_0136_D_JPG_5439488_0_2026122212558_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264320_DJI_20261222125509_0136_D_JPG_5439488_0_2026122212558_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264336_DJI_20261222125523_0137_D_JPG_7077888_0_20261222125524_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264336_DJI_20261222125523_0137_D_JPG_7077888_0_20261222125524_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264352_DJI_20261222125538_0138_D_JPG_7200768_0_20261222125538_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264352_DJI_20261222125538_0138_D_JPG_7200768_0_20261222125538_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264368_DJI_20261222125543_0139_D_JPG_6713344_0_20261222125542_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264368_DJI_20261222125543_0139_D_JPG_6713344_0_20261222125542_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264384_DJI_20261222125546_0140_D_JPG_6807552_0_20261222125546_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264384_DJI_20261222125546_0140_D_JPG_6807552_0_20261222125546_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264400_DJI_20261222125600_0141_D_JPG_7065600_0_2026122212560_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264400_DJI_20261222125600_0141_D_JPG_7065600_0_2026122212560_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264416_DJI_20261222125619_0142_D_JPG_8437760_0_20261222125618_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264416_DJI_20261222125619_0142_D_JPG_8437760_0_20261222125618_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264432_DJI_20261222125707_0143_D_JPG_6664192_0_2026122212576_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264432_DJI_20261222125707_0143_D_JPG_6664192_0_2026122212576_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264448_DJI_20261222125709_0144_D_JPG_6733824_0_2026122212578_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264448_DJI_20261222125709_0144_D_JPG_6733824_0_2026122212578_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264560_DJI_20261222130202_0151_D_JPG_6541312_0_202612221322_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264560_DJI_20261222130202_0151_D_JPG_6541312_0_202612221322_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264576_DJI_20261222130204_0152_D_JPG_6512640_0_202612221324_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264576_DJI_20261222130204_0152_D_JPG_6512640_0_202612221324_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264592_DJI_20261222130240_0153_D_JPG_4345856_0_2026122213240_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264592_DJI_20261222130240_0153_D_JPG_4345856_0_2026122213240_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264608_DJI_20261222130301_0154_D_JPG_5001216_0_202612221330_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264608_DJI_20261222130301_0154_D_JPG_5001216_0_202612221330_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264624_DJI_20261222130303_0155_D_JPG_4943872_0_202612221332_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264624_DJI_20261222130303_0155_D_JPG_4943872_0_202612221332_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264704_DJI_20261222130543_0160_D_JPG_5033984_0_2026122213544_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264704_DJI_20261222130543_0160_D_JPG_5033984_0_2026122213544_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264720_DJI_20261222130546_0161_D_JPG_5693440_0_2026122213546_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264720_DJI_20261222130546_0161_D_JPG_5693440_0_2026122213546_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264736_DJI_20261222130551_0162_D_JPG_6082560_0_2026122213552_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264736_DJI_20261222130551_0162_D_JPG_6082560_0_2026122213552_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264784_DJI_20261222130644_0165_D_JPG_5902336_0_2026122213644_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264784_DJI_20261222130644_0165_D_JPG_5902336_0_2026122213644_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264800_DJI_20261222130647_0166_D_JPG_5775360_0_2026122213646_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264800_DJI_20261222130647_0166_D_JPG_5775360_0_2026122213646_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264816_DJI_20261222130820_0167_D_JPG_6606848_0_2026122213820_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264816_DJI_20261222130820_0167_D_JPG_6606848_0_2026122213820_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_264832_DJI_20261222130822_0168_D_JPG_6803456_0_2026122213822_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_264832_DJI_20261222130822_0168_D_JPG_6803456_0_2026122213822_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "duplicate_of:gallery/Photo_264816_DJI_20261222130820_0167_D_JPG_6606848_0_2026122213820_photo_original.jpg"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265072_DJI_20261222131729_0183_D_JPG_6660096_0_20261222131728_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265072_DJI_20261222131729_0183_D_JPG_6660096_0_20261222131728_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265088_DJI_20261222131732_0184_D_JPG_6615040_0_20261222131732_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265088_DJI_20261222131732_0184_D_JPG_6615040_0_20261222131732_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265104_DJI_20261222131737_0185_D_JPG_6848512_0_20261222131736_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265104_DJI_20261222131737_0185_D_JPG_6848512_0_20261222131736_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265120_DJI_20261222131749_0186_D_JPG_5738496_0_20261222131748_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265120_DJI_20261222131749_0186_D_JPG_5738496_0_20261222131748_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265136_DJI_20261222131802_0187_D_JPG_7241728_0_2026122213182_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265136_DJI_20261222131802_0187_D_JPG_7241728_0_2026122213182_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265152_DJI_20261222131813_0188_D_JPG_7798784_0_20261222131814_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265152_DJI_20261222131813_0188_D_JPG_7798784_0_20261222131814_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265168_DJI_20261222131820_0189_D_JPG_6184960_0_20261222131820_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265168_DJI_20261222131820_0189_D_JPG_6184960_0_20261222131820_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265184_DJI_20261222131831_0190_D_JPG_6656000_0_20261222131830_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265184_DJI_20261222131831_0190_D_JPG_6656000_0_20261222131830_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265200_DJI_20261222131852_0191_D_JPG_5795840_0_20261222131852_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265200_DJI_20261222131852_0191_D_JPG_5795840_0_20261222131852_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265216_DJI_20261222131943_0192_D_JPG_5607424_0_20261222131942_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265216_DJI_20261222131943_0192_D_JPG_5607424_0_20261222131942_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265232_DJI_20261222131946_0193_D_JPG_6135808_0_20261222131946_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265232_DJI_20261222131946_0193_D_JPG_6135808_0_20261222131946_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265248_DJI_20261222131956_0194_D_JPG_5238784_0_20261222131956_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265248_DJI_20261222131956_0194_D_JPG_5238784_0_20261222131956_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265264_DJI_20261222132006_0195_D_JPG_8171520_0_2026122213206_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265264_DJI_20261222132006_0195_D_JPG_8171520_0_2026122213206_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265280_DJI_20261222132014_0196_D_JPG_7000064_0_20261222132014_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265280_DJI_20261222132014_0196_D_JPG_7000064_0_20261222132014_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265296_DJI_20261222132026_0197_D_JPG_6631424_0_20261222132026_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265296_DJI_20261222132026_0197_D_JPG_6631424_0_20261222132026_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265312_DJI_20261222132027_0198_D_JPG_6594560_0_20261222132028_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265312_DJI_20261222132027_0198_D_JPG_6594560_0_20261222132028_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265328_DJI_20261222132045_0199_D_JPG_6197248_0_20261222132044_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265328_DJI_20261222132045_0199_D_JPG_6197248_0_20261222132044_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265344_DJI_20261222132049_0200_D_JPG_7016448_0_20261222132048_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265344_DJI_20261222132049_0200_D_JPG_7016448_0_20261222132048_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265360_DJI_20261222132053_0201_D_JPG_6402048_0_20261222132052_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265360_DJI_20261222132053_0201_D_JPG_6402048_0_20261222132052_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265376_DJI_20261222132058_0202_D_JPG_6426624_0_20261222132058_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265376_DJI_20261222132058_0202_D_JPG_6426624_0_20261222132058_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265392_DJI_20261222132104_0203_D_JPG_4456448_0_2026122213214_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265392_DJI_20261222132104_0203_D_JPG_4456448_0_2026122213214_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 1728,
+      "height": 3072,
+      "aspectRatio": 0.563,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265408_DJI_20261222132113_0204_D_JPG_5361664_0_20261222132112_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265408_DJI_20261222132113_0204_D_JPG_5361664_0_20261222132112_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265424_DJI_20261222132123_0205_D_JPG_5165056_0_20261222132124_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265424_DJI_20261222132123_0205_D_JPG_5165056_0_20261222132124_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265440_DJI_20261222132125_0206_D_JPG_5611520_0_20261222132124_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265440_DJI_20261222132125_0206_D_JPG_5611520_0_20261222132124_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265456_DJI_20261222132137_0207_D_JPG_6348800_0_20261222132136_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265456_DJI_20261222132137_0207_D_JPG_6348800_0_20261222132136_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265472_DJI_20261222132138_0208_D_JPG_6340608_0_20261222132138_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265472_DJI_20261222132138_0208_D_JPG_6340608_0_20261222132138_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265488_DJI_20261222132321_0209_D_JPG_4849664_0_20261222132320_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265488_DJI_20261222132321_0209_D_JPG_4849664_0_20261222132320_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 1728,
+      "height": 3072,
+      "aspectRatio": 0.563,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265536_DJI_20261222132522_0212_D_JPG_5791744_0_20261222132522_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265536_DJI_20261222132522_0212_D_JPG_5791744_0_20261222132522_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265552_DJI_20261222132603_0213_D_JPG_5246976_0_2026122213264_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265552_DJI_20261222132603_0213_D_JPG_5246976_0_2026122213264_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265568_DJI_20261222132616_0214_D_JPG_5488640_0_20261222132616_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265568_DJI_20261222132616_0214_D_JPG_5488640_0_20261222132616_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265584_DJI_20261222132627_0215_D_JPG_6402048_0_20261222132628_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265584_DJI_20261222132627_0215_D_JPG_6402048_0_20261222132628_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265600_DJI_20261222132646_0216_D_JPG_6062080_0_20261222132646_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265600_DJI_20261222132646_0216_D_JPG_6062080_0_20261222132646_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265616_DJI_20261222132651_0217_D_JPG_6266880_0_20261222132652_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265616_DJI_20261222132651_0217_D_JPG_6266880_0_20261222132652_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265632_DJI_20261222132706_0218_D_JPG_6205440_0_2026122213276_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265632_DJI_20261222132706_0218_D_JPG_6205440_0_2026122213276_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265648_DJI_20261222132716_0219_D_JPG_8949760_0_20261222132716_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265648_DJI_20261222132716_0219_D_JPG_8949760_0_20261222132716_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265664_DJI_20261222132723_0220_D_JPG_6172672_0_20261222132722_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265664_DJI_20261222132723_0220_D_JPG_6172672_0_20261222132722_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265680_DJI_20261222132729_0221_D_JPG_5242880_0_20261222132728_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265680_DJI_20261222132729_0221_D_JPG_5242880_0_20261222132728_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265792_DJI_20261222133052_0228_D_JPG_7602176_0_20261222133052_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265792_DJI_20261222133052_0228_D_JPG_7602176_0_20261222133052_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265808_DJI_20261222133055_0229_D_JPG_7393280_0_20261222133054_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265808_DJI_20261222133055_0229_D_JPG_7393280_0_20261222133054_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265824_DJI_20261222133105_0230_D_JPG_7368704_0_2026122213316_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265824_DJI_20261222133105_0230_D_JPG_7368704_0_2026122213316_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265840_DJI_20261222133111_0231_D_JPG_6512640_0_20261222133110_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265840_DJI_20261222133111_0231_D_JPG_6512640_0_20261222133110_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265856_DJI_20261222133115_0232_D_JPG_6393856_0_20261222133114_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265856_DJI_20261222133115_0232_D_JPG_6393856_0_20261222133114_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265936_DJI_20261222133752_0237_D_JPG_4931584_0_20261222133752_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265936_DJI_20261222133752_0237_D_JPG_4931584_0_20261222133752_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265952_DJI_20261222133754_0238_D_JPG_5021696_0_20261222133754_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265952_DJI_20261222133754_0238_D_JPG_5021696_0_20261222133754_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_265968_DJI_20261222133758_0239_D_JPG_5210112_0_20261222133758_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_265968_DJI_20261222133758_0239_D_JPG_5210112_0_20261222133758_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_266720_DJI_20261222135415_0286_D_JPG_8589312_0_20261222135416_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_266720_DJI_20261222135415_0286_D_JPG_8589312_0_20261222135416_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_266784_DJI_20261222135432_0290_D_JPG_7831552_0_20261222135432_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_266784_DJI_20261222135432_0290_D_JPG_7831552_0_20261222135432_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_266800_DJI_20261222135439_0291_D_JPG_7467008_0_20261222135440_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_266800_DJI_20261222135439_0291_D_JPG_7467008_0_20261222135440_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_266816_DJI_20261222135442_0292_D_JPG_7540736_0_20261222135442_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_266816_DJI_20261222135442_0292_D_JPG_7540736_0_20261222135442_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_266832_DJI_20261222135453_0293_D_JPG_10162176_0_20261222135452_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_266832_DJI_20261222135453_0293_D_JPG_10162176_0_20261222135452_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_266848_DJI_20261222135505_0294_D_JPG_10256384_0_2026122213554_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_266848_DJI_20261222135505_0294_D_JPG_10256384_0_2026122213554_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_266864_DJI_20261222135506_0295_D_JPG_10342400_0_2026122213556_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_266864_DJI_20261222135506_0295_D_JPG_10342400_0_2026122213556_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "duplicate_of:gallery/Photo_266848_DJI_20261222135505_0294_D_JPG_10256384_0_2026122213554_photo_original.jpg"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_266880_DJI_20261222135517_0296_D_JPG_10637312_0_20261222135518_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_266880_DJI_20261222135517_0296_D_JPG_10637312_0_20261222135518_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_266896_DJI_20261222135544_0297_D_JPG_9977856_0_20261222135544_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_266896_DJI_20261222135544_0297_D_JPG_9977856_0_20261222135544_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267056_DJI_20261222140225_0307_D_JPG_9826304_0_2026122214224_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267056_DJI_20261222140225_0307_D_JPG_9826304_0_2026122214224_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267072_DJI_20261222140228_0308_D_JPG_9601024_0_2026122214228_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267072_DJI_20261222140228_0308_D_JPG_9601024_0_2026122214228_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267248_DJI_20261222141528_0319_D_JPG_7462912_0_20261222141528_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267248_DJI_20261222141528_0319_D_JPG_7462912_0_20261222141528_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267264_DJI_20261222141533_0320_D_JPG_6467584_0_20261222141532_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267264_DJI_20261222141533_0320_D_JPG_6467584_0_20261222141532_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267280_DJI_20261222141543_0321_D_JPG_6279168_0_20261222141544_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267280_DJI_20261222141543_0321_D_JPG_6279168_0_20261222141544_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267296_DJI_20261222141547_0322_D_JPG_6307840_0_20261222141546_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267296_DJI_20261222141547_0322_D_JPG_6307840_0_20261222141546_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267312_DJI_20261222141551_0323_D_JPG_6115328_0_20261222141550_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267312_DJI_20261222141551_0323_D_JPG_6115328_0_20261222141550_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267328_DJI_20261222141554_0324_D_JPG_5066752_0_20261222141554_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267328_DJI_20261222141554_0324_D_JPG_5066752_0_20261222141554_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267344_DJI_20261222141558_0325_D_JPG_5357568_0_20261222141558_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267344_DJI_20261222141558_0325_D_JPG_5357568_0_20261222141558_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267360_DJI_20261222141601_0326_D_JPG_5267456_0_2026122214160_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267360_DJI_20261222141601_0326_D_JPG_5267456_0_2026122214160_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267376_DJI_20261222141605_0327_D_JPG_5967872_0_2026122214164_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267376_DJI_20261222141605_0327_D_JPG_5967872_0_2026122214164_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267392_DJI_20261222141615_0328_D_JPG_6139904_0_20261222141614_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267392_DJI_20261222141615_0328_D_JPG_6139904_0_20261222141614_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267408_DJI_20261222141619_0329_D_JPG_6008832_0_20261222141618_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267408_DJI_20261222141619_0329_D_JPG_6008832_0_20261222141618_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267424_DJI_20261222141624_0330_D_JPG_6066176_0_20261222141624_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267424_DJI_20261222141624_0330_D_JPG_6066176_0_20261222141624_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267568_DJI_20261222141910_0339_D_JPG_7958528_0_20261222141910_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267568_DJI_20261222141910_0339_D_JPG_7958528_0_20261222141910_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267584_DJI_20261222141913_0340_D_JPG_7913472_0_20261222141912_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267584_DJI_20261222141913_0340_D_JPG_7913472_0_20261222141912_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267600_DJI_20261222141917_0341_D_JPG_8089600_0_20261222141916_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267600_DJI_20261222141917_0341_D_JPG_8089600_0_20261222141916_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267616_DJI_20261222142449_0342_D_JPG_4923392_0_20261222142448_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267616_DJI_20261222142449_0342_D_JPG_4923392_0_20261222142448_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 1728,
+      "height": 3072,
+      "aspectRatio": 0.563,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267632_DJI_20261222142451_0343_D_JPG_4849664_0_20261222142452_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267632_DJI_20261222142451_0343_D_JPG_4849664_0_20261222142452_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 1728,
+      "height": 3072,
+      "aspectRatio": 0.563,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267648_DJI_20261222142457_0344_D_JPG_7794688_0_20261222142456_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267648_DJI_20261222142457_0344_D_JPG_7794688_0_20261222142456_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267664_DJI_20261222142505_0345_D_JPG_8290304_0_2026122214254_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267664_DJI_20261222142505_0345_D_JPG_8290304_0_2026122214254_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267680_DJI_20261222142507_0346_D_JPG_8167424_0_2026122214258_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267680_DJI_20261222142507_0346_D_JPG_8167424_0_2026122214258_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267776_DJI_20261222142610_0352_D_JPG_8273920_0_20261222142610_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267776_DJI_20261222142610_0352_D_JPG_8273920_0_20261222142610_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267792_DJI_20261222142612_0353_D_JPG_9023488_0_20261222142612_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267792_DJI_20261222142612_0353_D_JPG_9023488_0_20261222142612_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267808_DJI_20261222142615_0354_D_JPG_8302592_0_20261222142614_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267808_DJI_20261222142615_0354_D_JPG_8302592_0_20261222142614_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267824_DJI_20261222142617_0355_D_JPG_6950912_0_20261222142616_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267824_DJI_20261222142617_0355_D_JPG_6950912_0_20261222142616_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267840_DJI_20261222142619_0356_D_JPG_8757248_0_20261222142618_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267840_DJI_20261222142619_0356_D_JPG_8757248_0_20261222142618_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_267856_DJI_20261222142620_0357_D_JPG_8929280_0_20261222142620_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_267856_DJI_20261222142620_0357_D_JPG_8929280_0_20261222142620_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268000_DJI_20261222145554_0366_D_JPG_8884224_0_20261222145554_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268000_DJI_20261222145554_0366_D_JPG_8884224_0_20261222145554_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268016_DJI_20261222145559_0367_D_JPG_9850880_0_20261222145558_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268016_DJI_20261222145559_0367_D_JPG_9850880_0_20261222145558_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268032_DJI_20261222145700_0368_D_JPG_6377472_0_2026122214570_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268032_DJI_20261222145700_0368_D_JPG_6377472_0_2026122214570_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268048_DJI_20261222145704_0369_D_JPG_7548928_0_2026122214574_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268048_DJI_20261222145704_0369_D_JPG_7548928_0_2026122214574_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268128_DJI_20261222145848_0374_D_JPG_6250496_0_20261222145848_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268128_DJI_20261222145848_0374_D_JPG_6250496_0_20261222145848_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268144_DJI_20261222145853_0375_D_JPG_7684096_0_20261222145852_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268144_DJI_20261222145853_0375_D_JPG_7684096_0_20261222145852_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268160_DJI_20261222145856_0376_D_JPG_8118272_0_20261222145856_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268160_DJI_20261222145856_0376_D_JPG_8118272_0_20261222145856_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268176_DJI_20261222145900_0377_D_JPG_8880128_0_2026122214590_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268176_DJI_20261222145900_0377_D_JPG_8880128_0_2026122214590_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268192_DJI_20261222145914_0378_D_JPG_7516160_0_20261222145914_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268192_DJI_20261222145914_0378_D_JPG_7516160_0_20261222145914_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268256_DJI_20261222150036_0382_D_JPG_6590464_0_2026122215036_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268256_DJI_20261222150036_0382_D_JPG_6590464_0_2026122215036_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268272_DJI_20261222150038_0383_D_JPG_6602752_0_2026122215038_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268272_DJI_20261222150038_0383_D_JPG_6602752_0_2026122215038_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268288_DJI_20261222150041_0384_D_JPG_7225344_0_2026122215040_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268288_DJI_20261222150041_0384_D_JPG_7225344_0_2026122215040_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268304_DJI_20261222150043_0385_D_JPG_7258112_0_2026122215044_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268304_DJI_20261222150043_0385_D_JPG_7258112_0_2026122215044_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268320_DJI_20261222150048_0386_D_JPG_5832704_0_2026122215048_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268320_DJI_20261222150048_0386_D_JPG_5832704_0_2026122215048_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268336_DJI_20261222150429_0387_D_JPG_4268032_0_2026122215430_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268336_DJI_20261222150429_0387_D_JPG_4268032_0_2026122215430_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 1728,
+      "height": 3072,
+      "aspectRatio": 0.563,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268384_DJI_20261222150530_0390_D_JPG_5308416_0_2026122215530_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268384_DJI_20261222150530_0390_D_JPG_5308416_0_2026122215530_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "gallery",
+      "src": "/images/mashpi/graded/gallery/Photo_268448_DJI_20261222160248_0394_D_JPG_5287936_0_2026122216248_photo_original.webp",
+      "thumbSrc": "/images/mashpi/graded/gallery/_thumbs/Photo_268448_DJI_20261222160248_0394_D_JPG_5287936_0_2026122216248_photo_original.webp",
+      "alt": "Aerial view of Mashpi Farms resort and estate",
+      "width": 1728,
+      "height": 3072,
+      "aspectRatio": 0.563,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gardens",
+      "src": "/images/mashpi/graded/garden/garden-bench-dappled.webp",
+      "thumbSrc": "/images/mashpi/graded/garden/garden-bench-dappled.webp",
+      "alt": "Garden Bench Dappled at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "accommodations",
+      "src": "/images/mashpi/graded/grounds-courtyard.webp",
+      "thumbSrc": "/images/mashpi/graded/grounds-courtyard.webp",
+      "alt": "Grounds Courtyard at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "grove",
+      "src": "/images/mashpi/graded/grove/grove-coconut-detail.webp",
+      "thumbSrc": "/images/mashpi/graded/grove/grove-coconut-detail.webp",
+      "alt": "Grove Coconut Detail at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "grove",
+      "src": "/images/mashpi/graded/grove/grove-golden-canopy.webp",
+      "thumbSrc": "/images/mashpi/graded/grove/grove-golden-canopy.webp",
+      "alt": "Grove Golden Canopy at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "grove",
+      "src": "/images/mashpi/graded/grove/grove-palm-path.webp",
+      "thumbSrc": "/images/mashpi/graded/grove/grove-palm-path.webp",
+      "alt": "Grove Palm Path at Mashpi Farms",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "grove",
+      "src": "/images/mashpi/graded/grove/grove-sunburst-fronds.webp",
+      "thumbSrc": "/images/mashpi/graded/grove/grove-sunburst-fronds.webp",
+      "alt": "Grove Sunburst Fronds at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "hero",
+      "src": "/images/mashpi/graded/hero-archway.webp",
+      "thumbSrc": "/images/mashpi/graded/hero-archway.webp",
+      "alt": "Hero Archway at Mashpi Farms",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "accommodations",
+      "src": "/images/mashpi/graded/lawn-gazebo.webp",
+      "thumbSrc": "/images/mashpi/graded/lawn-gazebo.webp",
+      "alt": "Lawn Gazebo at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "accommodations",
+      "src": "/images/mashpi/graded/pergola-canopy.webp",
+      "thumbSrc": "/images/mashpi/graded/pergola-canopy.webp",
+      "alt": "Pergola Canopy at Mashpi Farms",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "pond",
+      "src": "/images/mashpi/graded/pond/pond-ducks-bamboo-wide.webp",
+      "thumbSrc": "/images/mashpi/graded/pond/pond-ducks-bamboo-wide.webp",
+      "alt": "Pond Ducks Bamboo Wide at Mashpi Farms",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "pond",
+      "src": "/images/mashpi/graded/pond/pond-ducks-bokeh-hero.webp",
+      "thumbSrc": "/images/mashpi/graded/pond/pond-ducks-bokeh-hero.webp",
+      "alt": "Pond Ducks Bokeh Hero at Mashpi Farms",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "pond",
+      "src": "/images/mashpi/graded/pond/pond-ducks-reflection.webp",
+      "thumbSrc": "/images/mashpi/graded/pond/pond-ducks-reflection.webp",
+      "alt": "Pond Ducks Reflection at Mashpi Farms",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "pond",
+      "src": "/images/mashpi/graded/pond/pond-ducks-stalks-alt.webp",
+      "thumbSrc": "/images/mashpi/graded/pond/pond-ducks-stalks-alt.webp",
+      "alt": "Pond Ducks Stalks Alt at Mashpi Farms",
+      "width": 3840,
+      "height": 2160,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "pond",
+      "src": "/images/mashpi/graded/pond/pond-rock-waterfall.webp",
+      "thumbSrc": "/images/mashpi/graded/pond/pond-rock-waterfall.webp",
+      "alt": "Pond Rock Waterfall at Mashpi Farms",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "extreme_contrast_clip"
+      ]
+    },
+    {
+      "category": "pool",
+      "src": "/images/mashpi/graded/pool/pool-gazebo-view.webp",
+      "thumbSrc": "/images/mashpi/graded/pool/pool-gazebo-view.webp",
+      "alt": "Pool Gazebo View at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "pool",
+      "src": "/images/mashpi/graded/pool/pool-hero-mural.webp",
+      "thumbSrc": "/images/mashpi/graded/pool/pool-hero-mural.webp",
+      "alt": "Pool Hero Mural at Mashpi Farms",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "pool",
+      "src": "/images/mashpi/graded/pool/pool-steps-lounger.webp",
+      "thumbSrc": "/images/mashpi/graded/pool/pool-steps-lounger.webp",
+      "alt": "Pool Steps Lounger at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": true,
+      "flags": [
+        "highlight_clip_suspect"
+      ]
+    },
+    {
+      "category": "pool",
+      "src": "/images/mashpi/graded/pool/pool-terrace-palms.webp",
+      "thumbSrc": "/images/mashpi/graded/pool/pool-terrace-palms.webp",
+      "alt": "Pool Terrace Palms at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "farm",
+      "src": "/images/mashpi/graded/poultry/poultry-flock-hero.webp",
+      "thumbSrc": "/images/mashpi/graded/poultry/poultry-flock-hero.webp",
+      "alt": "Poultry Flock Hero at Mashpi Farms",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.778,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "farm",
+      "src": "/images/mashpi/graded/poultry/rooster-profile-light.webp",
+      "thumbSrc": "/images/mashpi/graded/poultry/rooster-profile-light.webp",
+      "alt": "Rooster Profile Light at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gardens",
+      "src": "/images/mashpi/graded/garden/sanctuary-buddha-detail.webp",
+      "thumbSrc": "/images/mashpi/graded/garden/sanctuary-buddha-detail.webp",
+      "alt": "Sanctuary Buddha Detail at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    },
+    {
+      "category": "gardens",
+      "src": "/images/mashpi/graded/garden/sanctuary-buddha-hero.webp",
+      "thumbSrc": "/images/mashpi/graded/garden/sanctuary-buddha-hero.webp",
+      "alt": "Sanctuary Buddha Hero at Mashpi Farms",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.778,
+      "flagged": true,
+      "flags": [
+        "severe_blur"
+      ]
+    },
+    {
+      "category": "farm",
+      "src": "/images/mashpi/graded/poultry/silver-pair-coop.webp",
+      "thumbSrc": "/images/mashpi/graded/poultry/silver-pair-coop.webp",
+      "alt": "Silver Pair Coop at Mashpi Farms",
+      "width": 1200,
+      "height": 676,
+      "aspectRatio": 1.775,
+      "flagged": false,
+      "flags": []
+    }
+  ]
+}

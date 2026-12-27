@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Cottage } from '../types';
-import { cottagePhotoTourSections, photoTourSectionForPhotoIndex } from '../data/cottagePhotoTour';
 import { cottageDisplayName, cottageGalleryPaths, resolveCottageHeroVideo } from '../data/cottagesFallback';
 import { CottageDetailHeroVideoOverlay } from './CottageDetailHeroVideoOverlay';
-import { CottagePhotoTour } from './CottagePhotoTour';
+import { ImageLightbox } from './ImageLightbox';
 import { OptimizedBackgroundVideo } from './OptimizedBackgroundVideo';
 import { SiteImage } from './SiteMedia';
 
@@ -37,6 +36,14 @@ function useThumbVisibleCount() {
   return visible;
 }
 
+/** Smaller WebP for Mashpi drone strip thumbs (full res still used in photo tour). */
+function cottageStripThumbSrc(src: string) {
+  if (src.includes('/images/mashpi/graded/gallery/Photo_')) {
+    return src.replace('/graded/gallery/', '/graded/gallery/_thumbs/');
+  }
+  return src;
+}
+
 function ThumbCarouselChevron({ direction }: { direction: 'left' | 'right' }) {
   return (
     <svg
@@ -59,21 +66,14 @@ function ThumbCarouselChevron({ direction }: { direction: 'left' | 'right' }) {
 }
 
 export function CottageDetailHeroGrid({ cottage }: Props) {
-  const photos = cottageGalleryPaths(cottage);
+  const photos = useMemo(() => cottageGalleryPaths(cottage), [cottage.heroImage, cottage.gallery]);
   const hasMosaic = photos.length > 0;
   const displayName = cottageDisplayName(cottage);
   const videoPath = resolveCottageHeroVideo(cottage);
 
-  const [photoTourOpen, setPhotoTourOpen] = useState(false);
-  const [photoTourStartIndex, setPhotoTourStartIndex] = useState(0);
-  const [photoTourStartSectionId, setPhotoTourStartSectionId] = useState<string | undefined>();
-  const [photoTourOverview, setPhotoTourOverview] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [thumbStart, setThumbStart] = useState(0);
   const thumbVisibleCount = useThumbVisibleCount();
-  const tourSections = useMemo(
-    () => cottagePhotoTourSections(cottage.slug, photos, cottage.photoTourCategories),
-    [cottage.slug, photos, cottage.photoTourCategories],
-  );
   const visibleThumbs = useMemo(
     () => photos.slice(thumbStart, thumbStart + thumbVisibleCount),
     [photos, thumbStart, thumbVisibleCount],
@@ -83,10 +83,7 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
   const canThumbNext = thumbStart + thumbVisibleCount < photos.length;
 
   useEffect(() => {
-    setPhotoTourOpen(false);
-    setPhotoTourStartIndex(0);
-    setPhotoTourStartSectionId(undefined);
-    setPhotoTourOverview(false);
+    setLightboxIndex(null);
     setThumbStart(0);
   }, [cottage.slug]);
 
@@ -96,30 +93,15 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
     );
   }, [photos.length, thumbVisibleCount]);
 
-  const openPhotoTourAt = (photoIndex: number) => {
-    const section = photoTourSectionForPhotoIndex(tourSections, photos, photoIndex);
-    setPhotoTourStartIndex(photoIndex);
-    setPhotoTourStartSectionId(section?.id);
-    setPhotoTourOverview(false);
-    setPhotoTourOpen(true);
-  };
-
-  const onShare = async () => {
-    const url = window.location.href;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: displayName, url });
-        return;
-      }
-    } catch {
-      /* user cancelled */
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-    } catch {
-      /* ignore */
-    }
-  };
+  const stepLightbox = useCallback(
+    (delta: number) => {
+      setLightboxIndex((i) => {
+        if (i == null) return i;
+        return (i + delta + photos.length) % photos.length;
+      });
+    },
+    [photos.length],
+  );
 
   return (
     <section
@@ -149,20 +131,17 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
               <div className="cottage-detail-hero-grid__thumbs" aria-label={`${cottage.name} photos`}>
                 {visibleThumbs.map((src, i) => {
                   const photoIndex = thumbStart + i;
-                  const section = photoTourSectionForPhotoIndex(tourSections, photos, photoIndex);
-                  const label = section?.title
-                    ? `Open ${section.title} in photo tour`
-                    : `Open photo ${photoIndex + 1} of ${photos.length}`;
+                  const label = `View full size photo ${photoIndex + 1} of ${photos.length}`;
                   return (
                     <button
-                      key={`${src}-${photoIndex}`}
+                      key={src}
                       type="button"
                       className="cottage-detail-hero-grid__thumb cottage-detail-hero-grid__media-tile"
-                      onClick={() => openPhotoTourAt(photoIndex)}
+                      onClick={() => setLightboxIndex(photoIndex)}
                       aria-label={label}
                     >
                       <SiteImage
-                        src={src}
+                        src={cottageStripThumbSrc(src)}
                         alt=""
                         className="cottage-detail-hero-grid__thumb-image"
                         loading={photoIndex < 2 ? 'eager' : 'lazy'}
@@ -209,15 +188,14 @@ export function CottageDetailHeroGrid({ cottage }: Props) {
         ) : null}
       </div>
 
-      {photos.length > 0 ? (
-        <CottagePhotoTour
-          open={photoTourOpen}
-          onClose={() => setPhotoTourOpen(false)}
-          cottage={cottage}
-          startPhotoIndex={photoTourStartIndex}
-          startSectionId={photoTourStartSectionId}
-          startInOverview={photoTourOverview}
-          onShare={() => void onShare()}
+      {lightboxIndex != null && photos[lightboxIndex] ? (
+        <ImageLightbox
+          open
+          src={photos[lightboxIndex]}
+          alt={`${displayName} photo ${lightboxIndex + 1} of ${photos.length}`}
+          onClose={() => setLightboxIndex(null)}
+          onPrev={photos.length > 1 ? () => stepLightbox(-1) : undefined}
+          onNext={photos.length > 1 ? () => stepLightbox(1) : undefined}
         />
       ) : null}
     </section>

@@ -16,3 +16,10 @@ frontend/public/hero/*.mp4
 frontend/public/videos/*.mov
 frontend/public/videos/*.mp4
 frontend/public/videos/*.MP4
+
+# Large source media — use ImageKit / local only; never push multi‑GB to GitHub
+raw_videos/
+_zip_extract/
+_zip_extract2/
+_zip_pool/
+frontend/public/images/mashpi/raw/

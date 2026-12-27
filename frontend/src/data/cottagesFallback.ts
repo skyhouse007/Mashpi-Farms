@@ -1,6 +1,15 @@
 import type { Cottage } from '../types';
 import { imageKitPlaybackVideoUrl, videoWebPath } from '../lib/mediaUrl';
+import { ARANYA_COTTAGE_GALLERY } from './aranyaCottageGallery';
+import { MAUNA_COTTAGE_GALLERY } from './maunaCottageGallery';
+import { TEJASVI_COTTAGE_GALLERY } from './tejasviCottageGallery';
 import { cottagePropertyAmenityPreviewLabels } from './cottagePropertyAmenities';
+import {
+  canonicalCottageGalleryPath,
+  refineCottageGalleryForDisplay,
+} from './cottageGalleryDedupe';
+import { isMashpiExcludedImageSrc } from './mashpiExcludedSiteImages';
+import { mashpiGradedSrc } from './mashpiGradedSrc';
 
 /** Farm experiences shown in the amenities video slideshow (and guest highlights). */
 export const COTTAGE_AMENITIES = [
@@ -42,25 +51,6 @@ export function normalizeCottageAmenities(amenities?: string[]): (typeof COTTAGE
   return amenities.map((item) => AMENITY_LABEL_ALIASES[item] ?? (item as (typeof COTTAGE_AMENITIES)[number]));
 }
 
-/** Mauna (lake-house) interior gallery — local public assets. */
-export const MAUNA_COTTAGE_GALLERY = [
-  '/images/cottages/mauna/mauna-01.jpg',
-  '/images/cottages/mauna/mauna-02.jpg',
-  '/images/cottages/mauna/mauna-03.jpg',
-  '/images/cottages/mauna/mauna-04.jpg',
-  '/images/cottages/mauna/mauna-05.jpg',
-  '/images/cottages/mauna/mauna-06.jpg',
-  '/images/cottages/mauna/mauna-07.jpg',
-  '/images/cottages/mauna/mauna-08.jpg',
-  '/images/cottages/mauna/mauna-09.jpg',
-] as const;
-
-/** Tejasvi (canopy-villa) interior gallery — local public assets. */
-export const TEJASVI_COTTAGE_GALLERY = [
-  '/images/cottages/tejasvi/tejasvi-01.jpg',
-  '/images/cottages/tejasvi/tejasvi-02.jpg',
-] as const;
-
 export function normalizeCottage<T extends { slug?: string; amenities?: string[]; heroImage?: string; gallery?: string[] }>(
   cottage: T,
 ): T {
@@ -77,6 +67,14 @@ export function normalizeCottage<T extends { slug?: string; amenities?: string[]
   }
   if (cottage.slug === 'canopy-villa') {
     const gallery = [...TEJASVI_COTTAGE_GALLERY];
+    return {
+      ...withArea,
+      heroImage: gallery[0],
+      gallery,
+    };
+  }
+  if (cottage.slug === 'earth-cottage') {
+    const gallery = [...ARANYA_COTTAGE_GALLERY];
     return {
       ...withArea,
       heroImage: gallery[0],
@@ -218,16 +216,36 @@ export function cottageAboutSections(cottage: {
   ];
 }
 
-/** Hero image first, then gallery — storage paths (use SiteImage / mediaUrl at render time). */
+/** Full gallery path (never `_thumbs/`) with graded WebP when available. */
+export function normalizeCottageGallerySrc(src: string): string {
+  const canonical = canonicalCottageGalleryPath(src);
+  const withoutThumb = canonical.replace('/graded/gallery/_thumbs/', '/graded/gallery/');
+  return mashpiGradedSrc(withoutThumb);
+}
+
+/** Stable identity for dedupe — one DJI `Photo_*` id, one file per basename. */
+export function cottageGalleryIdentityKey(src: string): string {
+  const path = normalizeCottageGallerySrc(src);
+  const dji = path.match(/Photo_(\d+)_DJI/);
+  if (dji) return `dji:${dji[1]}`;
+  const base = path.split('/').pop()?.split('?')[0] ?? path;
+  return `file:${base}`;
+}
+
+/** Hero image first, then gallery — unique, full-res paths only (use SiteImage at render). */
 export function cottageGalleryPaths(cottage: { heroImage?: string; gallery?: string[] }) {
   const seen = new Set<string>();
   const paths: string[] = [];
-  for (const src of [cottage.heroImage, ...(cottage.gallery ?? [])]) {
-    if (!src || seen.has(src)) continue;
-    seen.add(src);
+  for (const raw of [cottage.heroImage, ...(cottage.gallery ?? [])]) {
+    if (!raw?.trim() || isMashpiExcludedImageSrc(raw)) continue;
+    const src = normalizeCottageGallerySrc(raw);
+    if (isMashpiExcludedImageSrc(src)) continue;
+    const key = cottageGalleryIdentityKey(src);
+    if (seen.has(key)) continue;
+    seen.add(key);
     paths.push(src);
   }
-  return paths;
+  return refineCottageGalleryForDisplay(paths);
 }
 
 /** @deprecated Use cottageGalleryPaths — kept for imports that expected this name. */
@@ -343,12 +361,8 @@ Mauna: where silence speaks.`,
 Enjoy farm-fresh organic meals, take a dip in the pool, play a board game, or simply sit among the trees and do nothing at all.
 
 Aranya: your home in the heart of nature.`,
-    heroImage: '/hero/slide-3.jpg',
-    gallery: [
-      '/hero/slide-3.jpg',
-      '/images/philosophy-cottage.jpg',
-      '/images/nature-walk.jpg',
-    ],
+    heroImage: ARANYA_COTTAGE_GALLERY[0],
+    gallery: [...ARANYA_COTTAGE_GALLERY],
     amenities: [...COTTAGE_AMENITIES],
     maxGuests: 2,
     bedrooms: 1,

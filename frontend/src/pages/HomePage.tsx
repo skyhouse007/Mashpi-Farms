@@ -73,6 +73,8 @@ export function HomePage() {
         galleryTitle={homeContent.galleryTitle}
         galleryPhotos={homeContent.galleryPhotos}
         experiencesSectionTitle={homeContent.experiencesSectionTitle}
+        showPropertyCarousel={false}
+        showResortViewer
       />
 
       <HomeExperiencesSliderSection slides={homeContent.experiencesSlides} />

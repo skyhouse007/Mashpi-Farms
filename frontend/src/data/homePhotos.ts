@@ -57,3 +57,8 @@ export const HOME_PHOTOS: HomePhoto[] = [
     alt: 'Buddha statue in the garden at Mashpi Farms',
   },
 ];
+
+export function resolveHomeGalleryPhotos(photos: HomePhoto[] | undefined | null): HomePhoto[] {
+  const filtered = (photos ?? []).filter((p) => typeof p.src === 'string' && p.src.trim().length > 0);
+  return filtered.length > 0 ? filtered : HOME_PHOTOS;
+}
